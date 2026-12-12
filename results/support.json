@@ -1,0 +1,12 @@
+{
+  "tail_basis": [
+    "cos(wt)",
+    "sin(wt)"
+  ],
+  "determinant": "s/w**2",
+  "solution": [
+    "d*w*(c - 1)/s",
+    "d*w**2",
+    "d*w/s"
+  ]
+}

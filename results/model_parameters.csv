@@ -1,0 +1,36 @@
+parameter,value,units,source,locator,provenance,conditions,uncertainty
+p,0.613143614401,normalized,E1,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+q,1.68755834962,normalized,E1,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+r,2.32129128424,normalized,E1,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+d,0.961454278409,normalized,E1,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+w,0.152091700349,rad/T,E1,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+j,0,normalized,E1,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+p,0.58354762981,normalized,ODE,docs/independent.md,fitted,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+q,1.64085414851,normalized,ODE,docs/independent.md,fitted,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+r,2.27374998901,normalized,ODE,docs/independent.md,fitted,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+d,0.942924301019,normalized,ODE,docs/independent.md,fitted,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+w,0.152170894158,rad/T,ODE,docs/independent.md,fitted,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+j,0,normalized,ODE,docs/independent.md,fitted,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+p,0.613143614401,normalized,coupled,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+q,1.70979859972,normalized,coupled,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+r,2.31572854069,normalized,coupled,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+d,0,normalized,coupled,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+w,0.152091700349,rad/T,coupled,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+j,1.92476316218,normalized,coupled,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+p,0.613143614401,normalized,zero,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+q,1.40322679252,normalized,zero,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+r,1.54822240986,normalized,zero,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+d,0,normalized,zero,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+w,0.152091700349,rad/T,zero,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+j,0,normalized,zero,docs/derivation.md and docs/circuit.md,derived,"T=1, outer DAC code=1, unity flash gain. See engine.Plant.",Conditional on topology and NTF. See family.csv.
+code endpoints,-1 and 1,code,experiment,study.py and docs/methods.md,assumed,16 uniform midrise levels,scenario only
+history,0,code,experiment,study.py and docs/methods.md,assumed,"all states zero, idle word before start",scenario only
+full scale mapping,-4,dB,experiment,study.py and docs/methods.md,assumed,1.6 Vpp assigned to 0.631 code peak for spectra,scenario only
+escape,32,state,experiment,study.py and docs/methods.md,assumed,max absolute endpoint of three states,scenario only
+settle,4096,T,experiment,study.py and docs/methods.md,assumed,discard before FFT,scenario only
+floor,-83,dB,experiment,study.py and docs/methods.md,fitted,fit to Fig. 17 crossing,scenario only
+wide,"2049, 20, 9","taps,MHz,beta",experiment,study.py and docs/methods.md,assumed,"Kaiser FIR, unity DC",scenario only
+early,"1025, 19, 8","taps,MHz,beta",experiment,study.py and docs/methods.md,assumed,"Kaiser FIR, unity DC",scenario only
+slow jitter,0.995,pole,experiment,study.py and docs/methods.md,assumed,"AR(1) edge offsets, realized RMS 400 fs",scenario only
+guard,6,bins per side,experiment,study.py and docs/methods.md,assumed,"Kaiser 17, nominal analytic masks",scenario only
+overload,1.06666666667,code,experiment,study.py and docs/methods.md,assumed,one half-step beyond outer code,scenario only

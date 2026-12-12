@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+.build/
+.venv/
+.pytest_cache/
+*.pdf
+*.PDF
+*.ipynb
+private/

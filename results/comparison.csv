@@ -1,0 +1,50 @@
+target,locator,unit,published,calculated,difference,tolerance_or_limit,status,basis,rerun
+NTF 1 MHz,2642 Fig. 2,dB,-68,-68.6633972388,-0.663397238829,"±1 dB vertical, ±0.02 MHz",design check,"Magnitude constraint. Near notch compare location, published value is an upper bound.",make plots
+NTF 10 MHz,2642 Fig. 2,dB,-53,-53.319163952,-0.319163951959,"±1 dB vertical, ±0.2 MHz",design check,"Magnitude constraint. Near notch compare location, published value is an upper bound.",make plots
+NTF 15.5 MHz,2642 Fig. 2,dB,-80,-104.490989962,-24.4909899617,"±1 dB vertical, ±0.3 MHz",clipped limit,"Magnitude constraint. Near notch compare location, published value is an upper bound.",make plots
+NTF 20 MHz,2642 Fig. 2,dB,-46,-46.1701921273,-0.17019212734,"±1.5 dB vertical, ±0.4 MHz",design check,"Magnitude constraint. Near notch compare location, published value is an upper bound.",make plots
+NTF 40 MHz,2642 Fig. 2,dB,-21,-21.6893404004,-0.689340400421,"±1 dB vertical, ±0.8 MHz",design check,"Magnitude constraint. Near notch compare location, published value is an upper bound.",make plots
+NTF 100 MHz,2642 Fig. 2,dB,2.5,2.06876062269,-0.431239377312,"±1 dB vertical, ±2 MHz",design check,"Magnitude constraint. Near notch compare location, published value is an upper bound.",make plots
+NTF 320 MHz,2642 Fig. 2,dB,11.6,12.0411998266,0.441199826551,"±1 dB vertical, ±6 MHz",design check,"Magnitude constraint. Near notch compare location, published value is an upper bound.",make plots
+4 MHz SNR,2647 Fig. 15,dB,76,88.1144283283,12.1144283283,±0.5 reporting only,illustration,"Ideal E1, −4 dB code peak, wide FIR. Table tone unspecified. Uncorrected ENOB.",make records plots
+4 MHz THD,2647 Fig. 15,dB,-78,-104.727760382,-26.727760382,±0.5 reporting only,illustration,"Ideal E1, −4 dB code peak, wide FIR. Table tone unspecified. Uncorrected ENOB.",make records plots
+16 MHz SNR,2647 Fig. 16,dB,76,91.4122584784,15.4122584784,±0.5 reporting only,illustration,"Ideal E1, −4 dB code peak, wide FIR. Table tone unspecified. Uncorrected ENOB.",make records plots
+4 MHz SNDR,2647 Table I,dB,74,88.0207244667,14.0207244667,±0.5 reporting only,illustration,"Ideal E1, −4 dB code peak, wide FIR. Table tone unspecified. Uncorrected ENOB.",make records plots
+4 MHz ENOB,2647 Table I,bit,12,14.3274446266,2.3274446266,±0.5 reporting only,illustration,"Ideal E1, −4 dB code peak, wide FIR. Table tone unspecified. Uncorrected ENOB.",make records plots
+SNDR from ratios,2647 Table I,dB,74,73.8755739721,-0.124426027943,±1 combined rounding,consistent,Disjoint powers at same operating point,make plots
+ENOB from SNDR,2647 Table I,bit,12,11.9986527007,-0.00134729927734,±0.584 combined rounding,consistent,Full-scale convention from 74 dB,make plots
+THD line tops H2–H4,2647 Fig. 15,dB,-78,-78.3046075481,-0.304607548124,"[-80.83, -75.78] calculated",compatible,Relative plot peaks. Endpoint phase matters.,make core plots
+THD line tops H2–H5,2647 Fig. 15,dB,-78,-77.2684885513,0.731511448703,"[-80.21, -74.09] calculated",compatible,Relative plot peaks. Endpoint phase matters.,make core plots
+DR to marked peak,2647 Fig. 17,dB,80,79.6803030303,-0.319696969697,77.70 to 81.67 read span,compatible,First SNR crossing to peak. Upper zero unseen.,make core plots
+Span to peak,2647 Fig. 17,dB,80,89.561452796,9.56145279597,±2 graphical,illustration,"3.68 MHz, internal code reference. Upper zero not assumed.",make sweeps plots
+SNR peak,2647 Fig. 17,dB,76,91.0746190471,15.0746190471,±0.5 reporting only,illustration,"3.68 MHz, internal code reference. Upper zero not assumed.",make sweeps plots
+Level at peak,2647 Fig. 17,dB,-3.2,-1,2.2,±0.5 graphical,illustration,"3.68 MHz, internal code reference. Upper zero not assumed.",make sweeps plots
+Low crossing,2647 Fig. 17,dB,-82.8803030303,-90.561452796,-7.68114976566,±1.5 graphical,illustration,"3.68 MHz, internal code reference. Upper zero not assumed.",make sweeps plots
+Ascending slope,2647 Fig. 17,dB/dB,0.956322609338,1.00318574998,0.0468631406374,different grids,illustration,"3.68 MHz, internal code reference. Upper zero not assumed.",make sweeps plots
+FFT spacing,2648 §IV,Hz,20,19.0734863281,-0.926513671875,approx. resolution,compatible,Inferred rate 40 MS/s,make core plots
+SSB shift,2648 §IV,dB,-19,-19.0308998699,-0.0308998699194,±0.5 reporting,consistent,"Clock density to 16 MHz sideband, 20 Hz",make core plots
+Clock residual,2648 §IV,dB,5,7.09230953204,2.09230953204,±5 dB readings plus unknown floor,unresolved,"200 kHz illustration, common ordinate assumed. Offset of reported residual unspecified.",make core plots
+620 MHz blocker,2644 §III.A.1,dB,-78,-72.9798081059,5.0201918941,±0.5 reporting only,illustration,"Linear raw gain. Source simulation, full-scale blocker.",make sweeps plots
+SNR at -88.1 dB,2647 Fig. 17,dB,-5.3,2.65940128159,7.95940128159,"±1 dB, x ±0.5 dB",illustration,Nearest simulated level -88 dB in code units.,make sweeps plots
+SNR at -81.6 dB,2647 Fig. 17,dB,1.3,11.5375702449,10.2375702449,"±1 dB, x ±0.5 dB",illustration,Nearest simulated level -81 dB in code units.,make sweeps plots
+SNR at -63.2 dB,2647 Fig. 17,dB,19.1,28.7363371636,9.6363371636,"±1 dB, x ±0.5 dB",illustration,Nearest simulated level -63 dB in code units.,make sweeps plots
+SNR at -43.2 dB,2647 Fig. 17,dB,37.7,49.2771892477,11.5771892477,"±1 dB, x ±0.5 dB",illustration,Nearest simulated level -43 dB in code units.,make sweeps plots
+SNR at -23.1 dB,2647 Fig. 17,dB,57.4,68.8029182512,11.4029182512,"±1 dB, x ±0.5 dB",illustration,Nearest simulated level -23 dB in code units.,make sweeps plots
+SNR at -8 dB,2647 Fig. 17,dB,71.9,84.0346810585,12.1346810585,"±1 dB, x ±0.5 dB",illustration,Nearest simulated level -8 dB in code units.,make sweeps plots
+SNR at -3.2 dB,2647 Fig. 17,dB,75.7,88.9996669361,13.2996669361,"±1 dB, x ±0.5 dB",illustration,Nearest simulated level -3.2 dB in code units.,make sweeps plots
+SNR at -2.7 dB,2647 Fig. 17,dB,40.3,89.3505452578,49.0505452578,"±1.5 dB, x ±0.5 dB",illustration,Nearest simulated level -2.7 dB in code units.,make sweeps plots
+SNR at -1.3 dB,2647 Fig. 17,dB,27.6,91.0072793875,63.4072793875,"±1.5 dB, x ±0.5 dB",illustration,Nearest simulated level -1.3 dB in code units.,make sweeps plots
+signal at 1 MHz,2648 Fig. 18,dB,0,0.00310909880604,0.00310909880604,"±1 dB, x ±0.03 MHz",illustration,Input 1 MHz. Wide FIR tone response. Early FIR 0.00 dB.,make sweeps plots
+signal at 10 MHz,2648 Fig. 18,dB,-0.6,0.295564068614,0.895564068614,"±1 dB, x ±0.25 MHz",illustration,Input 10 MHz. Wide FIR tone response. Early FIR 0.30 dB.,make sweeps plots
+signal at 18 MHz,2648 Fig. 18,dB,0,0.888132173758,0.888132173758,"±1 dB, x ±0.45 MHz",illustration,Input 18 MHz. Wide FIR tone response. Early FIR 0.61 dB.,make sweeps plots
+signal at 20 MHz,2648 Fig. 18,dB,-3.5,-4.94974529996,-1.44974529996,"±3 dB, x ±0.5 MHz",illustration,Input 20 MHz. Wide FIR tone response. Early FIR -28.81 dB.,make sweeps plots
+signal at 22.2 MHz,2648 Fig. 18,dB,-82.5,-106.599177864,-24.099177864,"±3 dB, x ±0.55 MHz",illustration,Input 22.2 MHz. Wide FIR tone response. Early FIR -101.05 dB.,make sweeps plots
+signal at 27 MHz,2648 Fig. 18,dB,-74,-108.63301098,-34.63301098,"±2 dB, x ±0.7 MHz",illustration,Input 27 MHz. Wide FIR tone response. Early FIR -106.76 dB.,make sweeps plots
+alias at 3 MHz,2648 Fig. 18,dB,-79,-120.087559295,-41.087559295,"±2 dB, x ±0.08 MHz",illustration,Input 37 MHz. Wide FIR tone response. Early FIR -101.47 dB.,make sweeps plots
+alias at 10 MHz,2648 Fig. 18,dB,-74,-111.52705829,-37.52705829,"±2 dB, x ±0.25 MHz",illustration,Input 30 MHz. Wide FIR tone response. Early FIR -106.49 dB.,make sweeps plots
+alias at 15 MHz,2648 Fig. 18,dB,-82,-108.151092653,-26.151092653,"±2 dB, x ±0.4 MHz",illustration,Input 25 MHz. Wide FIR tone response. Early FIR -93.44 dB.,make sweeps plots
+alias at 18.4 MHz,2648 Fig. 18,dB,-40,-95.6675032576,-55.6675032576,"±4 dB, x ±0.5 MHz",illustration,Input 21.6 MHz. Wide FIR tone response. Early FIR -88.07 dB.,make sweeps plots
+alias at 19.2 MHz,2648 Fig. 18,dB,-18,-58.98728944,-40.98728944,"±4 dB, x ±0.5 MHz",illustration,Input 20.8 MHz. Wide FIR tone response. Early FIR -85.82 dB.,make sweeps plots
+Listed power,2647 Table I + §IV,mW,58,54,-4,"±2.5 rounding, common boundary",unallocated,Four printed rows. Supply and unlisted blocks unresolved.,make plots
+Modulator FoM,2648 §V,fJ/step,122,122.0703125,0.0703125,±0.5 at displayed inputs,consistent,"20 mW, 12 bits, 2 BW = 40 MS/s",make plots
+ADC boundary sensitivity,2648 §V,fJ/step,122,354.00390625,232.00390625,different boundary,counterfactual,Use 58 mW instead. No whole-chip FoM claimed.,make plots

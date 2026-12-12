@@ -1,0 +1,105 @@
+"""Check a full public build and record its computational source identity."""
+from collections import Counter
+from hashlib import sha256
+import json
+from importlib.metadata import version
+import os
+from pathlib import Path
+import platform
+import re
+import subprocess
+
+from PIL import Image
+import numpy as np
+from report import read, one, subset, values, save, OUT
+
+
+def fingerprint(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def verify_links():
+    links = 0
+    for md in [Path('README.md'), *Path('docs').glob('*.md'), *Path('review').glob('*.md')]:
+        for target in re.findall(r'\]\(([^()\s]+)\)',md.read_text()):
+            if target.startswith(('https://','#')):
+                continue
+            assert (md.parent/target.split('#')[0]).exists(), (md, target)
+            links += 1
+    return links
+
+
+def checks():
+    claims = read('data/claims')
+    assert len({r['id'] for r in claims})==len(claims)==64
+    for i in range(1,20):
+        assert one(claims,id=f'F{i:02d}')
+    assert len(read('data/parameters'))==58
+    assert len(read('data/anchors'))==45
+    assert all(all(r.values()) for r in claims)
+    rows = read('comparison')
+    assert len(rows)==49 and all(np.isfinite(values(rows,'calculated')))
+    assert abs(float(one(rows,target='Modulator FoM')['calculated'])-122.0703125)<1e-6
+    assert max(values(subset(read('alignment'),mode='common',steps=64),'max_v'))<1e-8
+    assert max(values(subset(read('returns'),model='coupled'),'peak'))<1e-9
+    assert min(values(subset(read('family')),'on_4_sndr'))>78
+    assert max(values(read('family'),'off_4_clocks'))<128
+    d = read('delay')
+    assert len(d)==987
+    view = subset(d,n=32768)
+    assert len(view)==957
+    assert len({(r['design'],r['level'],r['edge']) for r in view})==len(view)
+    assert all((r['status']=='escape')==(not r['sndr_db']) for r in d)
+    for mhz,n in [(4,32768),(16,2097152)]:
+        for path in ['wide','early']:
+            row = one(read('records'),tone_mhz=mhz,path=path)
+            assert int(row['n'])==n and float(row['fs'])==40e6
+            assert 2.37<float(row['enbw_bins'])<2.38
+            assert len(subset(read('bins'),tone_mhz=mhz,path=path))==800
+    for name in ['architecture','circuit','delay','transfer','jitter','spectra','measurements']:
+        with Image.open('figures/'+name+'.png') as im:
+            assert im.width>1200 and im.height>800
+            assert not set(im.info)-{'Software','dpi'}
+            im.verify()
+    html=Path('figures/explore.html').read_text()
+    assert 'https:' not in html and '__GRID__' not in html
+    grid=json.loads(html.split('const data=')[1].split(';')[0])
+    assert len(grid)==len(view)
+    for row,r in zip(grid,view):
+        assert row[:3]==[r['design'],float(r['edge']),int(r['level'])]
+        assert row[3]==(round(float(r['sndr_db']),2) if r['sndr_db'] else None)
+        assert row[5]==int(r['clocks'])
+    return Counter(r['status'] for r in rows)
+
+
+def manifest():
+    # Hash the exact sources used. Avoid circular dependencies on the commit
+    # that will contain this file. Never record a pathname outside the tree.
+    patterns=['*.py','*.m','kernel.c','Makefile','requirements.txt','data/*.csv',
+              'docs/protocol.md','tests/*.py','review/*.py','tools/*.py','tools/*.cjs',
+              '.github/workflows/smoke.yml']
+    inputs=sorted(p for glob in patterns for p in Path('.').glob(glob))
+    hashes={str(p):fingerprint(p) for p in inputs}
+    outfiles=sorted(p for root in ('figures','results') for p in Path(root).iterdir()
+                    if p.suffix in {'.png','.html','.csv','.json'} and p.name!='manifest.json')
+    return dict(protocol='v1, 2026-12-13 Australia/Sydney',
+        base_revision='e9dc0215684798165fccc441c7739d312975db74',
+        computational_source_sha256=sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest(),
+        input_sha256=hashes, output_sha256={str(p):fingerprint(p) for p in outfiles},
+        commands=['python -m pip install -r requirements.txt','make test','make reproduce'],
+        stages=['make test','make core','make sweeps','make records','make plots','make check'],
+        python=platform.python_version(), system=platform.system(), architecture=platform.machine(),
+        compiler=subprocess.check_output([os.getenv('CC','cc'),'--version'],text=True).splitlines()[0],
+        packages={p:version(p) for p in ['numpy','scipy','mpmath','sympy','matplotlib','pillow',
+                  'contourpy','cycler','fonttools','kiwisolver','pyparsing','packaging','python-dateutil']},
+        threads=1, seeds=dict(forced=2006,jitter=[2006,2643,640,2026],
+                              circuit=[2006,2643,640],adaptive_check=66),
+        units='T=1, DAC peak=1. Frequencies in Hz in engine, MHz for exact.design.',
+        agent_settings=dict(model='gpt-6.3-astra',reasoning_effort='xhigh',fork_turns='none',
+                            roles=['source','exact','ode','meter','circuit','review']))
+
+
+if __name__=='__main__':
+    print('Comparison categories',dict(checks()))
+    save('manifest',manifest())
+    print('Verified',verify_links(),'local document links.')
