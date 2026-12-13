@@ -4,6 +4,8 @@
 
 We recovered the sampled return in two ways. Advancing the resampled loop by half a clock isolates the first half-grid Markov parameter. Independently, a pair of opposite NRZ currents can supply that term at the decision times, even when the third stage feeds the second. The interesting part is what happens on the **second** decision after a single forced code.
 
+[Follow-up proofs](../formal/README.md) now give a three-observation identification test and all-time overload bounds under explicit reset, input and timing assumptions. These extend the model analysis beyond the measurements.
+
 ## Try one code, then silence
 
 Ground the input. Inject a unit word followed by zeros as a mathematical probe. Keep the local return in Fig. 1 active. Relative to the target positive return, our representative design gives the following residuals in normalized code units.

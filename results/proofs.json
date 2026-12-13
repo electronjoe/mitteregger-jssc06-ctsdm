@@ -1,0 +1,157 @@
+{
+  "basis": "Ideal E1, zero states and idle DAC, normalized endpoint 1, decision 0 at reset",
+  "overload": "abs(v) > 16/15",
+  "smooth": {
+    "start": 0,
+    "peak": "16/25",
+    "rate_per_clock": "13/500",
+    "main_edge_error_clocks": "4/3125",
+    "threshold_units": "normalized DAC peak",
+    "models": {
+      "direct": {
+        "contraction_upper": "0.000001",
+        "contribution_upper": {
+          "input": "0.640000",
+          "error": "0.299643",
+          "slew": "0.068548",
+          "edge": "0.017735"
+        },
+        "tail_method_v_upper": "1.025925",
+        "smt_v_upper": {
+          "0": "1.025925",
+          "1/250": "1.043903"
+        }
+      },
+      "retuned_pair": {
+        "contraction_upper": "0.000001",
+        "contribution_upper": {
+          "input": "0.640000",
+          "error": "0.299643",
+          "slew": "0.069405",
+          "edge": "0.033234"
+        },
+        "tail_method_v_upper": "1.042281",
+        "smt_v_upper": {
+          "0": "1.042281",
+          "1/250": "1.060260"
+        }
+      }
+    }
+  },
+  "held_direct": {
+    "all_sequences_peak": "0.254480",
+    "v_upper": "1.0666645926",
+    "sampled_state_upper": [
+      "0.9273501298",
+      "0.6577510806",
+      "1.6493345353"
+    ],
+    "CT_map_discrepancy_upper_units_1e_18": 825,
+    "witness_peak_cap": "0.254485",
+    "first_overload_index": 19,
+    "input_times_10_pow_10": [
+      -1512949169,
+      2544847684,
+      2544847684,
+      -2397473694,
+      -2544847684,
+      2544847684,
+      2544847684,
+      2544847684,
+      -2362505720,
+      -2544847684,
+      424555320,
+      2544847684,
+      2544847684,
+      2544771517,
+      -2544847684,
+      -2544847684,
+      -2537214850,
+      2544847684,
+      2544850000
+    ],
+    "code_times_15": [
+      1,
+      -5,
+      3,
+      9,
+      1,
+      -11,
+      -3,
+      9,
+      11,
+      -1,
+      -11,
+      -7,
+      7,
+      9,
+      9,
+      -3,
+      -11,
+      -11,
+      1
+    ],
+    "v_lower": "1.0666677139",
+    "CT_v_lower": "1.0666677139"
+  },
+  "dc": {
+    "ties": "upper",
+    "left_closed": true,
+    "endpoint_absolute_error_lt": "1e-12",
+    "all_time_intervals": [
+      {
+        "left": "-0.599893867310",
+        "right": "-0.540506333745",
+        "right_closed": false
+      },
+      {
+        "left": "-0.525246302874",
+        "right": "0.437781051631",
+        "right_closed": true
+      },
+      {
+        "left": "0.447957182259",
+        "right": "0.512875548891",
+        "right_closed": true
+      }
+    ],
+    "survivors_by_index_from_1": [
+      16,
+      43,
+      125
+    ],
+    "step_gain_upper_from_4": "1.067459",
+    "error_gain_upper": "4.495741",
+    "illustrated_sampled_cases": {
+      "0.44": {
+        "all_time": false,
+        "v1": "0.259153",
+        "code1_times_15": 3,
+        "v2": "1.075904"
+      },
+      "0.45": {
+        "all_time": true,
+        "v1": "0.268596",
+        "code1_times_15": 5,
+        "v2": "0.804921"
+      }
+    },
+    "removed_survivors_from_1": [
+      16,
+      27,
+      81,
+      172,
+      320,
+      234,
+      127,
+      37,
+      29,
+      14,
+      17,
+      0
+    ],
+    "removed_last_first_overload": 12,
+    "removed_example_input": "0.0985",
+    "removed_example_v12_rounded": "2.146529408485"
+  }
+}

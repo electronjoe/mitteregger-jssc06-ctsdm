@@ -1,6 +1,6 @@
 # Reproduction and inspection
 
-Tested on Linux x86-64, CPython 3.12.16, GCC 14.2.0 and GNU Make. Use a clean checkout. The five direct numerical dependencies are pinned in [requirements.txt](../requirements.txt). The full environment and input/output digests are in the [manifest](../results/manifest.json). The source fingerprint hashes the sorted JSON map of SHA-256 values for code, test, protocol and input files. This identifies the computational revision without depending on the future commit ID containing the outputs. The base revision in the manifest is the original assignment commit.
+Tested on Linux x86-64, CPython 3.12.16, GCC 14.2.0 and GNU Make. Use a clean checkout. The numerical and solver dependencies are pinned in [requirements.txt](../requirements.txt). The full environment and input/output digests are in the [manifest](../results/manifest.json). The source fingerprint hashes the sorted JSON map of SHA-256 values for code, test, protocol and input files. This identifies the computational revision without depending on the future commit ID containing the outputs. The base revision in the manifest is the original assignment commit.
 
 ```sh
 python3.12 -m venv .venv
@@ -10,17 +10,20 @@ make test
 make reproduce
 ```
 
-The Makefile fixes the headless plotting backend, OpenBLAS and OpenMP thread counts, and disables compiler contraction in the C11 kernel. Only the Python packages need installation. No network calls are required for experiments. Retain the checked-in results for comparisons or delete the generated results and figures in a disposable copy before a full run. Long traces stay in memory. The default build uses no random process except specified seeded experiments and known-answer fixtures.
+The Makefile fixes the headless plotting backend, OpenBLAS and OpenMP thread counts, and disables compiler contraction in the C11 kernel. The Python rebuild includes Z3 and cvc5. The separate [Lean check](../formal/README.md) uses Lean 4.19.0 and pinned Mathlib. No network calls are required for experiments. Retain the checked-in results for comparisons or delete the generated results and figures in a disposable copy before a full run. Long traces stay in memory. The default build uses no random process except specified seeded experiments and known-answer fixtures.
 
 | Command from the root | Output |
 |---|---|
 | `make test` | Unit and identity tests plus an independent pure-Python review. Synthetic tones include both nominal record sizes. Does not run full nonlinear records. |
+| `make formal` | Formal regression tests, exact and interval calculations, Z3 obligations, cvc5 replay and proof record comparison |
+| `make formal-results` | Recompute the proof record and DC classification figure |
+| `make lean-setup` then `make lean` | Download the pinned Mathlib dependencies once, then check the proofs over real numbers |
 | `make core` | Frozen E1 and ODE records, circuit plot, anchors, cross-checks, DOP853 stress and phase-sensitive blocker checks |
 | `make sweeps` | Delay and gain controls, design alternatives, amplitude, recovery, alias and timing studies |
 | `make records` | Long FFT experiments, both FIRs, mask and headroom sensitivities, and repetition checks |
 | `make plots` | Comparisons, generated graphics and offline explorer from the numerical files |
 | `make check` | Structural and numerical checks, metadata, input/output hashes and internal document links |
-| `make reproduce` | Entire sequence in order, including tests |
+| `make reproduce` | Python and C rebuild including formal tests and proof record generation. Lean runs separately |
 | `node tools/check_explorer.cjs` | Optional offline control-logic check of 924 cells using a minimal DOM stub |
 | `python tools/verify_source.py < "$PAPER"` | Optional offline check with Poppler and a separately held local journal copy |
 

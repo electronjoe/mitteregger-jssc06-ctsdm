@@ -20,7 +20,8 @@ def fingerprint(path):
 
 def verify_links():
     links = 0
-    for md in [Path('README.md'), *Path('docs').glob('*.md'), *Path('review').glob('*.md')]:
+    for md in [Path('README.md'), *Path('docs').glob('*.md'), *Path('review').glob('*.md'),
+               *Path('formal').glob('*.md')]:
         for target in re.findall(r'\]\(([^()\s]+)\)',md.read_text()):
             if target.startswith(('https://','#')):
                 continue
@@ -56,7 +57,7 @@ def checks():
             assert int(row['n'])==n and float(row['fs'])==40e6
             assert 2.37<float(row['enbw_bins'])<2.38
             assert len(subset(read('bins'),tone_mhz=mhz,path=path))==800
-    for name in ['architecture','circuit','delay','transfer','jitter','spectra','measurements']:
+    for name in ['architecture','circuit','delay','transfer','jitter','spectra','measurements','dc-proof']:
         with Image.open('figures/'+name+'.png') as im:
             assert im.width>1200 and im.height>800
             assert not set(im.info)-{'Software','dpi'}
@@ -69,6 +70,15 @@ def checks():
         assert row[:3]==[r['design'],float(r['edge']),int(r['level'])]
         assert row[3]==(round(float(r['sndr_db']),2) if r['sndr_db'] else None)
         assert row[5]==int(r['clocks'])
+    # The proofs freeze one decimal realization. Re-solving on another BLAS
+    # may perturb final digits, so verify proximity without changing the proof.
+    sample = json.loads(Path('formal/sampled.json').read_text())
+    baseline = json.loads(Path('results/exact_baseline.json').read_text())
+    for key in 'ABC':
+        np.testing.assert_allclose(sample[key], baseline['linear'][key], atol=1e-11, rtol=0)
+    proof = json.loads(Path('results/proofs.json').read_text())
+    assert proof['dc']['removed_last_first_overload'] == 12
+    assert proof['held_direct']['first_overload_index'] == 19
     return Counter(r['status'] for r in rows)
 
 
@@ -77,7 +87,7 @@ def manifest():
     # that will contain this file. Never record a pathname outside the tree.
     patterns=['*.py','*.m','kernel.c','Makefile','requirements.txt','data/*.csv',
               'docs/protocol.md','tests/*.py','review/*.py','tools/*.py','tools/*.cjs',
-              '.github/workflows/smoke.yml']
+              '.github/workflows/smoke.yml','formal/*.py','formal/sampled.json','formal/lean/*.lean']
     inputs=sorted(p for glob in patterns for p in Path('.').glob(glob))
     hashes={str(p):fingerprint(p) for p in inputs}
     outfiles=sorted(p for root in ('figures','results') for p in Path(root).iterdir()
@@ -91,10 +101,17 @@ def manifest():
         python=platform.python_version(), system=platform.system(), architecture=platform.machine(),
         compiler=subprocess.check_output([os.getenv('CC','cc'),'--version'],text=True).splitlines()[0],
         packages={p:version(p) for p in ['numpy','scipy','mpmath','sympy','matplotlib','pillow',
-                  'contourpy','cycler','fonttools','kiwisolver','pyparsing','packaging','python-dateutil']},
+                  'contourpy','cycler','fonttools','kiwisolver','pyparsing','packaging','python-dateutil',
+                  'z3-solver', 'cvc5']},
         threads=1, seeds=dict(forced=2006,jitter=[2006,2643,640,2026],
                               circuit=[2006,2643,640],adaptive_check=66),
         units='T=1, DAC peak=1. Frequencies in Hz in engine, MHz for exact.design.',
+        formal_extension=dict(
+            base_revision='a04a3a05f8fcafab073c8864bedcb94dfe8000d8',
+            roles=['reachable','bounded','deductive','smt','review_bounds','proof_review'],
+            model='gpt-6.3-astra', reasoning_effort='xhigh', fork_turns='none',
+            commands=['make formal', 'make lean-setup', 'make lean'],
+            separate_lean_check=dict(lean='4.19.0', mathlib='c44e0c8ee63ca166450922a373c7409c5d26b00b')),
         agent_settings=dict(model='gpt-6.3-astra',reasoning_effort='xhigh',fork_turns='none',
                             roles=['source','exact','ode','meter','circuit','review']))
 

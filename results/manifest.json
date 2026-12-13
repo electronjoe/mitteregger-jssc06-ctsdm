@@ -1,10 +1,10 @@
 {
   "protocol": "v1, 2026-12-13 Australia/Sydney",
   "base_revision": "e9dc0215684798165fccc441c7739d312975db74",
-  "computational_source_sha256": "0e4955ce556fd990ee33b3edb1f07f5a12b233fb7562e1f50e4dc5eb6d2c0471",
+  "computational_source_sha256": "50696edf5ab691ed035430794bfea417823fab8afc88516ab9fecf26af7357bc",
   "input_sha256": {
-    ".github/workflows/smoke.yml": "10ffd5a0a456c0c9c9768bf5f28c3aa32ff16fb223d276dfa4ccc78018d07b8a",
-    "Makefile": "d5df7c3f872f6dcad7314c89dd8d309b01420dcac9ae09b5f65b8b8eac442a9e",
+    ".github/workflows/smoke.yml": "4026b8fca47b5ac79a16abb7eae9d2f71452dd91ff6a6a66bd0b5f0b815f10a8",
+    "Makefile": "c36f6355046d0545dfead8988c3253fae5448c8fc9e212e9a2e727c16aeb2edf",
     "anchor_checks.py": "33cfe9e8235394188d959af849c2731d2ebf064b52317e24722adc9801098806",
     "circuit.py": "467f098156aa8c9392203d729654e001057153b50620ad99da2aa973d7d18572",
     "compare.py": "ca3d9cff1876c72c5ac14346edca4f906ab256216e8c3576c9e7e5312480c966",
@@ -17,13 +17,28 @@
     "exact.py": "b11c465048f66088e4d68ff09813b025877454dc7049129c80a1efbb316f3b87",
     "explorer.py": "b1fefb15c52cb10c80a4ffaf6a5492142f6af332b0d95c49fc0f2716324abbc1",
     "figures.py": "f308687d0a2ccf2f14a92f099761cbc971bde3450138c19dd28d9d74357309cf",
+    "formal/bounded.py": "b492534bebe1acbbd4d9b9461b1d4c02e481f0439d1086f785376e5fe959195b",
+    "formal/ctsdm_bound.py": "43e20c8ec42fbd8abf7cf134325517ad87fa50834e28686dc8c06c0cc3a86698",
+    "formal/equivalence.py": "8e24cde7b440592214c491ded583f9353faa95ba5ebb1aca97dbb4a6f62967e8",
+    "formal/invariant.py": "5858e0e53722d31714596945432feff56ea1b01bda9b2ddc22d14e27e0effaf0",
+    "formal/lean/Feedback.lean": "ad89e211906b8d17cd9859227814d3f9221553fe56d6d41bcde2535966379bb7",
+    "formal/replay.py": "175af01eccaa32324c8e38a401b9dedf78ab61e546fdf400c110361ddf31029a",
+    "formal/sampled.json": "7eb382b45a45f669570d2bab9de994d175e8d9b8753ffd5edb347d5260ee4d2a",
+    "formal/smt.py": "70c2a6f3a4f9f2107036fce0554352bbb2071058aff75eb40aa683f058db9442",
+    "formal/summary.py": "255903a7dba88078d4c8c097638b668adc055d8ff1632ef99c8caa4b9b72a82a",
+    "formal/test_bounded.py": "cb8cdb51db14c90e8a7ea6ccaf6250c16da5bee21f767c4ff2edd7422a4557c5",
+    "formal/test_ct.py": "958a95bb7fd438ee59ba623ef0a04a8252e2f0b593ed3c560f41d57694bfc097",
+    "formal/test_equivalence.py": "32f17d6d464a185e50369fc67768acfb4152fa034f7adb82e243713dbaaaceb4",
+    "formal/test_invariant.py": "696dcc9e388dd808a311b85ef7a6ab87d424d73a9027b8e6219145ee3d60f6e3",
+    "formal/test_review.py": "71420a8eeef5245fad9bb5f1f3f2c8dad9e80eebf64443e9964a155e5efc3562",
+    "formal/test_smt.py": "e20288ed633044180a09fdbf34d6dfaa277ca434e1d91443d1f7d12d4673490d",
     "independent_ode.m": "015f2ceb90ebcabd8317b565dede46a7ecc6ad99516b01cf3ffebcddae8f5f4e",
     "kernel.c": "9efc118095bfd0b77b496601dde98a19dc8218c0daf2c966c55ea6e165667b45",
     "meter.py": "1ed4bd0d68550129fec048993c79a89e2c8690564e289b578614cad89eb93eb0",
     "ode.py": "b7c2f0495894ba580b51c0608c088486ce0618e1a093c14f64acb4f392d51c8d",
     "registration.py": "017f5adfd5477a9b6217979bd40d4174703432035f9c208d930524d7ff3121de",
     "report.py": "00b24f78f02acbef905889f95b71ebbe008ec8736cae53ac5e9035f33d386b30",
-    "requirements.txt": "c9802682d61bf1c12f5f1f5224eb9281f7ca5583521e0bee4115d4bded11400e",
+    "requirements.txt": "dec9db9d11fe6cf8ded9ff945b5334858e7dcea5d3aeb62076b6ec57ba45ee65",
     "review/coupled_review.py": "cd38ad827b52482f2754e415170a35d6511ba7777326a81edad4264315fff2e2",
     "review/postfreeze.py": "cbcc185f8b5541d6ed4f60d86618d52ac0a339d433849c1f43e84b8503463d02",
     "review/registration_check.py": "7bc5ddd3367c58eebb690a8f190befb5f0f183c7398a51a98ae35ebe3cc7891e",
@@ -36,11 +51,12 @@
     "tests/test_ode.py": "2268e1a7efd760e5b1d0591f37817c9f5654e2985be34bcdb02874f95845bdba",
     "tools/check_explorer.cjs": "7fa01ce32dfcd74b1fb996b07b256d7340cfce9321a7f6d6cef913b5651fb9ee",
     "tools/verify_source.py": "0a8b59506ff4f95608d0656fe428893b248cc6b20ea35b7c3ac0711e9912e6d7",
-    "verify.py": "1f2cc73ed1143f4d6e58f6c312ca830d60986b5e6ef89e58e4afd298180bf99a"
+    "verify.py": "a620165473ebb3c02a52348a36fbae6e7d3aeb76ae538064b4a896327b8a544a"
   },
   "output_sha256": {
     "figures/architecture.png": "622c8ba4e6a465ca95eff85241a16317cffbc55c87588eaf029b88dc00aa83f4",
     "figures/circuit.png": "7b87fc5f9cf805d5f3d086d487657f8fef819f056c02358fe5b562ccc32319d8",
+    "figures/dc-proof.png": "488ee3e5c448f23a30a6217f6ff7c9fefe380a589a6c716c5499ac6821f5a431",
     "figures/delay.png": "33cb6a6b2af37ee7ff3d80668e3a44feb4a5e1a812c3888068681980fc1cffbf",
     "figures/explore.html": "3648f293ee089bcce6af7425c490ba50feeced866f949a916447138728a9b3c6",
     "figures/jitter.png": "d9f0f981e449c8d9987ec45029c2043a18ff65e3b7359ecee1192a4b4c86e9a1",
@@ -66,6 +82,7 @@
     "results/model_parameters.csv": "eaae5ca673e4965427d982107fcb55318163faf137404782ffea4f341b4279d4",
     "results/ode_baseline.json": "3c56a7cff44046b382de711d861f944f838db83f9f70a4cb76d7969567459dfb",
     "results/periodicity.csv": "93ca5766006191fe762b4621b7cfac6ef4c71147e436d7e921ed811dc08cf9a2",
+    "results/proofs.json": "7f20ac1ccf0118e4c31fbb1b929e1508fd30ef5d22ba2f360777dedc01cf2a65",
     "results/pulse.csv": "3eb30d30efcd34afb398e1f7f3e2dd2879eaf39229521d61b079aa7954cc1378",
     "results/records.csv": "bbffcf2059ac6c5d0c6357a15f5945fed82d7cd60a3d43b96148ecc4062baf4c",
     "results/recovery.csv": "15727a82c99d1339716b04bde414741ce8ce370c1030049e303e67783dcda8e2",
@@ -105,7 +122,9 @@
     "kiwisolver": "1.4.9",
     "pyparsing": "3.3.2",
     "packaging": "26.4",
-    "python-dateutil": "4.0.0"
+    "python-dateutil": "4.0.0",
+    "z3-solver": "4.13.3.0",
+    "cvc5": "1.3.1"
   },
   "threads": 1,
   "seeds": {
@@ -124,6 +143,29 @@
     "adaptive_check": 66
   },
   "units": "T=1, DAC peak=1. Frequencies in Hz in engine, MHz for exact.design.",
+  "formal_extension": {
+    "base_revision": "a04a3a05f8fcafab073c8864bedcb94dfe8000d8",
+    "roles": [
+      "reachable",
+      "bounded",
+      "deductive",
+      "smt",
+      "review_bounds",
+      "proof_review"
+    ],
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "fork_turns": "none",
+    "commands": [
+      "make formal",
+      "make lean-setup",
+      "make lean"
+    ],
+    "separate_lean_check": {
+      "lean": "4.19.0",
+      "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+    }
+  },
   "agent_settings": {
     "model": "gpt-6.3-astra",
     "reasoning_effort": "xhigh",
