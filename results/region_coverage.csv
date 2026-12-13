@@ -1,0 +1,641 @@
+design,start,phase_index,region_0.03_LSB
+E1,abrupt,0,smooth
+E1,abrupt,1,nonzero initial input
+E1,abrupt,2,nonzero initial input
+E1,abrupt,3,nonzero initial input
+E1,abrupt,4,nonzero initial input
+E1,abrupt,5,nonzero initial input
+E1,abrupt,6,nonzero initial input
+E1,abrupt,7,nonzero initial input
+E1,abrupt,8,nonzero initial input
+E1,abrupt,9,nonzero initial input
+E1,abrupt,10,nonzero initial input
+E1,abrupt,11,nonzero initial input
+E1,abrupt,12,nonzero initial input
+E1,abrupt,13,nonzero initial input
+E1,abrupt,14,nonzero initial input
+E1,abrupt,15,nonzero initial input
+E1,abrupt,16,nonzero initial input
+E1,abrupt,17,nonzero initial input
+E1,abrupt,18,nonzero initial input
+E1,abrupt,19,nonzero initial input
+E1,abrupt,20,nonzero initial input
+E1,abrupt,21,nonzero initial input
+E1,abrupt,22,nonzero initial input
+E1,abrupt,23,nonzero initial input
+E1,abrupt,24,nonzero initial input
+E1,abrupt,25,nonzero initial input
+E1,abrupt,26,nonzero initial input
+E1,abrupt,27,nonzero initial input
+E1,abrupt,28,nonzero initial input
+E1,abrupt,29,nonzero initial input
+E1,abrupt,30,nonzero initial input
+E1,abrupt,31,nonzero initial input
+E1,abrupt,32,smooth
+E1,abrupt,33,nonzero initial input
+E1,abrupt,34,nonzero initial input
+E1,abrupt,35,nonzero initial input
+E1,abrupt,36,nonzero initial input
+E1,abrupt,37,nonzero initial input
+E1,abrupt,38,nonzero initial input
+E1,abrupt,39,nonzero initial input
+E1,abrupt,40,nonzero initial input
+E1,abrupt,41,nonzero initial input
+E1,abrupt,42,nonzero initial input
+E1,abrupt,43,nonzero initial input
+E1,abrupt,44,nonzero initial input
+E1,abrupt,45,nonzero initial input
+E1,abrupt,46,nonzero initial input
+E1,abrupt,47,nonzero initial input
+E1,abrupt,48,nonzero initial input
+E1,abrupt,49,nonzero initial input
+E1,abrupt,50,nonzero initial input
+E1,abrupt,51,nonzero initial input
+E1,abrupt,52,nonzero initial input
+E1,abrupt,53,nonzero initial input
+E1,abrupt,54,nonzero initial input
+E1,abrupt,55,nonzero initial input
+E1,abrupt,56,nonzero initial input
+E1,abrupt,57,nonzero initial input
+E1,abrupt,58,nonzero initial input
+E1,abrupt,59,nonzero initial input
+E1,abrupt,60,nonzero initial input
+E1,abrupt,61,nonzero initial input
+E1,abrupt,62,nonzero initial input
+E1,abrupt,63,nonzero initial input
+E1_pair,abrupt,0,smooth
+E1_pair,abrupt,1,nonzero initial input
+E1_pair,abrupt,2,nonzero initial input
+E1_pair,abrupt,3,nonzero initial input
+E1_pair,abrupt,4,nonzero initial input
+E1_pair,abrupt,5,nonzero initial input
+E1_pair,abrupt,6,nonzero initial input
+E1_pair,abrupt,7,nonzero initial input
+E1_pair,abrupt,8,nonzero initial input
+E1_pair,abrupt,9,nonzero initial input
+E1_pair,abrupt,10,nonzero initial input
+E1_pair,abrupt,11,nonzero initial input
+E1_pair,abrupt,12,nonzero initial input
+E1_pair,abrupt,13,nonzero initial input
+E1_pair,abrupt,14,nonzero initial input
+E1_pair,abrupt,15,nonzero initial input
+E1_pair,abrupt,16,nonzero initial input
+E1_pair,abrupt,17,nonzero initial input
+E1_pair,abrupt,18,nonzero initial input
+E1_pair,abrupt,19,nonzero initial input
+E1_pair,abrupt,20,nonzero initial input
+E1_pair,abrupt,21,nonzero initial input
+E1_pair,abrupt,22,nonzero initial input
+E1_pair,abrupt,23,nonzero initial input
+E1_pair,abrupt,24,nonzero initial input
+E1_pair,abrupt,25,nonzero initial input
+E1_pair,abrupt,26,nonzero initial input
+E1_pair,abrupt,27,nonzero initial input
+E1_pair,abrupt,28,nonzero initial input
+E1_pair,abrupt,29,nonzero initial input
+E1_pair,abrupt,30,nonzero initial input
+E1_pair,abrupt,31,nonzero initial input
+E1_pair,abrupt,32,smooth
+E1_pair,abrupt,33,nonzero initial input
+E1_pair,abrupt,34,nonzero initial input
+E1_pair,abrupt,35,nonzero initial input
+E1_pair,abrupt,36,nonzero initial input
+E1_pair,abrupt,37,nonzero initial input
+E1_pair,abrupt,38,nonzero initial input
+E1_pair,abrupt,39,nonzero initial input
+E1_pair,abrupt,40,nonzero initial input
+E1_pair,abrupt,41,nonzero initial input
+E1_pair,abrupt,42,nonzero initial input
+E1_pair,abrupt,43,nonzero initial input
+E1_pair,abrupt,44,nonzero initial input
+E1_pair,abrupt,45,nonzero initial input
+E1_pair,abrupt,46,nonzero initial input
+E1_pair,abrupt,47,nonzero initial input
+E1_pair,abrupt,48,nonzero initial input
+E1_pair,abrupt,49,nonzero initial input
+E1_pair,abrupt,50,nonzero initial input
+E1_pair,abrupt,51,nonzero initial input
+E1_pair,abrupt,52,nonzero initial input
+E1_pair,abrupt,53,nonzero initial input
+E1_pair,abrupt,54,nonzero initial input
+E1_pair,abrupt,55,nonzero initial input
+E1_pair,abrupt,56,nonzero initial input
+E1_pair,abrupt,57,nonzero initial input
+E1_pair,abrupt,58,nonzero initial input
+E1_pair,abrupt,59,nonzero initial input
+E1_pair,abrupt,60,nonzero initial input
+E1_pair,abrupt,61,nonzero initial input
+E1_pair,abrupt,62,nonzero initial input
+E1_pair,abrupt,63,nonzero initial input
+retuned_direct,abrupt,0,different equations
+retuned_direct,abrupt,1,different equations
+retuned_direct,abrupt,2,different equations
+retuned_direct,abrupt,3,different equations
+retuned_direct,abrupt,4,different equations
+retuned_direct,abrupt,5,different equations
+retuned_direct,abrupt,6,different equations
+retuned_direct,abrupt,7,different equations
+retuned_direct,abrupt,8,different equations
+retuned_direct,abrupt,9,different equations
+retuned_direct,abrupt,10,different equations
+retuned_direct,abrupt,11,different equations
+retuned_direct,abrupt,12,different equations
+retuned_direct,abrupt,13,different equations
+retuned_direct,abrupt,14,different equations
+retuned_direct,abrupt,15,different equations
+retuned_direct,abrupt,16,different equations
+retuned_direct,abrupt,17,different equations
+retuned_direct,abrupt,18,different equations
+retuned_direct,abrupt,19,different equations
+retuned_direct,abrupt,20,different equations
+retuned_direct,abrupt,21,different equations
+retuned_direct,abrupt,22,different equations
+retuned_direct,abrupt,23,different equations
+retuned_direct,abrupt,24,different equations
+retuned_direct,abrupt,25,different equations
+retuned_direct,abrupt,26,different equations
+retuned_direct,abrupt,27,different equations
+retuned_direct,abrupt,28,different equations
+retuned_direct,abrupt,29,different equations
+retuned_direct,abrupt,30,different equations
+retuned_direct,abrupt,31,different equations
+retuned_direct,abrupt,32,different equations
+retuned_direct,abrupt,33,different equations
+retuned_direct,abrupt,34,different equations
+retuned_direct,abrupt,35,different equations
+retuned_direct,abrupt,36,different equations
+retuned_direct,abrupt,37,different equations
+retuned_direct,abrupt,38,different equations
+retuned_direct,abrupt,39,different equations
+retuned_direct,abrupt,40,different equations
+retuned_direct,abrupt,41,different equations
+retuned_direct,abrupt,42,different equations
+retuned_direct,abrupt,43,different equations
+retuned_direct,abrupt,44,different equations
+retuned_direct,abrupt,45,different equations
+retuned_direct,abrupt,46,different equations
+retuned_direct,abrupt,47,different equations
+retuned_direct,abrupt,48,different equations
+retuned_direct,abrupt,49,different equations
+retuned_direct,abrupt,50,different equations
+retuned_direct,abrupt,51,different equations
+retuned_direct,abrupt,52,different equations
+retuned_direct,abrupt,53,different equations
+retuned_direct,abrupt,54,different equations
+retuned_direct,abrupt,55,different equations
+retuned_direct,abrupt,56,different equations
+retuned_direct,abrupt,57,different equations
+retuned_direct,abrupt,58,different equations
+retuned_direct,abrupt,59,different equations
+retuned_direct,abrupt,60,different equations
+retuned_direct,abrupt,61,different equations
+retuned_direct,abrupt,62,different equations
+retuned_direct,abrupt,63,different equations
+retuned_no_direct,abrupt,0,different equations
+retuned_no_direct,abrupt,1,different equations
+retuned_no_direct,abrupt,2,different equations
+retuned_no_direct,abrupt,3,different equations
+retuned_no_direct,abrupt,4,different equations
+retuned_no_direct,abrupt,5,different equations
+retuned_no_direct,abrupt,6,different equations
+retuned_no_direct,abrupt,7,different equations
+retuned_no_direct,abrupt,8,different equations
+retuned_no_direct,abrupt,9,different equations
+retuned_no_direct,abrupt,10,different equations
+retuned_no_direct,abrupt,11,different equations
+retuned_no_direct,abrupt,12,different equations
+retuned_no_direct,abrupt,13,different equations
+retuned_no_direct,abrupt,14,different equations
+retuned_no_direct,abrupt,15,different equations
+retuned_no_direct,abrupt,16,different equations
+retuned_no_direct,abrupt,17,different equations
+retuned_no_direct,abrupt,18,different equations
+retuned_no_direct,abrupt,19,different equations
+retuned_no_direct,abrupt,20,different equations
+retuned_no_direct,abrupt,21,different equations
+retuned_no_direct,abrupt,22,different equations
+retuned_no_direct,abrupt,23,different equations
+retuned_no_direct,abrupt,24,different equations
+retuned_no_direct,abrupt,25,different equations
+retuned_no_direct,abrupt,26,different equations
+retuned_no_direct,abrupt,27,different equations
+retuned_no_direct,abrupt,28,different equations
+retuned_no_direct,abrupt,29,different equations
+retuned_no_direct,abrupt,30,different equations
+retuned_no_direct,abrupt,31,different equations
+retuned_no_direct,abrupt,32,different equations
+retuned_no_direct,abrupt,33,different equations
+retuned_no_direct,abrupt,34,different equations
+retuned_no_direct,abrupt,35,different equations
+retuned_no_direct,abrupt,36,different equations
+retuned_no_direct,abrupt,37,different equations
+retuned_no_direct,abrupt,38,different equations
+retuned_no_direct,abrupt,39,different equations
+retuned_no_direct,abrupt,40,different equations
+retuned_no_direct,abrupt,41,different equations
+retuned_no_direct,abrupt,42,different equations
+retuned_no_direct,abrupt,43,different equations
+retuned_no_direct,abrupt,44,different equations
+retuned_no_direct,abrupt,45,different equations
+retuned_no_direct,abrupt,46,different equations
+retuned_no_direct,abrupt,47,different equations
+retuned_no_direct,abrupt,48,different equations
+retuned_no_direct,abrupt,49,different equations
+retuned_no_direct,abrupt,50,different equations
+retuned_no_direct,abrupt,51,different equations
+retuned_no_direct,abrupt,52,different equations
+retuned_no_direct,abrupt,53,different equations
+retuned_no_direct,abrupt,54,different equations
+retuned_no_direct,abrupt,55,different equations
+retuned_no_direct,abrupt,56,different equations
+retuned_no_direct,abrupt,57,different equations
+retuned_no_direct,abrupt,58,different equations
+retuned_no_direct,abrupt,59,different equations
+retuned_no_direct,abrupt,60,different equations
+retuned_no_direct,abrupt,61,different equations
+retuned_no_direct,abrupt,62,different equations
+retuned_no_direct,abrupt,63,different equations
+removed,abrupt,0,different equations
+removed,abrupt,1,different equations
+removed,abrupt,2,different equations
+removed,abrupt,3,different equations
+removed,abrupt,4,different equations
+removed,abrupt,5,different equations
+removed,abrupt,6,different equations
+removed,abrupt,7,different equations
+removed,abrupt,8,different equations
+removed,abrupt,9,different equations
+removed,abrupt,10,different equations
+removed,abrupt,11,different equations
+removed,abrupt,12,different equations
+removed,abrupt,13,different equations
+removed,abrupt,14,different equations
+removed,abrupt,15,different equations
+removed,abrupt,16,different equations
+removed,abrupt,17,different equations
+removed,abrupt,18,different equations
+removed,abrupt,19,different equations
+removed,abrupt,20,different equations
+removed,abrupt,21,different equations
+removed,abrupt,22,different equations
+removed,abrupt,23,different equations
+removed,abrupt,24,different equations
+removed,abrupt,25,different equations
+removed,abrupt,26,different equations
+removed,abrupt,27,different equations
+removed,abrupt,28,different equations
+removed,abrupt,29,different equations
+removed,abrupt,30,different equations
+removed,abrupt,31,different equations
+removed,abrupt,32,different equations
+removed,abrupt,33,different equations
+removed,abrupt,34,different equations
+removed,abrupt,35,different equations
+removed,abrupt,36,different equations
+removed,abrupt,37,different equations
+removed,abrupt,38,different equations
+removed,abrupt,39,different equations
+removed,abrupt,40,different equations
+removed,abrupt,41,different equations
+removed,abrupt,42,different equations
+removed,abrupt,43,different equations
+removed,abrupt,44,different equations
+removed,abrupt,45,different equations
+removed,abrupt,46,different equations
+removed,abrupt,47,different equations
+removed,abrupt,48,different equations
+removed,abrupt,49,different equations
+removed,abrupt,50,different equations
+removed,abrupt,51,different equations
+removed,abrupt,52,different equations
+removed,abrupt,53,different equations
+removed,abrupt,54,different equations
+removed,abrupt,55,different equations
+removed,abrupt,56,different equations
+removed,abrupt,57,different equations
+removed,abrupt,58,different equations
+removed,abrupt,59,different equations
+removed,abrupt,60,different equations
+removed,abrupt,61,different equations
+removed,abrupt,62,different equations
+removed,abrupt,63,different equations
+E1,ramp,0,staircase
+E1,ramp,1,staircase
+E1,ramp,2,staircase
+E1,ramp,3,staircase
+E1,ramp,4,staircase
+E1,ramp,5,staircase
+E1,ramp,6,staircase
+E1,ramp,7,staircase
+E1,ramp,8,staircase
+E1,ramp,9,staircase
+E1,ramp,10,staircase
+E1,ramp,11,staircase
+E1,ramp,12,staircase
+E1,ramp,13,staircase
+E1,ramp,14,staircase
+E1,ramp,15,staircase
+E1,ramp,16,staircase
+E1,ramp,17,staircase
+E1,ramp,18,staircase
+E1,ramp,19,staircase
+E1,ramp,20,staircase
+E1,ramp,21,staircase
+E1,ramp,22,staircase
+E1,ramp,23,staircase
+E1,ramp,24,staircase
+E1,ramp,25,staircase
+E1,ramp,26,staircase
+E1,ramp,27,staircase
+E1,ramp,28,staircase
+E1,ramp,29,staircase
+E1,ramp,30,staircase
+E1,ramp,31,staircase
+E1,ramp,32,staircase
+E1,ramp,33,staircase
+E1,ramp,34,staircase
+E1,ramp,35,staircase
+E1,ramp,36,staircase
+E1,ramp,37,staircase
+E1,ramp,38,staircase
+E1,ramp,39,staircase
+E1,ramp,40,staircase
+E1,ramp,41,staircase
+E1,ramp,42,staircase
+E1,ramp,43,staircase
+E1,ramp,44,staircase
+E1,ramp,45,staircase
+E1,ramp,46,staircase
+E1,ramp,47,staircase
+E1,ramp,48,staircase
+E1,ramp,49,staircase
+E1,ramp,50,staircase
+E1,ramp,51,staircase
+E1,ramp,52,staircase
+E1,ramp,53,staircase
+E1,ramp,54,staircase
+E1,ramp,55,staircase
+E1,ramp,56,staircase
+E1,ramp,57,staircase
+E1,ramp,58,staircase
+E1,ramp,59,staircase
+E1,ramp,60,staircase
+E1,ramp,61,staircase
+E1,ramp,62,staircase
+E1,ramp,63,staircase
+E1_pair,ramp,0,staircase
+E1_pair,ramp,1,staircase
+E1_pair,ramp,2,staircase
+E1_pair,ramp,3,staircase
+E1_pair,ramp,4,staircase
+E1_pair,ramp,5,staircase
+E1_pair,ramp,6,staircase
+E1_pair,ramp,7,staircase
+E1_pair,ramp,8,staircase
+E1_pair,ramp,9,staircase
+E1_pair,ramp,10,staircase
+E1_pair,ramp,11,staircase
+E1_pair,ramp,12,staircase
+E1_pair,ramp,13,staircase
+E1_pair,ramp,14,staircase
+E1_pair,ramp,15,staircase
+E1_pair,ramp,16,staircase
+E1_pair,ramp,17,staircase
+E1_pair,ramp,18,staircase
+E1_pair,ramp,19,staircase
+E1_pair,ramp,20,staircase
+E1_pair,ramp,21,staircase
+E1_pair,ramp,22,staircase
+E1_pair,ramp,23,staircase
+E1_pair,ramp,24,staircase
+E1_pair,ramp,25,staircase
+E1_pair,ramp,26,staircase
+E1_pair,ramp,27,staircase
+E1_pair,ramp,28,staircase
+E1_pair,ramp,29,staircase
+E1_pair,ramp,30,staircase
+E1_pair,ramp,31,staircase
+E1_pair,ramp,32,staircase
+E1_pair,ramp,33,staircase
+E1_pair,ramp,34,staircase
+E1_pair,ramp,35,staircase
+E1_pair,ramp,36,staircase
+E1_pair,ramp,37,staircase
+E1_pair,ramp,38,staircase
+E1_pair,ramp,39,staircase
+E1_pair,ramp,40,staircase
+E1_pair,ramp,41,staircase
+E1_pair,ramp,42,staircase
+E1_pair,ramp,43,staircase
+E1_pair,ramp,44,staircase
+E1_pair,ramp,45,staircase
+E1_pair,ramp,46,staircase
+E1_pair,ramp,47,staircase
+E1_pair,ramp,48,staircase
+E1_pair,ramp,49,staircase
+E1_pair,ramp,50,staircase
+E1_pair,ramp,51,staircase
+E1_pair,ramp,52,staircase
+E1_pair,ramp,53,staircase
+E1_pair,ramp,54,staircase
+E1_pair,ramp,55,staircase
+E1_pair,ramp,56,staircase
+E1_pair,ramp,57,staircase
+E1_pair,ramp,58,staircase
+E1_pair,ramp,59,staircase
+E1_pair,ramp,60,staircase
+E1_pair,ramp,61,staircase
+E1_pair,ramp,62,staircase
+E1_pair,ramp,63,staircase
+retuned_direct,ramp,0,different equations
+retuned_direct,ramp,1,different equations
+retuned_direct,ramp,2,different equations
+retuned_direct,ramp,3,different equations
+retuned_direct,ramp,4,different equations
+retuned_direct,ramp,5,different equations
+retuned_direct,ramp,6,different equations
+retuned_direct,ramp,7,different equations
+retuned_direct,ramp,8,different equations
+retuned_direct,ramp,9,different equations
+retuned_direct,ramp,10,different equations
+retuned_direct,ramp,11,different equations
+retuned_direct,ramp,12,different equations
+retuned_direct,ramp,13,different equations
+retuned_direct,ramp,14,different equations
+retuned_direct,ramp,15,different equations
+retuned_direct,ramp,16,different equations
+retuned_direct,ramp,17,different equations
+retuned_direct,ramp,18,different equations
+retuned_direct,ramp,19,different equations
+retuned_direct,ramp,20,different equations
+retuned_direct,ramp,21,different equations
+retuned_direct,ramp,22,different equations
+retuned_direct,ramp,23,different equations
+retuned_direct,ramp,24,different equations
+retuned_direct,ramp,25,different equations
+retuned_direct,ramp,26,different equations
+retuned_direct,ramp,27,different equations
+retuned_direct,ramp,28,different equations
+retuned_direct,ramp,29,different equations
+retuned_direct,ramp,30,different equations
+retuned_direct,ramp,31,different equations
+retuned_direct,ramp,32,different equations
+retuned_direct,ramp,33,different equations
+retuned_direct,ramp,34,different equations
+retuned_direct,ramp,35,different equations
+retuned_direct,ramp,36,different equations
+retuned_direct,ramp,37,different equations
+retuned_direct,ramp,38,different equations
+retuned_direct,ramp,39,different equations
+retuned_direct,ramp,40,different equations
+retuned_direct,ramp,41,different equations
+retuned_direct,ramp,42,different equations
+retuned_direct,ramp,43,different equations
+retuned_direct,ramp,44,different equations
+retuned_direct,ramp,45,different equations
+retuned_direct,ramp,46,different equations
+retuned_direct,ramp,47,different equations
+retuned_direct,ramp,48,different equations
+retuned_direct,ramp,49,different equations
+retuned_direct,ramp,50,different equations
+retuned_direct,ramp,51,different equations
+retuned_direct,ramp,52,different equations
+retuned_direct,ramp,53,different equations
+retuned_direct,ramp,54,different equations
+retuned_direct,ramp,55,different equations
+retuned_direct,ramp,56,different equations
+retuned_direct,ramp,57,different equations
+retuned_direct,ramp,58,different equations
+retuned_direct,ramp,59,different equations
+retuned_direct,ramp,60,different equations
+retuned_direct,ramp,61,different equations
+retuned_direct,ramp,62,different equations
+retuned_direct,ramp,63,different equations
+retuned_no_direct,ramp,0,different equations
+retuned_no_direct,ramp,1,different equations
+retuned_no_direct,ramp,2,different equations
+retuned_no_direct,ramp,3,different equations
+retuned_no_direct,ramp,4,different equations
+retuned_no_direct,ramp,5,different equations
+retuned_no_direct,ramp,6,different equations
+retuned_no_direct,ramp,7,different equations
+retuned_no_direct,ramp,8,different equations
+retuned_no_direct,ramp,9,different equations
+retuned_no_direct,ramp,10,different equations
+retuned_no_direct,ramp,11,different equations
+retuned_no_direct,ramp,12,different equations
+retuned_no_direct,ramp,13,different equations
+retuned_no_direct,ramp,14,different equations
+retuned_no_direct,ramp,15,different equations
+retuned_no_direct,ramp,16,different equations
+retuned_no_direct,ramp,17,different equations
+retuned_no_direct,ramp,18,different equations
+retuned_no_direct,ramp,19,different equations
+retuned_no_direct,ramp,20,different equations
+retuned_no_direct,ramp,21,different equations
+retuned_no_direct,ramp,22,different equations
+retuned_no_direct,ramp,23,different equations
+retuned_no_direct,ramp,24,different equations
+retuned_no_direct,ramp,25,different equations
+retuned_no_direct,ramp,26,different equations
+retuned_no_direct,ramp,27,different equations
+retuned_no_direct,ramp,28,different equations
+retuned_no_direct,ramp,29,different equations
+retuned_no_direct,ramp,30,different equations
+retuned_no_direct,ramp,31,different equations
+retuned_no_direct,ramp,32,different equations
+retuned_no_direct,ramp,33,different equations
+retuned_no_direct,ramp,34,different equations
+retuned_no_direct,ramp,35,different equations
+retuned_no_direct,ramp,36,different equations
+retuned_no_direct,ramp,37,different equations
+retuned_no_direct,ramp,38,different equations
+retuned_no_direct,ramp,39,different equations
+retuned_no_direct,ramp,40,different equations
+retuned_no_direct,ramp,41,different equations
+retuned_no_direct,ramp,42,different equations
+retuned_no_direct,ramp,43,different equations
+retuned_no_direct,ramp,44,different equations
+retuned_no_direct,ramp,45,different equations
+retuned_no_direct,ramp,46,different equations
+retuned_no_direct,ramp,47,different equations
+retuned_no_direct,ramp,48,different equations
+retuned_no_direct,ramp,49,different equations
+retuned_no_direct,ramp,50,different equations
+retuned_no_direct,ramp,51,different equations
+retuned_no_direct,ramp,52,different equations
+retuned_no_direct,ramp,53,different equations
+retuned_no_direct,ramp,54,different equations
+retuned_no_direct,ramp,55,different equations
+retuned_no_direct,ramp,56,different equations
+retuned_no_direct,ramp,57,different equations
+retuned_no_direct,ramp,58,different equations
+retuned_no_direct,ramp,59,different equations
+retuned_no_direct,ramp,60,different equations
+retuned_no_direct,ramp,61,different equations
+retuned_no_direct,ramp,62,different equations
+retuned_no_direct,ramp,63,different equations
+removed,ramp,0,different equations
+removed,ramp,1,different equations
+removed,ramp,2,different equations
+removed,ramp,3,different equations
+removed,ramp,4,different equations
+removed,ramp,5,different equations
+removed,ramp,6,different equations
+removed,ramp,7,different equations
+removed,ramp,8,different equations
+removed,ramp,9,different equations
+removed,ramp,10,different equations
+removed,ramp,11,different equations
+removed,ramp,12,different equations
+removed,ramp,13,different equations
+removed,ramp,14,different equations
+removed,ramp,15,different equations
+removed,ramp,16,different equations
+removed,ramp,17,different equations
+removed,ramp,18,different equations
+removed,ramp,19,different equations
+removed,ramp,20,different equations
+removed,ramp,21,different equations
+removed,ramp,22,different equations
+removed,ramp,23,different equations
+removed,ramp,24,different equations
+removed,ramp,25,different equations
+removed,ramp,26,different equations
+removed,ramp,27,different equations
+removed,ramp,28,different equations
+removed,ramp,29,different equations
+removed,ramp,30,different equations
+removed,ramp,31,different equations
+removed,ramp,32,different equations
+removed,ramp,33,different equations
+removed,ramp,34,different equations
+removed,ramp,35,different equations
+removed,ramp,36,different equations
+removed,ramp,37,different equations
+removed,ramp,38,different equations
+removed,ramp,39,different equations
+removed,ramp,40,different equations
+removed,ramp,41,different equations
+removed,ramp,42,different equations
+removed,ramp,43,different equations
+removed,ramp,44,different equations
+removed,ramp,45,different equations
+removed,ramp,46,different equations
+removed,ramp,47,different equations
+removed,ramp,48,different equations
+removed,ramp,49,different equations
+removed,ramp,50,different equations
+removed,ramp,51,different equations
+removed,ramp,52,different equations
+removed,ramp,53,different equations
+removed,ramp,54,different equations
+removed,ramp,55,different equations
+removed,ramp,56,different equations
+removed,ramp,57,different equations
+removed,ramp,58,different equations
+removed,ramp,59,different equations
+removed,ramp,60,different equations
+removed,ramp,61,different equations
+removed,ramp,62,different equations
+removed,ramp,63,different equations

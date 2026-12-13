@@ -1,0 +1,777 @@
+{
+  "model_sha256": "ae1e3da7cbca972a4e8b631c4a427f9476c68a496cab115297bb24f96577adbf",
+  "clock_mhz": 640,
+  "reset": "idle and zero input",
+  "ramp_clocks": 4096,
+  "edge": "main ±2 ps only, nominal RC",
+  "peak_upper_at_minus4": "0.63100000",
+  "theorem": "all n, either tie, |v|+η < 16/15, independently moving thresholds",
+  "models": {
+    "E1": {
+      "error_gain": "4.49463255",
+      "slew_gain": "2.63645354",
+      "edge_term": "0.01773407",
+      "jump_gain": "2.75725702",
+      "error_first_five_gt": "4.4092",
+      "starts": {
+        "abrupt_zero": {
+          "slope": "0.02485985",
+          "jump": "0.00000000",
+          "jump_term": "0.00000000",
+          "flash_plus_offset": "1.03589660"
+        },
+        "staircase": {
+          "slope": "0.02485985",
+          "jump": "0.00015406",
+          "jump_term": "0.00042479",
+          "flash_plus_offset": "1.03632139"
+        },
+        "continuous_linear": {
+          "slope": "0.02501390",
+          "jump": "0.00000000",
+          "jump_term": "0.00000000",
+          "flash_plus_offset": "1.03630275"
+        }
+      },
+      "smt_4mhz_at_quarter_lsb": [
+        {
+          "peak": "0.510",
+          "slope": "0.02010",
+          "flash_plus_offset": "1.06352354"
+        },
+        {
+          "peak": "0.498",
+          "slope": "0.01956",
+          "flash_plus_offset": "1.05009985"
+        }
+      ],
+      "tones": {
+        "0": {
+          "1": {
+            "smooth": {
+              "peak": "0.73038",
+              "slope": "0.00717049",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666090"
+            },
+            "staircase": {
+              "peak": "0.72990",
+              "slope": "0.00716578",
+              "jump": "0.00017820",
+              "flash_plus_offset": "1.06665982"
+            }
+          },
+          "3.68": {
+            "smooth": {
+              "peak": "0.68412",
+              "slope": "0.02471611",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665911"
+            },
+            "staircase": {
+              "peak": "0.68370",
+              "slope": "0.02470094",
+              "jump": "0.00016692",
+              "flash_plus_offset": "1.06665936"
+            }
+          },
+          "4": {
+            "smooth": {
+              "peak": "0.67899",
+              "slope": "0.02666388",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666432"
+            },
+            "staircase": {
+              "peak": "0.67857",
+              "slope": "0.02664739",
+              "jump": "0.00016567",
+              "flash_plus_offset": "1.06665764"
+            }
+          },
+          "4.013": {
+            "smooth": {
+              "peak": "0.67878",
+              "slope": "0.02674227",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666099"
+            },
+            "staircase": {
+              "peak": "0.67837",
+              "slope": "0.02672611",
+              "jump": "0.00016562",
+              "flash_plus_offset": "1.06666504"
+            }
+          },
+          "8": {
+            "smooth": {
+              "peak": "0.62075",
+              "slope": "0.04875360",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666284"
+            },
+            "staircase": {
+              "peak": "0.62040",
+              "slope": "0.04872611",
+              "jump": "0.00015147",
+              "flash_plus_offset": "1.06665800"
+            }
+          },
+          "12": {
+            "smooth": {
+              "peak": "0.57171",
+              "slope": "0.06735301",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665932"
+            },
+            "staircase": {
+              "peak": "0.57142",
+              "slope": "0.06731884",
+              "jump": "0.00013951",
+              "flash_plus_offset": "1.06666389"
+            }
+          },
+          "16": {
+            "smooth": {
+              "peak": "0.52985",
+              "slope": "0.08322866",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665473"
+            },
+            "staircase": {
+              "peak": "0.52960",
+              "slope": "0.08318939",
+              "jump": "0.00012930",
+              "flash_plus_offset": "1.06665771"
+            }
+          },
+          "20": {
+            "smooth": {
+              "peak": "0.49371",
+              "slope": "0.09693975",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666338"
+            },
+            "staircase": {
+              "peak": "0.49349",
+              "slope": "0.09689655",
+              "jump": "0.00012049",
+              "flash_plus_offset": "1.06666171"
+            }
+          }
+        },
+        "1/250": {
+          "1": {
+            "smooth": {
+              "peak": "0.70896",
+              "slope": "0.00696020",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666501"
+            },
+            "staircase": {
+              "peak": "0.70849",
+              "slope": "0.00695559",
+              "jump": "0.00017298",
+              "flash_plus_offset": "1.06665981"
+            }
+          },
+          "3.68": {
+            "smooth": {
+              "peak": "0.66405",
+              "slope": "0.02399101",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665595"
+            },
+            "staircase": {
+              "peak": "0.66365",
+              "slope": "0.02397656",
+              "jump": "0.00016203",
+              "flash_plus_offset": "1.06666461"
+            }
+          },
+          "4": {
+            "smooth": {
+              "peak": "0.65907",
+              "slope": "0.02588163",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666048"
+            },
+            "staircase": {
+              "peak": "0.65867",
+              "slope": "0.02586592",
+              "jump": "0.00016081",
+              "flash_plus_offset": "1.06666246"
+            }
+          },
+          "4.013": {
+            "smooth": {
+              "peak": "0.65887",
+              "slope": "0.02595786",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666146"
+            },
+            "staircase": {
+              "peak": "0.65847",
+              "slope": "0.02594210",
+              "jump": "0.00016076",
+              "flash_plus_offset": "1.06666316"
+            }
+          },
+          "8": {
+            "smooth": {
+              "peak": "0.60254",
+              "slope": "0.04732339",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666068"
+            },
+            "staircase": {
+              "peak": "0.60220",
+              "slope": "0.04729669",
+              "jump": "0.00014703",
+              "flash_plus_offset": "1.06665569"
+            }
+          },
+          "12": {
+            "smooth": {
+              "peak": "0.55494",
+              "slope": "0.06537734",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665908"
+            },
+            "staircase": {
+              "peak": "0.55466",
+              "slope": "0.06534435",
+              "jump": "0.00013542",
+              "flash_plus_offset": "1.06666550"
+            }
+          },
+          "16": {
+            "smooth": {
+              "peak": "0.51431",
+              "slope": "0.08078764",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665762"
+            },
+            "staircase": {
+              "peak": "0.51407",
+              "slope": "0.08074994",
+              "jump": "0.00012551",
+              "flash_plus_offset": "1.06666429"
+            }
+          },
+          "20": {
+            "smooth": {
+              "peak": "0.47923",
+              "slope": "0.09409660",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666608"
+            },
+            "staircase": {
+              "peak": "0.47901",
+              "slope": "0.09405341",
+              "jump": "0.00011695",
+              "flash_plus_offset": "1.06665467"
+            }
+          }
+        },
+        "1/30": {
+          "1": {
+            "smooth": {
+              "peak": "0.55185",
+              "slope": "0.00541778",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666438"
+            },
+            "staircase": {
+              "peak": "0.55149",
+              "slope": "0.00541425",
+              "jump": "0.00013465",
+              "flash_plus_offset": "1.06666634"
+            }
+          },
+          "3.68": {
+            "smooth": {
+              "peak": "0.51690",
+              "slope": "0.01867473",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666571"
+            },
+            "staircase": {
+              "peak": "0.51658",
+              "slope": "0.01866317",
+              "jump": "0.00012612",
+              "flash_plus_offset": "1.06666298"
+            }
+          },
+          "4": {
+            "smooth": {
+              "peak": "0.51302",
+              "slope": "0.02014625",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666531"
+            },
+            "staircase": {
+              "peak": "0.51270",
+              "slope": "0.02013369",
+              "jump": "0.00012518",
+              "flash_plus_offset": "1.06665734"
+            }
+          },
+          "4.013": {
+            "smooth": {
+              "peak": "0.51286",
+              "slope": "0.02020543",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666133"
+            },
+            "staircase": {
+              "peak": "0.51255",
+              "slope": "0.02019321",
+              "jump": "0.00012514",
+              "flash_plus_offset": "1.06666416"
+            }
+          },
+          "8": {
+            "smooth": {
+              "peak": "0.46901",
+              "slope": "0.03683597",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665698"
+            },
+            "staircase": {
+              "peak": "0.46875",
+              "slope": "0.03681555",
+              "jump": "0.00011445",
+              "flash_plus_offset": "1.06665871"
+            }
+          },
+          "12": {
+            "smooth": {
+              "peak": "0.43196",
+              "slope": "0.05088910",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665740"
+            },
+            "staircase": {
+              "peak": "0.43174",
+              "slope": "0.05086318",
+              "jump": "0.00010541",
+              "flash_plus_offset": "1.06665971"
+            }
+          },
+          "16": {
+            "smooth": {
+              "peak": "0.40034",
+              "slope": "0.06288527",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666475"
+            },
+            "staircase": {
+              "peak": "0.40015",
+              "slope": "0.06285543",
+              "jump": "0.00009770",
+              "flash_plus_offset": "1.06666546"
+            }
+          },
+          "20": {
+            "smooth": {
+              "peak": "0.37303",
+              "slope": "0.07324428",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666579"
+            },
+            "staircase": {
+              "peak": "0.37286",
+              "slope": "0.07321090",
+              "jump": "0.00009104",
+              "flash_plus_offset": "1.06665881"
+            }
+          }
+        }
+      }
+    },
+    "E1_pair": {
+      "error_gain": "4.49463415",
+      "slew_gain": "2.66939708",
+      "edge_term": "0.03323378",
+      "jump_gain": "2.77467035",
+      "error_first_five_gt": "4.4092",
+      "starts": {
+        "abrupt_zero": {
+          "slope": "0.02485985",
+          "jump": "0.00000000",
+          "jump_term": "0.00000000",
+          "flash_plus_offset": "1.05221540"
+        },
+        "staircase": {
+          "slope": "0.02485985",
+          "jump": "0.00015406",
+          "jump_term": "0.00042747",
+          "flash_plus_offset": "1.05264287"
+        },
+        "continuous_linear": {
+          "slope": "0.02501390",
+          "jump": "0.00000000",
+          "jump_term": "0.00000000",
+          "flash_plus_offset": "1.05262662"
+        }
+      },
+      "smt_4mhz_at_quarter_lsb": [
+        {
+          "peak": "0.498",
+          "slope": "0.01956",
+          "flash_plus_offset": "1.06624395"
+        },
+        {
+          "peak": "0.490",
+          "slope": "0.01925",
+          "flash_plus_offset": "1.05741644"
+        }
+      ],
+      "tones": {
+        "0": {
+          "1": {
+            "smooth": {
+              "peak": "0.71505",
+              "slope": "0.00701999",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666519"
+            },
+            "staircase": {
+              "peak": "0.71457",
+              "slope": "0.00701528",
+              "jump": "0.00017446",
+              "flash_plus_offset": "1.06665669"
+            }
+          },
+          "3.68": {
+            "smooth": {
+              "peak": "0.66924",
+              "slope": "0.02417852",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665812"
+            },
+            "staircase": {
+              "peak": "0.66883",
+              "slope": "0.02416371",
+              "jump": "0.00016329",
+              "flash_plus_offset": "1.06666166"
+            }
+          },
+          "4": {
+            "smooth": {
+              "peak": "0.66416",
+              "slope": "0.02608151",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665796"
+            },
+            "staircase": {
+              "peak": "0.66376",
+              "slope": "0.02606580",
+              "jump": "0.00016206",
+              "flash_plus_offset": "1.06666569"
+            }
+          },
+          "4.013": {
+            "smooth": {
+              "peak": "0.66396",
+              "slope": "0.02615839",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666318"
+            },
+            "staircase": {
+              "peak": "0.66355",
+              "slope": "0.02614224",
+              "jump": "0.00016200",
+              "flash_plus_offset": "1.06665957"
+            }
+          },
+          "8": {
+            "smooth": {
+              "peak": "0.60661",
+              "slope": "0.04764305",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666427"
+            },
+            "staircase": {
+              "peak": "0.60627",
+              "slope": "0.04761634",
+              "jump": "0.00014802",
+              "flash_plus_offset": "1.06666368"
+            }
+          },
+          "12": {
+            "smooth": {
+              "peak": "0.55823",
+              "slope": "0.06576493",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665876"
+            },
+            "staircase": {
+              "peak": "0.55794",
+              "slope": "0.06573077",
+              "jump": "0.00013622",
+              "flash_plus_offset": "1.06665554"
+            }
+          },
+          "16": {
+            "smooth": {
+              "peak": "0.51700",
+              "slope": "0.08121018",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665827"
+            },
+            "staircase": {
+              "peak": "0.51675",
+              "slope": "0.08117091",
+              "jump": "0.00012616",
+              "flash_plus_offset": "1.06665349"
+            }
+          },
+          "20": {
+            "smooth": {
+              "peak": "0.48144",
+              "slope": "0.09453054",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665560"
+            },
+            "staircase": {
+              "peak": "0.48123",
+              "slope": "0.09448930",
+              "jump": "0.00011749",
+              "flash_plus_offset": "1.06666151"
+            }
+          }
+        },
+        "1/250": {
+          "1": {
+            "smooth": {
+              "peak": "0.69363",
+              "slope": "0.00680970",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666238"
+            },
+            "staircase": {
+              "peak": "0.69317",
+              "slope": "0.00680519",
+              "jump": "0.00016924",
+              "flash_plus_offset": "1.06665993"
+            }
+          },
+          "3.68": {
+            "smooth": {
+              "peak": "0.64920",
+              "slope": "0.02345451",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666399"
+            },
+            "staircase": {
+              "peak": "0.64880",
+              "slope": "0.02344006",
+              "jump": "0.00015840",
+              "flash_plus_offset": "1.06666492"
+            }
+          },
+          "4": {
+            "smooth": {
+              "peak": "0.64427",
+              "slope": "0.02530043",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666148"
+            },
+            "staircase": {
+              "peak": "0.64387",
+              "slope": "0.02528472",
+              "jump": "0.00015720",
+              "flash_plus_offset": "1.06665572"
+            }
+          },
+          "4.013": {
+            "smooth": {
+              "peak": "0.64407",
+              "slope": "0.02537478",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665995"
+            },
+            "staircase": {
+              "peak": "0.64368",
+              "slope": "0.02535941",
+              "jump": "0.00015715",
+              "flash_plus_offset": "1.06666496"
+            }
+          },
+          "8": {
+            "smooth": {
+              "peak": "0.58844",
+              "slope": "0.04621598",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666339"
+            },
+            "staircase": {
+              "peak": "0.58811",
+              "slope": "0.04619006",
+              "jump": "0.00014359",
+              "flash_plus_offset": "1.06666261"
+            }
+          },
+          "12": {
+            "smooth": {
+              "peak": "0.54151",
+              "slope": "0.06379515",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665918"
+            },
+            "staircase": {
+              "peak": "0.54123",
+              "slope": "0.06376217",
+              "jump": "0.00013214",
+              "flash_plus_offset": "1.06665778"
+            }
+          },
+          "16": {
+            "smooth": {
+              "peak": "0.50152",
+              "slope": "0.07877859",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666593"
+            },
+            "staircase": {
+              "peak": "0.50128",
+              "slope": "0.07874089",
+              "jump": "0.00012239",
+              "flash_plus_offset": "1.06666488"
+            }
+          },
+          "20": {
+            "smooth": {
+              "peak": "0.46702",
+              "slope": "0.09169918",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665611"
+            },
+            "staircase": {
+              "peak": "0.46681",
+              "slope": "0.09165794",
+              "jump": "0.00011397",
+              "flash_plus_offset": "1.06665225"
+            }
+          }
+        },
+        "1/30": {
+          "1": {
+            "smooth": {
+              "peak": "0.53657",
+              "slope": "0.00526777",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666229"
+            },
+            "staircase": {
+              "peak": "0.53622",
+              "slope": "0.00526433",
+              "jump": "0.00013092",
+              "flash_plus_offset": "1.06666637"
+            }
+          },
+          "3.68": {
+            "smooth": {
+              "peak": "0.50220",
+              "slope": "0.01814365",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666313"
+            },
+            "staircase": {
+              "peak": "0.50189",
+              "slope": "0.01813245",
+              "jump": "0.00012254",
+              "flash_plus_offset": "1.06666324"
+            }
+          },
+          "4": {
+            "smooth": {
+              "peak": "0.49839",
+              "slope": "0.01957174",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666527"
+            },
+            "staircase": {
+              "peak": "0.49808",
+              "slope": "0.01955956",
+              "jump": "0.00012161",
+              "flash_plus_offset": "1.06666018"
+            }
+          },
+          "4.013": {
+            "smooth": {
+              "peak": "0.49823",
+              "slope": "0.01962904",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665823"
+            },
+            "staircase": {
+              "peak": "0.49793",
+              "slope": "0.01961722",
+              "jump": "0.00012157",
+              "flash_plus_offset": "1.06666399"
+            }
+          },
+          "8": {
+            "smooth": {
+              "peak": "0.45520",
+              "slope": "0.03575133",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666502"
+            },
+            "staircase": {
+              "peak": "0.45494",
+              "slope": "0.03573091",
+              "jump": "0.00011107",
+              "flash_plus_offset": "1.06665869"
+            }
+          },
+          "12": {
+            "smooth": {
+              "peak": "0.41890",
+              "slope": "0.04935050",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666660"
+            },
+            "staircase": {
+              "peak": "0.41868",
+              "slope": "0.04932458",
+              "jump": "0.00010222",
+              "flash_plus_offset": "1.06666104"
+            }
+          },
+          "16": {
+            "smooth": {
+              "peak": "0.38796",
+              "slope": "0.06094062",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06666524"
+            },
+            "staircase": {
+              "peak": "0.38777",
+              "slope": "0.06091078",
+              "jump": "0.00009468",
+              "flash_plus_offset": "1.06665829"
+            }
+          },
+          "20": {
+            "smooth": {
+              "peak": "0.36127",
+              "slope": "0.07093521",
+              "jump": "0.00000000",
+              "flash_plus_offset": "1.06665477"
+            },
+            "staircase": {
+              "peak": "0.36111",
+              "slope": "0.07090379",
+              "jump": "0.00008817",
+              "flash_plus_offset": "1.06665554"
+            }
+          }
+        }
+      }
+    }
+  }
+}
