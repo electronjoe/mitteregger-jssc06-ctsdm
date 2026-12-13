@@ -6,13 +6,21 @@
 > Gerhard Mitteregger, Christian Ebner, Stephan Mechnig, Thomas Blon, Christophe Holuigue and Ernesto Romani<br>
 > *IEEE Journal of Solid-State Circuits*, vol. 41, no. 12, December 2006, pp. 2641–2649 · [DOI 10.1109/JSSC.2006.884332](https://doi.org/10.1109/JSSC.2006.884332)
 
-**We recovered how the converter compensates for a half-clock delay.** At 640 MHz, each four-bit decision takes 781.25 ps to reach the analog feedback path. Two copies of the decision arrive half a clock apart. Subtracting them creates a short current pulse whenever the code changes. We derived how to set the current and two other gains so the correction is exact at every decision, even with the resonator connected.
+**We recovered how the converter compensates for a half-clock delay.** At 640 MHz, each four-bit decision takes 781.25 ps to reach the analog feedback path. Two copies of the decision arrive half a clock apart. Subtracting them creates a short current pulse whenever the code changes. We derived how to set the current and two other gains so the feedback contribution matches the ideal summer at every decision, even with the resonator connected. The analog signal paths can still differ.
 
-**No high-confidence errors found in the claims we could check.** We examined the equations, all 19 figures and Table I. The authors measured a fabricated chip. We tested a reconstruction with assumed gains, voltage scaling and ideal components. The [independent review](reviews/2026-12-13-a04a3a0.md) confirmed the core derivation and challenged how **we** designed controls and reported precision. This revision [answers all 12 findings](docs/review-response.md).
+**No high-confidence errors found in the claims we could check.** We examined the equations, all 19 figures and Table I. The authors measured a fabricated chip. We tested a reconstruction with assumed gains, voltage scaling and ideal components. The [independent review](reviews/2026-12-13-a04a3a0.md) confirmed the core derivation and challenged how **we** designed controls and reported precision. The [first response](docs/review-response.md) addresses its 12 findings.
 
 **How we checked it.** We translated the diagrams into equations, built two Python simulators and compared their decisions. A compiled C loop ran the long sweeps. GNU Octave checked the numerical integration. Lean, two constraint solvers and interval arithmetic checked specific mathematical claims. [Tools, substitutions and limits](#how-we-did-it)
 
 [Technical note for the designers](docs/note.md) · [Two-clock diagram](figures/architecture.png) · [Proofs and assumptions](formal/README.md) · [Comparison table](results/comparison.csv)
+
+## Phase III · Can the loop keep working after overload?
+
+**Yes, in specific cases we can prove it stays bounded forever.** Consider a 3.68 MHz sine at −0.6 dB, gradually switched on over 4,096 clocks. At phase 0 or π both models must cross our flash limit again and again. Yet every internal state stays below 9.62 in magnitude, even between samples. The simulation guard is 32. The proof covers the ideal equations at nominal timing and RC with ideal thresholds and an idle reset. It leaves signal quality and the chip’s actual voltage limits open.
+
+A louder input shows why this distinction matters. We held the starting phase fixed in two more tests of the direct summer. At −0.6 dB the same bounded behavior persists. At −0.4 dB the first simulation guard crossings come after **1,258,781 and 1,136,503 clocks**. A short run would miss both. [All-time proof](formal/saturation.md) · [Same-phase comparison](formal/phase_controls.md) · [Response to Fable 5.2’s ten findings](docs/formal-review-response.md)
+
+**These findings concern our reconstruction.** The paper reports measured silicon. We added mathematical guarantees and counterexamples for explicitly stated models. We found no high-confidence error in the paper.
 
 ## What does the correction buy?
 
@@ -44,25 +52,44 @@ Each trial includes 4,096 startup clocks and 32,768 measured clocks. We stop if 
 
 ## What formal verification adds to our reconstruction
 
-A simulation follows one waveform for a finite time. Some of our proofs cover **every future decision**. All start from zero states and an idle DAC. We call a flash input above 16/15 of DAC peak in magnitude an excursion or overload. Choosing an outer code is allowed. A flash excursion, a simulation stop at a state limit of 32 and the chip’s protection circuit are three different events.
+A four-bit flash quantizer picks one of 16 codes every clock. With DAC endpoints at ±1, adjacent codes differ by 2/15. We call a flash input above **16/15 in magnitude** an excursion or overload. Picking an outer code is allowed. Crossing the flash limit, crossing our state guard and triggering a chip protection circuit are different events.
 
-| Question about our reconstruction | What we checked |
+### Comparator offsets at the same input level
+
+Our first proof allowed threshold shifts of 0.004 of DAC peak, or **0.03 LSB**. The [post-trim design bound](data/claims.csv) in §III.A.3 is below **0.25 LSB**, equivalent to 1/30 of peak under our assumed scale. There is no measured offset distribution here. Phase III tests the larger allowance directly.
+
+* **4 MHz, −4 dB.** Both models stay inside the nominal flash window forever. Each of the 15 thresholds can move independently by up to 0.25 LSB at every decision. This includes any fixed vector within the limit.
+* **16 MHz, −4 dB.** Two specific fixed offset patterns, each just inside the design bound, cause a first excursion at decision 89 for the summer and 31 for the pair. They show possibility, with no estimate of how common either pattern would be.
+
+Both start at zero phase from idle, with exact timing and nominal RC. The 4 MHz result bounds the flash drive itself. Requiring another 0.25 LSB of clearance remains open. [Offsets, search and proof](formal/offsets.md) · [Replayable examples](results/offsets.json)
+
+![Guaranteed flash bounds for every comparator history at 4 MHz and fixed-offset counterexamples at 16 MHz](figures/offsets.png)
+
+### Which experiments have a guarantee?
+
+All rows start with zero states and idle feedback. Signal levels use modeled DAC peak. A hard ±2 ps edge limit is an assumed bound on every clock. The paper’s 400 fs RMS figure cannot establish such a bound.
+
+| Experiment | All-time result and limits |
 |---|---|
-| [Smooth signals](formal/continuous.md) | The direct summer and the nominal DAC pair stay in range from zero input at peak ≤0.64 and slope ≤0.026 per clock. Only the main edge moves, by at most ±2 ps every clock. Sampling and the late edge are fixed. A 400 fs RMS clock figure cannot guarantee that hard limit. |
-| [Threshold errors](formal/smt.md) | Under those assumptions, each comparator can move independently by ±0.004 of DAC peak, **0.03 LSB**. The post-trim design target in §III.A.3 is below 0.25 LSB, equivalent to 1/30 of peak at our assumed scale. The paper gives no measured distribution here. Z3 and cvc5 check the same encoding, which shares its kernels with the smooth-input proof. |
-| [RC tolerance](docs/rc.md) | The same smooth inputs stay in range for any fixed common RC error within ±2% with exact timing and ideal thresholds. |
-| [Abrupt changes](formal/invariant.md) | Direct summer only, ideal timing and thresholds. Every sequence held one clock per value is safe through peak **0.254480**. One sequence of peak ≤**0.254485** exceeds the limit at decision 19. |
-| [Constant input from reset](formal/bounded.md) | The direct summer has three separate safe intervals at ideal timing and thresholds, with upper ties. Deleting the correction with the gains frozen makes every constant cross by decision 12. The redesigned control is a different experiment. |
-| [Linear stability](formal/gain.md) | The frozen linear model requires a constant quantizer gain between approximately 0.44635 and 1.33333. |
-| [Feedback identity](formal/equivalence.md) | [Lean](formal/lean/Feedback.lean) starts with transformed error coordinates and forced code changes at exact timing. With zero external drive the sampled error vanishes. Three exact incremental observations identify the gains. Two can miss a wrong gain. |
+| [4.013 MHz at −4 dB](formal/region.md) | For E1 and its nominal pair, **all 64 staircase phases** and **2 of 64 abrupt phases** per design stay in range. The other 62 abrupt starts have nonzero initial input. The redesigned filters and deletion have different equations. Only the main edge moves by ±2 ps. Thresholds may move by 0.03 LSB. [All 640 conditions](results/region_coverage.csv) |
+| [Smooth inputs with joint uncertainty](formal/joint.md) | From zero input, peak ≤0.64 and slew ≤0.026 per clock, both models pass with any fixed common RC error within ±2%, every applicable feedback edge independently within ±2 ps, and 0.03 LSB shifts at fixed sampling. With ideal thresholds, samples after reset can also move by ±2 ps. Combining both allowances at this peak remains open. |
+| [Arbitrary value held for each clock](formal/held.md) | At ideal timing and thresholds every sequence through peak **0.254480** for the direct summer or **0.251520** for the pair stays in range. Specific sequences at **0.254485** and **0.251521** cross at decisions 19 and 22. |
+| [Feedback equivalence in Lean](formal/physical.md) | At exact timing Lean derives the two switches from the physical equations. With matched preload and zero input the sampled voltages agree for every forced history and for identical deterministic quantizers. A unit analog step with identical forced words leaves a nonzero first-sample residual. |
+| [Linear gain](formal/gain.md) | The frozen linear model requires a constant quantizer gain between approximately 0.44635 and 1.33333. This alone cannot predict nonlinear overload. |
 
-**Which experiments qualify?** At 4.013 MHz and −4 dB only the two zero-crossing phases of the 64 abrupt starts of E1 and its nominal pair meet the smooth theorem’s reset condition. Its continuity assumption excludes the staircase ramps. A 16 MHz tone at this level exceeds the slope limit. None of those exclusions predicts failure. Our proofs concern ideal real-valued equations. They cannot establish bit-for-bit floating-point equivalence, silicon headroom, noise or measured ENOB.
+### Why a single excursion can be misleading
 
-**Why the constant-input ranges have gaps.** With the direct summer, 0.44 overloads at decision 2 while 0.45 stays in range indefinitely. The larger input receives stronger feedback at decision 1. This example depends on our gains, reset and tie rule. We have no evidence of such a gap in the chip.
+With the direct summer a constant 0.44 crosses the limit at decision 2, returns at decision 3 and **never crosses again**. At 0.45 the next larger code changes the feedback and avoids the excursion altogether. These results assume upper ties and ideal timing and thresholds. The central safe DC interval changes when we change the feedback path or the common RC product.
 
-![Safe constant inputs from reset and the decisions at 0.44 and 0.45](figures/dc-proof.png)
+| Fixed RC error | Direct summer | Tracking pair |
+|---|---:|---:|
+| −2% | −0.5051 to 0.4225 | −0.5025 to 0.4190 |
+| Nominal | −0.5252 to 0.4378 | −0.5197 to 0.4332 |
+| +2% | −0.5458 to 0.4534 | −0.5372 to 0.4477 |
 
-[Proof guide and assumptions](formal/README.md) · [Machine-readable bounds and counterexample](results/proofs.json) · [Independent checks](formal/review.md)
+These are rounded endpoints of the interval containing zero. Use the [complete disjoint intervals](formal/dc_ranges.md) and [endpoint enclosures](results/dc_ranges.json) for decisions near a boundary. The three RC settings are separate tests. With the direct correction deleted and all other gains frozen, every constant crosses by decision 12. The redesigned control above uses different gains. [Fixed deletion proof](formal/bounded.md)
+
+[Proof guide](formal/README.md) · [Checked records](results/certificates.json) · [Independent derivation](formal/independent.md) · [Open questions](formal/README.md#review-and-open-questions)
 
 ## How we did it
 
@@ -74,13 +101,15 @@ Six GPT-6.3 Astra agents ran at xHigh reasoning effort for the reconstruction. T
 | Test the feedback | A 130 nm CMOS chip with three digital-to-analog converters (DACs) in the feedback loop | Python checked all 256 four-bit transitions. C ran [987 trials](results/delay.csv) varying delay, input level and compensation. | Transistor-level SPICE simulation with the original circuit, device models and calibration settings |
 | Compare spectra | Measured 4 and 16 MHz tones, Kaiser window | NumPy and SciPy analyzed 32,768 and 2,097,152 simulated output samples at an inferred 40 MS/s. We tried two substitute digital filters. | Raw bench recordings, the actual digital filter and calibrated input levels |
 
-Six more GPT-6.3 Astra agents at xHigh worked on the formal extension. They split up the algebra, reachability, constant-input analysis, solver checks and two independent reviews. The coordinator integrated the proofs, including Lean and a second solver. [The guide](formal/README.md) distinguishes the kernel-checked theorems from arguments that rely on the interval code.
+Six more GPT-6.3 Astra agents at xHigh worked on Phase II. They split up the algebra, reachability, constant-input analysis, solver checks and two independent reviews. The coordinator integrated the proofs, including Lean and a second solver. [The guide](formal/README.md) distinguishes the kernel-checked theorems from arguments that rely on the interval code.
 
 **What the cross-check tells us.** E1 matches the standard [Delta Sigma Toolbox recipe](docs/derivation.md#which-toolbox-design-is-this) `synthesizeNTF(3,16,1,4)`. We have no record of the authors’ exact script. The solvers share a circuit interpretation, state equations and quantizer conventions. The two models inferred slightly different correction gains (0.9615 and 0.9429). In a separate half-amplitude test they first disagreed on the 12th decision. With identical coefficients, both solvers agreed on [all 36,864 decisions](results/distributions.csv). That checks the implementation. The chip’s exact gains remain unknown.
 
 **Where the model falls short.** We assumed how input voltage maps to codes and omitted device noise and distortion. At 4 MHz the median signal-to-noise ratio across 32 starts was **88.5 dB** with our 20 MHz filter. The authors measured **76 dB**. [Measurement analysis](docs/performance.md) explains the differences in operating conditions and filtering. [GNU Octave](docs/octave.md) matched Python on all 256 decisions in the sparse-fit sine test. MATLAB and transistor-level SPICE remain untested.
 
-**Where to go next.** With the actual gains, reference voltages and settling limits we could check internal swings between decisions. [Further work](formal/README.md#review-and-open-questions) also includes moving the sampling and feedback edges separately and checking more of the interval arithmetic in a proof assistant.
+**Phase III checks.** Six additional GPT-6.3 Astra workers and four fresh reviewers ran at xHigh. One worker derived a separate bound from the equations before seeing our checker or its targets. Z3 and cvc5 recheck the same encoded obligations. The [independent calculation](formal/independent.md) uses different kernels and arithmetic. The [review response](docs/formal-review-response.md) lists what each check shares with the others.
+
+**Where to go next.** The actual gains, reference levels, settling limits and a measured offset distribution would connect more of these questions to silicon. [Further work](formal/README.md#review-and-open-questions) includes wider timing coverage, more phases and a machine-checked reachability proof.
 
 ## What changes when the feedback arrives late
 
@@ -104,7 +133,7 @@ make reproduce
 make compare
 ```
 
-`make compare` checks rebuilt numbers against the committed reference using [declared tolerances](docs/regression.md). Run `make test smoke` for a shorter check on a checkout with the reference data. With GNU Octave installed, `make octave` checks the companion. Run `make formal` before rebuilding to compare the Phase II proofs with the archived record and test the linear gain calculation. For the separate Lean proofs, install Lean 4.19.0 and run `make lean-setup` once, then `make lean`. [Setup and proof dependencies](formal/README.md#reproduce-and-challenge-the-results)
+`make compare` checks rebuilt numbers against the committed reference using [declared tolerances](docs/regression.md). Run `make test smoke` for a shorter check on a checkout with the reference data. With GNU Octave installed, `make octave` checks the companion. Run `make formal` before rebuilding to compare the Phase II proofs with the archived record and test the linear gain calculation. Run `make phase3-check` to replay the new certificates and `make audit` for the slower searches and independent checks. For the separate Lean proofs, install Lean 4.19.0 and run `make lean-setup` once, then `make lean`. [Setup and proof dependencies](formal/README.md#reproduce-and-challenge-the-results)
 
 The public build runs offline once dependencies are installed. It does not need the paper, licensed software or any account. The full build simulates more than 33 million clock cycles for the 16 MHz tone alone. For a quick check, `make test` runs known-answer fixtures, both loop models, circuit tests, compiled-kernel checks and the independent convolution review. See [commands, seeds and source fingerprint](docs/reproduction.md) and the [manifest](results/manifest.json).
 

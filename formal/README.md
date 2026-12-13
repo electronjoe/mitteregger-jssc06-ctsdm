@@ -2,13 +2,30 @@
 
 [Main study](../README.md) · [Numerical proof record](../results/proofs.json) · [Independent review](review.md) · [Interval review](ct_review.md)
 
-In 2006 Mitteregger and colleagues reported a fabricated converter and measured its performance. The [journal paper](https://doi.org/10.1109/JSSC.2006.884332) describes its loop and delay compensation on pp. 2641–2644. Our first study [reconstructed a plausible loop](../docs/derivation.md) and compared finite waveforms. This follow-up asks which conclusions hold for **all** code sequences, input signals or future decisions within that reconstruction. The guarantees below are additions to the reproduction. We chose the uncertainty ranges for these tests. The paper supplies no measured tolerances for these particular tests.
+In 2006 Mitteregger and colleagues reported a fabricated converter and measured its performance. The [journal paper](https://doi.org/10.1109/JSSC.2006.884332) describes its loop and delay compensation on pp. 2641–2644. Our first study [reconstructed a plausible loop](../docs/derivation.md) and compared finite waveforms. This follow-up asks which conclusions hold for **all** code sequences, input signals or future decisions within that reconstruction. The guarantees below are additions to the reproduction. We chose the uncertainty ranges for these tests. The [reported offset target](../data/claims.csv) below 0.25 LSB is a design specification. These calculations have no measured offset distribution.
 
 **Scope of findings.** We found no high-confidence error in the paper. Crossing the chosen quantizer limit is a property of our equations and initial conditions. Removal of the direct path is a deliberate control. The authors included delay compensation, and our reconstruction omits the chip’s overload protection.
 
 ## Start with the input
 
 The four-bit flash quantizer chooses a code every 1.5625 ns. The largest code has magnitude 1. With levels spaced by $2/15$, the nearest ideal code is within half a step as long as the sampled flash drive satisfies $|v_n|\le16/15$. We call a violation **overload**. Selecting an outer code is allowed. A single violation need not cause runaway. The state limit of 32 used to end simulations is a separate test.
+
+## Phase III results
+
+The [formal review](../reviews/2026-12-14-230ec13-formal.md) asked how far these checks reach into the actual experiments. Our [response](../docs/formal-review-response.md) records the changes and outstanding questions. All-time statements concern mathematical solutions of the indicated equations.
+
+| Question | Evidence and boundary |
+|---|---|
+| Can states stay bounded through recurring overload? | [The polygon proof](saturation.md) includes saturated outputs, both ties and intersample state limits. For the nominal summer and pair it covers the 3.68 MHz staircase at −0.6 dB and phases 0 and π. [Two more direct cases](phase_controls.md) isolate the level change at the same phases as the late stops. |
+| What about a full quarter-step comparator shift? | [The 4 MHz proof](offsets.md) covers all shifts up to 1/30 of DAC peak at −4 dB, zero phase and nominal RC and timing, using the nominal flash window. At 16 MHz two fixed vectors just below that limit cause strict excursions. |
+| Which starts qualify? | [The peak and slew region](region.md) adds the staircase jump to the first-excursion argument, with a full [coverage table](../results/region_coverage.csv). Smooth starts and staircase starts use different budgets. |
+| Can RC, both DAC edges and sampling move together? | [The joint check](joint.md) recomputes the motion and state bounds on every RC cell. Its 69 combinations include 51 certificates and 18 inconclusive cases. Sampling motion is instantaneous and the DAC schedule stays referenced to the grid. |
+| What changes for the pair? | [DC partitions](dc_ranges.md) cover all real constants at each of three fixed RC values per design. The [new search and exact checks](held.md) give a guaranteed peak of 0.251520 and a 0.251521 counterexample for the nominal pair. |
+| Which reasoning is independent? | A [second derivation](independent.md) starts from the equations and scalar convolutions, with a delayed reference and directed Decimal arithmetic. It checks the original smooth cases. Separate [geometric](../review/saturation_geometry.py) and [numerical](../review/saturation_replay.py) audits challenge the saturation calculation. |
+
+## Original certificates
+
+The three rows below preserve the scope of the original [Phase II record](../results/proofs.json). For the extended models and inputs use the [Phase III index](../results/certificates.json). The first solver calculation assumes nominal RC, fixed sampling and a fixed delayed edge.
 
 The original three safety calculations start from idle with zero integrator states and zero previous code. Decision 0 is taken before the first clock of integration. The following questions have different answers because the allowed waveforms differ.
 
@@ -40,7 +57,7 @@ The [integer-polynomial checker](equivalence.py) separately checks the coordinat
 ## Additional checks after external review
 
 * [Quantizer gain](gain.md) uses rational arithmetic and Routh–Hurwitz to locate both endpoints of the linear stability interval for E1. This is a constant-gain analysis.
-* [RC tolerance](../docs/rc.md) extends the nonlinear input guarantee to a common fixed RC product anywhere from 98% to 102% of nominal. This calculation uses exact timing, ideal thresholds and the interval checker. The separate allowances for timing errors and shifted thresholds have **not** been proved jointly with RC variation.
+* [RC tolerance](../docs/rc.md) extends the nonlinear input guarantee to a common fixed RC product anywhere from 98% to 102% of nominal. This calculation uses exact timing, ideal thresholds and the interval checker. See the [separate joint bounds](joint.md) for combined allowances and the remaining inconclusive cases.
 
 ## Reproduce and challenge the results
 
@@ -48,9 +65,13 @@ From the repository root, after installing [the pinned packages](../requirements
 
 ```sh
 make formal
+make phase3-check
+make audit
 ```
 
-This runs the formal regression tests, recomputes the [record](../results/proofs.json) and compares it byte for byte. Both Z3 and cvc5 solve the exported rational linear obligations. The second run enables internal proof and model checks in cvc5. The two solvers share the encoding and continuous-time enclosures. For the underlying queries and detailed results run
+The first command runs the formal tests and compares the original [record](../results/proofs.json) byte for byte. The second replays the [new records](../results/certificates.json) without rewriting them. The third runs both searches, same-phase controls, independent polygon checks, high-precision replay and dense numerical stress of joint timing. Use `make phase3` to regenerate the seven new numerical records, coverage labels, index and three figures. It also repeats the 24,006 finite DC observations excluded from the proof-only check.
+
+**Solver scope.** Both Z3 and cvc5 solve the exported rational linear obligations. The second run enables internal proof and model checks in cvc5. The two solvers share the encoding and continuous-time enclosures. For the underlying queries and detailed results run
 
 ```sh
 mkdir -p .build
@@ -77,7 +98,12 @@ The first command needs network access for the pinned Mathlib revision, its depe
 
 Six fresh GPT-6.3 Astra agents ran at xHigh for the geometric invariant, DC partition, algebraic derivation, SMT induction, [continuous-time audit](ct_review.md) and [independent proof review](review.md). The coordinator wrote the continuous-time enclosure, Lean proofs, second-solver replay, summary and plot. The algebra author also reviewed the Lean transcription. These checks share a model. They offer no independent identification of the actual circuit.
 
-The most useful follow-ups would be to measure or disclose a calibrated reference scale, the implemented gains and internal swing limits. Those would permit interval calculations over realistic coefficients and checks **between** decisions. A separate study could vary sampling time and the late DAC edge independently and include settling and recovery. Moving the interval enclosures and the induction over all code histories into a proof assistant would reduce the trusted numerical code. A claim about ENOB would also need noise and distortion models, the digital filter and calibrated captures.
+The [Phase III authors and reviewers](../docs/formal-review-response.md#who-checked-what) also worked with the same public reconstruction. None independently identified physical gains. The [frozen inputs](contract.py) protect certificate reproducibility. A SHA-256 match does not certify the mathematics.
+
+* Extend the quarter-step result to moving edges and component variation. Moving the main transition changes the first integrator’s accumulated charge, so the integer history alone no longer locates it exactly.
+* Tighten the paired bounds at phase indices 2 and 7, then try additional phases. Splitting a polygon by two prior words before taking its convex hull could reduce enclosure growth.
+* Check the interval kernels, rounding budgets, polygon containment and induction in a proof assistant. The current Lean theorems cover physical identities and existence, with separate assumptions on the analog drive.
+* Measured offset distributions, gains, reference levels and settling limits would help test internal swings. An ENOB claim would also need noise and distortion models, the digital filter and calibrated captures.
 
 ## Methods in context
 

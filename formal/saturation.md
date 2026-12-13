@@ -33,7 +33,7 @@ At −0.4 dB, replace the factor $10^{-3/100}$ by $10^{-2/100}$. Take the direct
 | 2 | 3,603 | 112,579 | 1,258,781 | [35.088541, 35.088542] |
 | 7 | 3,936 | 101,880 | 1,136,503 | [37.283042, 37.283043] |
 
-The clock count starts at 1 after decision 0. Add one to the first-excursion index for comparison to the archive’s `first_over_clock`. Both rows agree with the archived counts. Crossing 32 ends the simulator record. It establishes neither mathematical divergence nor a physical rail crossing. These two controls change both phase and amplitude relative to the all-time cases. They do not locate a boundary in amplitude.
+The clock count starts at 1 after decision 0. Add one to the first-excursion index for comparison to the archive’s `first_over_clock`. Both rows agree with the archived counts. Crossing 32 ends the simulator record. It establishes neither mathematical divergence nor a physical rail crossing. For the matching phases at −0.6 dB, see the [separate controlled comparison](phase_controls.md). These levels do not locate a stability boundary.
 
 ## Recover the first state from the words
 
@@ -127,4 +127,4 @@ python -m formal.saturation --check
 
 Omit `--check` to regenerate the JSON instead of comparing it byte for byte. Its SHA-256 values identify the integer maps and drive tables. The tests derive separate switched matrix exponentials and a trigonometric sum for the staircase integral, check both reset choices and both outer rays, and challenge the guard, ties, rounding and containment. They need no saved results. Replaying the complete proof requires the second command.
 
-The argument trusts the transcribed nominal equations, the interval routines shared with the CT proof, Python integer arithmetic, the polygon operations and the inductions above. The high-precision regressions are numerical checks. No proof assistant verifies this argument. The late-stop replay verifies two specific witnesses. The all-time proof applies only to the two stated phases and their stated models.
+The argument trusts the transcribed nominal equations, the interval routines shared with the CT proof, Python integer arithmetic, the polygon operations and the inductions above. The high-precision regressions are numerical checks. No proof assistant verifies this argument. The late-stop replay verifies two specific witnesses. The all-time proof on this page applies only to the two stated phases and their stated models. The [geometry audit](../review/saturation_geometry.py) checks successor inclusion and independently pulls the excursion test back through the relevant windows.

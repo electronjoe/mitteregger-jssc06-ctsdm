@@ -44,4 +44,4 @@ The original records, masks, delay grid, design family, burst tests and illustra
 
 ## What would improve the comparison most?
 
-Obtain the actual loop coefficients, signal and full-scale conventions, overload protection policy and decimator response. Then constrain the two design searches to the same signal response and startup requirement. A measured joint spectrum of the aperture and feedback edges would make the clock study more predictive. A next proof could combine fixed RC error with moving timing and mismatched thresholds. The current guarantees treat those cases separately.
+Obtain the actual loop coefficients, signal and full-scale conventions, overload protection policy and decimator response. Then constrain the two design searches to the same signal response and startup requirement. A measured joint spectrum of the aperture and feedback edges would make the clock study more predictive. [Phase III](formal-review-response.md) now combines fixed common RC error with moving timing and mismatched thresholds under explicit conditions.

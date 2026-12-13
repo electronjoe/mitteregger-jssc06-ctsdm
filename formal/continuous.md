@@ -22,6 +22,8 @@ The main feedback edge may move independently on each cycle within ±2 ps of 781
 
 Each number is rounded upward. Both totals are strictly below $16/15$. The difference in the timing terms is a comparison of upper bounds. It does not establish which design performs better.
 
+[Phase III](region.md) adds the missing staircase term. The [joint calculation](joint.md) separately treats RC, both edge errors and moving samples for continuous inputs.
+
 ## Keep the nonlinearity
 
 Let $w_n=(x_1,x_2,x_3,y_{n-1})$ include the stored word. With $v_n=Cw_n$, write the exact decision as $y_n=v_n+e_n$. This identity gives the nominal sample map $A$ and error column $B$ in [kernels](ctsdm_bound.py). No distribution or independence is assigned to $e_n$.

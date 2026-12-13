@@ -43,6 +43,8 @@ The [regression unit tests](../tests/test_regression.py) change known values in 
 
 The default **Make target** passes `--extensions` and checks **12,428 rows in 32 CSV files and 13 JSON records**. It covers the original grid plus the post-review phase, delay, stop, low-input, retuning, clock, RC and amplitude tables, the gain and RC certificates, reading checks, derived summary and display statistics. The original reviewed revision predates those files. To compare only the common baseline use `python tools/compare_results.py --ref a04a3a0` (6,685 rows in 18 CSV files and six JSON records). Both modes cover the 987 original delay trials, 216 amplitude trials, 4,800 spectral buckets, spectra and period tests, alias, masks, headroom, recovery and the two model baselines.
 
+In addition, the extended comparison requires exact text agreement on ten files. These are the original proof record, the seven Phase III records, the coverage CSV and the [certificate index](../results/certificates.json). The DC file includes finite-grid event classifications. If only those differ, separate the numerical issue from the mathematical classification with `python -m formal.dc_ranges --check` on a checkout with the saved file. `make phase3-check` replays all Phase III proofs and excludes the grid. None of the floating-point tolerances below apply to theorem bounds.
+
 The human-facing comparison and model parameter tables, rendered figures and environment manifest are outside this numerical diff. `make check` performs additional consistency checks. `make formal` compares the Phase II proof record separately, so run it **before** rebuilding to check the archived proof record.
 
 | Quantity | Acceptance rule |

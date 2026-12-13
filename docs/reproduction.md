@@ -8,6 +8,8 @@ python3.12 -m venv .venv
 python -m pip install -r requirements.txt
 make test smoke
 make formal
+make phase3-check
+make audit
 make reproduce
 make compare
 ```
@@ -22,6 +24,9 @@ The Makefile fixes the headless plotting backend, OpenBLAS and OpenMP thread cou
 | `make octave` | Check the companion with GNU Octave and the archived or rebuilt ODE baseline |
 | `make formal` | Formal regression tests, exact and interval calculations, Z3 obligations, cvc5 replay and proof record comparison |
 | `make formal-results` | Recompute the proof record and DC classification figure |
+| `make phase3-check` | Verify all seven Phase III records, their assumptions and coverage labels. Excludes the empirical DC sweep |
+| `make phase3` | Regenerate those records, the 640-case coverage file, the finite DC observations, the index and three figures |
+| `make audit` | Search for held and offset witnesses, check additional phases, validate polygon containment and independently replay numerical controls |
 | `make lean-setup` then `make lean` | Download the pinned Mathlib dependencies once, then check the proofs over real numbers |
 | `make core` | Frozen E1 and ODE records, circuit plot, anchors, cross-checks, DOP853 stress and phase-sensitive blocker checks |
 | `make sweeps` | Delay and gain controls, design alternatives, amplitude, recovery, alias and timing studies |
@@ -46,6 +51,6 @@ The offline explorer is a single HTML file. Download it and open it in a local b
 
 ## Follow-up work
 
-[The workflow](../.github/workflows/smoke.yml) runs the unit and proof regressions, five nonlinear cases, explorer controls, GNU Octave and Lean on pushes. **Run workflow** additionally requests a clean rebuild with archived outputs moved aside and a numerical comparison to Git. The regular push checks skip this more expensive job. The offline local rebuild is independent of GitHub Actions.
+[The workflow](../.github/workflows/smoke.yml) runs the unit and proof regressions, five nonlinear cases, explorer controls, GNU Octave, Lean, a macOS replay of the Phase III proof records and separate Linux audits on pushes. **Run workflow** additionally requests a clean rebuild with archived outputs moved aside and a numerical comparison to Git. The regular push checks skip this more expensive job. The offline local rebuild is independent of GitHub Actions.
 
 Replaying the retuned controls uses archived design parameters to avoid a local optimizer selecting a different solution across platforms. To repeat the search itself run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg python -m extensions.retune --optimize`. [Retuning details](retune.md#repeating-the-search) explain the feasibility and objective checks.

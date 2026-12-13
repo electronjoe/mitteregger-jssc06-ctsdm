@@ -83,7 +83,7 @@ $$
 
 Assume a first exit from either the centered box $|z|\le(0.30,0.25,0.60,0.60)$ or the flash range. Earlier states lie in the box, so multiplying the interval residual $A-A_0$ by that box bounds the extra forcing. Earlier errors satisfy $|e_n|\le1/15$. For each coordinate row and the flash row, sum the projected magnitudes through 24 lags using $A_0$. The geometric tail from the linked proof applies because $\|A_0^{24}\|_\infty\le10^{-6}$ in every cell. Add the input peak for the flash. The [resulting bounds](../results/rc_bound.json) put all four coordinates strictly inside their box and the flash inside range, excluding a first exit.
 
-This computer-assisted argument depends on the derivation and Python interval implementation. It gives no SNDR guarantee and assumes a common static error, ideal analog dynamics and exact decisions. Dynamic drift, stage mismatch, simultaneous timing errors and floating-point decision equivalence are outside its scope.
+This computer-assisted argument depends on the derivation and Python interval implementation. It gives no SNDR guarantee and assumes a common static error, ideal analog dynamics and exact decisions. Dynamic drift, stage mismatch and floating-point decision equivalence remain open. The [Phase III calculation](../formal/joint.md) separately covers joint edge and threshold uncertainty after refining the RC and time partitions.
 
 From the repository root with dependencies installed, run
 
