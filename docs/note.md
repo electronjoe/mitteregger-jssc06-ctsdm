@@ -40,28 +40,30 @@ The net **extra** impulse kernel, measured from the main edge, is $J\cos[\omega(
 
 This construction is ours. It identifies a sufficient realization consistent with the timing. It cannot establish the component values used on the die. Changing $q$ also changes the forward signal path in this realization. Equal sampled feedback need not give identical signal transfer, internal swings or nonlinear codes under a sine.
 
-## Change one thing
+## Testing the design choice
 
-Use a 4 MHz sinusoid at −4 dB relative to unit DAC peak. Keep the proper filter fixed for the removal test. After 4,096 settling clocks, measure 32,768 more through 20 MHz. A state magnitude above 32 ends the run.
+Fix the half-clock delay, the three NTF zeros and peak magnitude limit of 4. At −4 dB and 4.013 MHz, [retuning the other coefficients](retune.md) gives a functioning control without a direct path. The following are **phase ensembles** with the same 64 starts per design. We discard 4,096 ramp clocks and score 32,768 raw codes through 20 MHz. All ramped trials in the table completed. The last column repeats the experiment without the ramp.
 
-| Model | Main edge | Largest pole magnitude, unity gain | Result |
-|---|---:|---:|---:|
-| Ideal direct | ½ T | 0.449 | 88.00 dB SNDR |
-| Direct removed | ½ T | 1.509 | Limit at clock 29 |
-| Retuned DAC pair | ½ T | 0.449 | 87.16 dB SNDR |
-| Match isolated charge only | ½ T | 0.407 | 87.20 dB SNDR |
-| Zero-delay synthesis | 0 | 0.449 | 87.13 dB SNDR |
-| Same zero-delay filter, delayed | ½ T | 1.435 | Limit at clock 24 |
+| Design | Largest pole at unity gain | Mean in-band NTF power, dB | Ramp SNDR, dB ± SD | Abrupt stops |
+|---|---:|---:|---:|---:|
+| Retuned without direct path | 0.955 | −45.2 | 78.5 ± 0.4 | 20/64 |
+| E1 direct | 0.449 | −54.6 | 88.0 ± 0.5 | 0/64 |
+| E1 pair | 0.449 | −54.6 | 87.9 ± 0.3 | 0/64 |
+| Retuned with direct path | 0.871 | −61.3 | 94.6 ± 0.3 | 28/64 |
 
-The area-only loop can perform well despite failing the exact-return test. Conversely the retuned pair is more sensitive to moving only the first edge because the pulse width changes. Across ten design choices the compensated ideal loop gives **86.60–88.64 dB** and removing the direct term reaches the state limit in **22–29 clocks**. This checks the mechanism under a range of assumptions. It gives no global stability guarantee.
+E1 gains 9.5 dB over this redesigned control while improving its tolerance of abrupt starts. Searching both sides for minimum in-band power at the same peak limit increases the ramped difference to 16.1 dB. That search does not constrain abrupt starts. Neither search proves a global optimum. The control without a direct path actually has a wider linearized delay window in this model. [Pole locations and transfer gains](../results/retune_linear.csv) · [Paired differences](../results/retune_summary.csv)
 
-![Delay controls and nonlinear observations](../figures/delay.png)
+![Noise shaping and startup tradeoffs at equal peak limits](../figures/retune.png)
 
-The two independent starting points gave $D=0.96145$ and $0.94292$. Their first sine-code disagreement occurs at index 11. Once given the same coefficients, a matrix-exponential implementation and a separately written event-aware RK4 solver agree on **36,864 consecutive decisions**. Neither used the measured SNR as a target.
+The original 4 MHz switch-off test asks a narrower question. Holding E1’s other gains fixed moves the largest pole from 0.449 to 1.509. One zero-phase run hits our state guard at clock 29. Adding half-clock delay to a zero-delay synthesis without retuning similarly gives 1.435 and clock 24. Both diagnose the need to account for delay in design.
+
+At 4 MHz, the direct, coupled, area-only and zero-delay models all have median SNDR near 88 dB across 32 phases. [Their order changes](ensemble.md). An area-only design can score well and still fail the exact-return identity above. With the late edge pinned, the retuned pair is more sensitive to moving the first edge because the pulse width changes.
+
+The analytical and sparse-fit starting points gave $D=0.96145$ and $0.94292$. They share the topology, state equations and normalization. Their first sine-code disagreement occurs at index 11. With identical coefficients, a matrix-exponential implementation and separately written RK4 solver agree on **36,864 consecutive decisions**. This checks integration. A common misreading could survive it. [GNU Octave](octave.md) also checked the sparse-fit pulse and sine independently.
 
 ## Where the evidence stops
 
-**No high-confidence errors found in the claims we could check.** We inspected all 19 figures, the three main displays and Table I. The half-grid prime matters on p. 2642. The surrounding algebra and Fig. 4 supply a consistent reading. The current scale of a half-width pulse cannot be recovered from its block label. The power rows leave a 4 mW allocation question. None of these observations establishes a design error.
+**No high-confidence errors found in the claims we could check.** We inspected all 19 figures, the three main displays and Table I. The half-grid prime matters on p. 2642. The surrounding algebra and Fig. 4 supply a consistent reading. The current scale of a half-width pulse cannot be recovered from its block label. The power rows leave 4 mW unassigned under one boundary or 8 mW if the total excludes I/O. None of these observations establishes a design error.
 
 The published SNR and THD imply **73.876 dB SNDR** and about 12 bits. We recover **122.07 fJ/step** at the modulator boundary. The ideal model lacks thermal noise, device distortion, actual overload behavior and digital coefficients. In particular, its long 16 MHz run repeats every 520 raw clocks after a transient. The measured noise floor is outside the model's predictive scope. [Measurement results](performance.md) · [reproduction commands](reproduction.md)
 

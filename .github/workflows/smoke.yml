@@ -1,5 +1,5 @@
 name: Model checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -14,8 +14,44 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
-      - run: make test
+      - run: python -m pip check
+      - run: make test smoke
+      - run: node tools/check_explorer.cjs
       - run: python -m formal.summary --check
+  octave:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GNU Octave and pinned Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends octave
+          python -m pip install -r requirements.txt
+      - run: make octave
+  clean-rebuild:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Rebuild without the archived outputs and compare against Git
+        run: |
+          mv results "$RUNNER_TEMP/archived-results"
+          mv figures "$RUNNER_TEMP/archived-figures"
+          make reproduce
+          make compare
   lean:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

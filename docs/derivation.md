@@ -1,6 +1,6 @@
 # Sampled-loop reconstruction
 
-## Independent baseline E1
+## Analytical baseline E1
 
 These choices precede the numerical comparison. Evidence comes from
 [Mitteregger et al., JSSC 41(12), 2006](https://doi.org/10.1109/JSSC.2006.884332),
@@ -18,7 +18,7 @@ are unnumbered.
   A 20 MHz baseband gives OSR 16.
 * For E1 choose a monic third-order NTF with one DC zero, notch
   $20\sqrt{3/5}$ MHz, a maximally flat all-pole envelope and Nyquist
-  gain 4 in amplitude (12.041 dB). The envelope family is an assumption.
+  gain 4 in amplitude (12.041 dB). This is the standard optimized-zero toolbox design described below.
   The design uses the bandwidth, topology and approximate peak gain on
   pp. 2641–42. Fig. 2 provides a shape check. No chip component value,
   measured SINAD or individual plot ordinate sets a coefficient.
@@ -75,8 +75,7 @@ $$
 
 Why this notch? For a locally constant denominator and narrow band,
 minimize $\int_0^{20} f^2(f^2-f_0^2)^2\,df$ with respect to
-$f_0^2$. This gives the stated square-root rule. It is a design
-heuristic, with no implication that the authors used the same rule.
+$f_0^2$. This gives the square-root rule used by the standard toolbox here.
 Choose the stable monic spectral factor with
 $|D|^2\propto q^3+|1-z|^6$ on the unit circle. Solve
 $z+1/z-2=q\exp(2\pi i k/3)$ for $k=-1,0,1$ and retain the
@@ -85,6 +84,23 @@ $q>0$ so $N(-1)/D(-1)=4$.
 E1 gives $D=z^3-0.632318z^2+0.300209z-0.055929$.
 See [the numerical record](../results/exact_baseline.json) for full
 precision.
+
+### Which toolbox design is this?
+
+E1 matches Richard Schreier’s Delta Sigma Toolbox `synthesizeNTF(3,16,1,4)`
+for lowpass order 3, OSR 16, optimized zeros and peak gain 4.
+The [review](../reviews/2026-12-13-a04a3a0.md) identified this equivalence.
+See the pinned [interface](https://github.com/Matlab-Toolbox/delta_sigma/blob/014cf72887d9109c59ac7332bf9d6172d9ce9c28/lib/synthesizeNTF.m),
+[zero table](https://github.com/Matlab-Toolbox/delta_sigma/blob/014cf72887d9109c59ac7332bf9d6172d9ce9c28/lib/ds_optzeros.m)
+and [pole construction](https://github.com/Matlab-Toolbox/delta_sigma/blob/014cf72887d9109c59ac7332bf9d6172d9ce9c28/lib/synthesizeNTF0.m).
+The odd multiples of $\pi/3$ in the pole equation have a minus sign.
+Rotating them by $\pi$ gives our three cube roots of unity with $q=x^{2/3}$.
+The [60-digit check](../extensions/observations.py) solves the quadratics
+and scalar peak constraint independently of the double-precision E1 solver.
+The largest [coefficient difference](../results/reading_checks.json)
+on conversion to doubles was below $10^{-14}$. We checked the equations
+without running the original toolbox. The match gives an identifiable
+design recipe. The authors’ exact script and chosen gains remain unknown.
 
 ### Half-clock resampling and reconstruction
 

@@ -118,7 +118,7 @@ python ode.py
 python -m unittest discover -s tests -p 'test_ode.py' -v
 ```
 
-The companion [independent_ode.m](../independent_ode.m) uses adaptive ODE45 with the Python fit held fixed. It is **unexecuted** because MATLAB and GNU Octave were unavailable. No numerical result here depends on the companion. In either environment, the following check should compare the sampled pulse returns at two tolerances and test the mapped circuit.
+The companion [independent_ode.m](../independent_ode.m) uses adaptive `ode45` with the Python fit held fixed. A [follow-up run in GNU Octave](octave.md) checked all five pulse modes and the 256-decision sine against RK4. Run `python tools/check_octave.py` to repeat it. MATLAB remains untested. The following interactive example compares the sampled pulse returns at two tolerances and tests the mapped circuit.
 
 ```matlab
 u = [1 zeros(1,63)];

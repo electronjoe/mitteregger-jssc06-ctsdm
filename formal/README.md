@@ -36,6 +36,11 @@ This last result strengthens the [continuous-tail argument](../docs/note.md). Th
 
 A separate [integer-polynomial checker](equivalence.py) checks the subtraction and coordinate algebra. The mapping from diagrams to equations, subtraction of two probes with a common drive, and the general forced integral in [the derivation](equivalence.md) remain outside Lean. In particular a unit analog input step with identical forced codes leaves a first-sample difference $D(1-\cos w)$. Agreement on the feedback path does not imply agreement for arbitrary signals. The overload calculations likewise have their own trust boundaries.
 
+## Additional checks after external review
+
+* [Quantizer gain](gain.md) uses rational arithmetic and Routh–Hurwitz to locate both endpoints of the linear stability interval for E1. This is a constant-gain analysis.
+* [RC tolerance](../docs/rc.md) extends the nonlinear input guarantee to a common fixed RC product anywhere from 98% to 102% of nominal. This calculation uses exact timing, ideal thresholds and the interval checker. The separate allowances for timing errors and shifted thresholds have **not** been proved jointly with RC variation.
+
 ## Reproduce and challenge the results
 
 From the repository root, after installing [the pinned packages](../requirements.txt), run

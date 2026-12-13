@@ -1,10 +1,11 @@
-"""Numerical ledger. All differences use prediction less source."""
+"""Numerical ledger. Where a numeric source exists, difference is prediction less source."""
 import csv
 import json
 from pathlib import Path
 import numpy as np
 
 from engine import candidate, response
+from formal.gain import certificate
 from study import OUT, db, dump, second, save
 
 
@@ -33,25 +34,34 @@ def amplitude_metrics(rows):
     level, snr = (values(rows, key) for key in ('input_db','snr_db'))
     good = (level>=-85) & (level<=-3.2)
     slope, intercept = np.polyfit(level[good], snr[good], 1)
-    k = np.flatnonzero(snr > 0)[0]
-    crossing = np.interp(0., snr[k-1:k+1], level[k-1:k+1])
-    pk = np.nanargmax(snr)
-    return dict(slope=slope, line_intercept=intercept, local_crossing=crossing, peak=snr[pk],
-                peak_at=level[pk], span=level[pk]-crossing, last_positive=level[snr>0][-1])
+    return dict(slope=slope, line_intercept=intercept,
+                condition='zero phase, abrupt start, 3.68 MHz, fit only from -85 to -3.2 dB')
 
 
 def power():
+    rows = {r['id']:float(r['value']) for r in read('data/claims')
+            if r['id'] in ('P_MOD', 'P_DEC', 'P_PLL', 'P_IO', 'P_TOTAL')}
+    def allocation(names):
+        accounted = sum(rows[k] for k in names)
+        residual = rows['P_TOTAL'] - accounted
+        uncertainty = .5*(1+len(names))  # total plus each rounded row
+        return accounted, residual, [residual-uncertainty, residual+uncertainty]
+    total, gap, bounds = allocation(['P_MOD', 'P_DEC', 'P_PLL', 'P_IO'])
+    rail, rail_gap, rail_bounds = allocation(['P_MOD', 'P_DEC', 'P_PLL'])
+    mod, adc = rows['P_MOD'], rows['P_TOTAL']
     def fom(mw, bits):
         return mw*1e12/40e6/2**bits
     def bits(ratio):
         return (ratio-10*np.log10(1.5))/(20*np.log10(2.))
     sndr = -10*np.log10(10**(-7.6)+10**(-7.8))
-    return dict(sum_mw=sum((20,18,12,4)), gap_mw=4, rounding_gap_mw=[1.5,6.5],
+    return dict(sum_mw=total, gap_mw=gap, rounding_gap_mw=bounds,
+                excluding_io_mw=rail, gap_excluding_io_mw=rail_gap,
+                rounding_excluding_io_mw=rail_bounds, reported_mw=adc,
                 implied_sndr_db=sndr, sndr_rounding_db=[sndr-.5, sndr+.5],
-                implied_enob=bits(sndr), enob_from_74=bits(74), mod_fj=fom(20,12),
-                adc_fj=fom(58,12), implied_mod_fj=fom(20,bits(sndr)),
+                implied_enob=bits(sndr), enob_from_74=bits(74), mod_fj=fom(mod,12),
+                adc_fj=fom(adc,12), implied_mod_fj=fom(mod,bits(sndr)),
                 # Use SNDR's own nearest-dB interval, not an extra whole-bit uncertainty.
-                mod_fj_sndr_rounding=[fom(19.5,bits(74.5)),fom(20.5,bits(73.5))])
+                mod_fj_sndr_rounding=[fom(mod-.5,bits(74.5)),fom(mod+.5,bits(73.5))])
 
 
 def build():
@@ -59,13 +69,13 @@ def build():
     p = power()
     amp = subset(read('amplitude'), clamp='0')
     ar = amplitude_metrics(amp)
-    rec = subset(read('records'), path='wide')
-    s = {int(r['tone_mhz']):r for r in rec}
+    rec = subset(read('ensemble_summary'), design='direct', path='wide', n=32768, offset_hz=0)
+    probes = subset(read('amplitude_probes'), offset_hz=0)
     points = read('data/anchors')
     table = []
     def add(name, loc, unit, paper, value, tolerance, status, basis, command):
         table.append(dict(target=name, locator=loc, unit=unit, published=paper,
-                          calculated=value, difference=value-paper if value is not None else None,
+                          calculated=value, difference=value-paper if paper is not None else None,
                           tolerance_or_limit=tolerance, status=status, basis=basis, rerun=command))
     for x in subset(points, series='ntf'):
         f, y, dy = map(float,(x['x'],x['y'],x['y_uncertainty']))
@@ -80,10 +90,14 @@ def build():
                                   (16,'snr_db','2647 Fig. 16','SNR',76),
                                   (4,'sndr_db','2647 Table I','SNDR',74),
                                   (4,'enob','2647 Table I','ENOB',12)]:
-        add(f'{f} MHz {name}',loc,'bit' if k=='enob' else 'dB',ref,float(s[f][k]),
-            '±0.5 reporting only','illustration',
-            'Ideal E1, −4 dB code peak, wide FIR. Table tone unspecified. Uncorrected ENOB.',
-            'make records plots')
+        row = one(rec, mhz=f)
+        key = k.removesuffix('_db')
+        p10, center, p90 = (float(row[key+'_'+t]) for t in ('p10', 'median', 'p90'))
+        add(f'{f} MHz {name}',loc,'bit' if k=='enob' else 'dB',ref,center,
+            f'±0.5 reporting. Model P10–P90 [{p10:.1f}, {p90:.1f}]','illustration',
+            f'E1 −4 dB wide FIR. Median of {row["trials"]} phases, {row["escapes"]} stopped. '
+            '32768 outputs even at 16 MHz. Table tone unspecified. Uncorrected ENOB.',
+            'make extensions plots')
     add('SNDR from ratios','2647 Table I','dB',74,p['implied_sndr_db'],'±1 combined rounding',
         'consistent','Disjoint powers at same operating point','make plots')
     add('ENOB from SNDR','2647 Table I','bit',12,p['enob_from_74'],'±0.584 combined rounding',
@@ -94,13 +108,29 @@ def build():
             'compatible','Relative plot peaks. Endpoint phase matters.','make core plots')
     add('DR to marked peak','2647 Fig. 17','dB',80,a['fig17']['span_to_peak_db'][0],
         '77.70 to 81.67 read span','compatible','First SNR crossing to peak. Upper zero unseen.','make core plots')
-    for name, k, y, u, tol in [('Span to peak','span',80,'dB','±2 graphical'),
-                                ('SNR peak','peak',76,'dB','±0.5 reporting only'),
-                                ('Level at peak','peak_at',-3.2,'dB','±0.5 graphical'),
-                                ('Low crossing','local_crossing',a['fig17']['local_crossing_db'][0],'dB','±1.5 graphical'),
-                                ('Ascending slope','slope',a['fig17']['ascending_slope'],'dB/dB','different grids')]:
-        add(name,'2647 Fig. 17',u,y,ar[k],tol,'illustration',
-            '3.68 MHz, internal code reference. Upper zero not assumed.','make sweeps plots')
+    add('Ascending slope','2647 Fig. 17','dB/dB',a['fig17']['ascending_slope'],ar['slope'],
+        'Different grids. See reading_checks.json.','illustration',
+        'Zero phase, 3.68 MHz, no protection. The low-level idle pattern cannot estimate DR.',
+        'make sweeps extensions plots')
+    clock = json.loads((OUT/'clock.json').read_text())
+    add('PLL jitter from simulated density','2641 abstract and 2647 Fig. 14','fs RMS',
+        clock['reported_fs'],clock['rms_fs'],
+        f'{clock["shift_low_fs"]:.0f} to {clock["shift_high_fs"]:.0f} for ±1.5 dB common shift',
+        'conditional consistency','17 review readings, two sidebands, 100 Hz–320 MHz. '
+        'Actual integration limits unknown.','make extensions plots')
+    gain = certificate()
+    save('gain',gain)
+    for side in ('lower','upper'):
+        add(f'E1 {side} quantizer gain crossing','2644 III.A.1','gain',None,gain[side+'_approx'],
+            'Qualitative source claim only','model extension',
+            'Linearization, half-clock, nominal RC, open interval. See gain.json.',
+            'make extensions plots')
+    for ratio in (0.6, 1.4):
+        row = one(read('rc'), design='coupled', rc_ratio=ratio)
+        add(f'Pair pole radius at RC ratio {ratio}','2645 III.A.2','radius',None,float(row['rho']),
+            'Source specifies RC range only','model extension',
+            f'Common RC, tracking pair. Ramp stops {row["ramp_stops"]}/{row["n_phases"]}. '
+            'No calibration loop modeled.','make extensions plots')
     add('FFT spacing','2648 §IV','Hz',20,a['N2097152']['spacing_hz'],'approx. resolution',
         'compatible','Inferred rate 40 MS/s','make core plots')
     add('SSB shift','2648 §IV','dB',-19,a['nominal']['clock_to_tone_db'],'±0.5 reporting',
@@ -116,10 +146,11 @@ def build():
             continue
         f = float(x['x'])
         if x['series']=='snr':
-            r = min(amp, key=lambda r:abs(float(r['input_db'])-f))
-            v = float(r['snr_db'])
+            r = one(probes, anchor=x['id'])
+            v = float(r['median_db'])
             name,loc = 'SNR at '+x['x']+' dB','2647 Fig. 17'
-            basis = 'Nearest simulated level '+r['input_db']+' dB in code units.'
+            basis = (f'3.68 MHz. Median of {r["resolved"]}/{r["phases"]} abrupt starts in code units. '
+                     f'{r["stops"]} stops, {r["unresolved"]} unresolved. SD {float(r["sd_db"]):.1f} dB.')
         else:
             inp = f if x['series']=='signal' else 40-f
             r = min(alias,key=lambda r:abs(float(r['input_mhz'])-inp))
@@ -128,9 +159,12 @@ def build():
             name,loc = x['series']+' at '+x['x']+' MHz','2648 Fig. 18'
             basis = f'Input {inp:g} MHz. Wide FIR tone response. Early FIR {float(r["early_db"]):.2f} dB.'
         add(name,loc,'dB',float(x['y']),v,'±'+x['y_uncertainty']+' dB, x ±'+x['x_uncertainty']+' '+x['x_unit'],
-            'illustration',basis,'make sweeps plots')
-    add('Listed power','2647 Table I + §IV','mW',58,p['sum_mw'],'±2.5 rounding, common boundary',
+            'illustration',basis,'make sweeps extensions plots')
+    add('Listed power','2647 Table I + §IV','mW',p['reported_mw'],p['sum_mw'],'±2.5 rounding, common boundary',
         'unallocated','Four printed rows. Supply and unlisted blocks unresolved.','make plots')
+    add('Listed power excluding I/O','2641 abstract and 2647 Table I','mW',
+        p['reported_mw'],p['excluding_io_mw'],'±2 rounding, separate I/O rail','unallocated',
+        'Alternative reading if the total covers only the 1.2 V rail.','make plots')
     add('Modulator FoM','2648 §V','fJ/step',122,p['mod_fj'],'±0.5 at displayed inputs',
         'consistent','20 mW, 12 bits, 2 BW = 40 MS/s','make plots')
     add('ADC boundary sensitivity','2648 §V','fJ/step',122,p['adc_fj'],'different boundary',

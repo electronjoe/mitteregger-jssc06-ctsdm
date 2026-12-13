@@ -1,11 +1,18 @@
 {
   "arithmetic": {
-    "sum_mw": 54,
-    "gap_mw": 4,
+    "sum_mw": 54.0,
+    "gap_mw": 4.0,
     "rounding_gap_mw": [
       1.5,
       6.5
     ],
+    "excluding_io_mw": 50.0,
+    "gap_excluding_io_mw": 8.0,
+    "rounding_excluding_io_mw": [
+      6.0,
+      10.0
+    ],
+    "reported_mw": 58.0,
     "implied_sndr_db": 73.8755739720566,
     "sndr_rounding_db": [
       73.3755739720566,
@@ -24,11 +31,7 @@
   "amplitude": {
     "slope": 1.0031857499757317,
     "line_intercept": 92.25929191167513,
-    "local_crossing": -90.56145279596701,
-    "peak": 91.0746190471,
-    "peak_at": -1.0,
-    "span": 89.56145279596701,
-    "last_positive": -0.5
+    "condition": "zero phase, abrupt start, 3.68 MHz, fit only from -85 to -3.2 dB"
   },
   "family": {
     "d": [
@@ -48,5 +51,5 @@
       -72.4275265556
     ]
   },
-  "rows": 49
+  "rows": 51
 }

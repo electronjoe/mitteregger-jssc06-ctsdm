@@ -3,7 +3,7 @@ export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 1
 export MPLBACKEND := Agg
 export PYTHONHASHSEED := 0
-.PHONY: test reproduce core sweeps records plots check review clean
+.PHONY: test reproduce core sweeps records plots check review clean extensions compare smoke octave
 .build/kernel.so: kernel.c
 	mkdir -p .build
 	$(CC) -O3 -std=c11 -shared -fPIC -ffp-contract=off $< -o $@ -lm
@@ -29,6 +29,24 @@ records: .build/kernel.so
 	$(PYTHON) study.py spectra
 	$(PYTHON) detuning.py
 
+extensions: .build/kernel.so
+	mkdir -p figures results
+	$(PYTHON) -m extensions.retune
+	$(PYTHON) -m extensions.clock
+	$(PYTHON) -m extensions.rc
+	$(PYTHON) -m extensions.observations
+	$(PYTHON) -m extensions.ensemble
+
+smoke: .build/kernel.so
+	$(PYTHON) tools/compare_results.py --smoke
+
+REF ?= HEAD
+compare:
+	$(PYTHON) tools/compare_results.py --extensions --ref "$(REF)"
+
+octave:
+	$(PYTHON) tools/check_octave.py
+
 plots:
 	$(PYTHON) -m formal.summary
 	$(PYTHON) report.py
@@ -43,6 +61,7 @@ reproduce:
 	$(MAKE) core
 	$(MAKE) sweeps
 	$(MAKE) records
+	$(MAKE) extensions
 	$(MAKE) plots
 	$(MAKE) check
 clean:

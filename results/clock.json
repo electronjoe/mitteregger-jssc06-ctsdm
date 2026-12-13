@@ -1,0 +1,35 @@
+{
+  "source": "reviews/2026-12-13-a04a3a0.md, appendix 8, coarse Fig. 14 simulation",
+  "points": 17,
+  "clock_hz": 640000000.0,
+  "low_hz": 100.0,
+  "high_hz": 320000000.0,
+  "rms_fs": 337.3637264200676,
+  "below_10mhz_fs": 307.3633091809967,
+  "above_10mhz_fs": 139.07580693039773,
+  "through_100mhz_fs": 316.5072503765503,
+  "reported_fs": 400.0,
+  "shift_db": 1.5,
+  "shift_low_fs": 283.85620037716365,
+  "shift_high_fs": 400.9575403067033,
+  "max_anchor_disagreement_db": 1.0,
+  "lag1_correlation": 0.8256827833080843,
+  "adjacent_difference_fs": 199.1973352730139,
+  "equal_rms_difference_fs": 236.18109437762593,
+  "equal_rms_white_excess_db": 7.586597170492756,
+  "one_pole_corner_hz": 510574.386590768,
+  "records": [
+    {
+      "n": 32768,
+      "bin_hz": 19531.25,
+      "synthesis_bin_hz": 17361.11111111111,
+      "omitted_power_fraction": 0.0010123336334672563
+    },
+    {
+      "n": 131072,
+      "bin_hz": 4882.8125,
+      "synthesis_bin_hz": 4734.848484848485,
+      "omitted_power_fraction": 0.0006121496631693803
+    }
+  ]
+}

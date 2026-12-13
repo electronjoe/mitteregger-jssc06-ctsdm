@@ -1,6 +1,6 @@
 function out = independent_ode(mode, forced, dc, peak, cycles, tol)
 %INDEPENDENT_ODE Piecewise ODE45 check of the normalized 640 MHz loop.
-% Optional unexecuted companion for MATLAB or GNU Octave.
+% See tools/check_octave.py for the GNU Octave regression against Python.
 % Run independent_ode() for a 256-sample closed-loop sine.
 % Run independent_ode('ideal',[1 zeros(1,63)],0,0) for a pulse.
 % A nonempty forced vector replaces the decisions and sets record length.

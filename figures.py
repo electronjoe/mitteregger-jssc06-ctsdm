@@ -55,8 +55,8 @@ def marks(ax, series, yshift=0., label='Journal', **kw):
 def delays():
     data = subset(read('delay'),n=32768)
     g = candidate()
-    f = sheet('What the half-clock correction buys',
-              '4 MHz sine   /   640 MHz clock   /   16 levels   /   fixed coefficients   /   ideal behavioral model',9.6)
+    f = sheet('Delay sensitivity with the loop gains held fixed',
+              '4 MHz sine   /   zero phase from reset   /   640 MHz clock   /   16 levels   /   ideal behavioral model',9.6)
     a = panel(f,[.073,.579,.389,.22],'A    Linearized loop at unity quantizer gain',
               'Largest pole magnitude','Main DAC delay  /  T')
     for k, label, c, style in [('removed','Direct term removed',orange,'-'),
@@ -105,7 +105,7 @@ def delays():
         x=.215+i*.116
         f.add_artist(Rectangle((x,.087),.022,.021,fc=col,transform=f.transFigure))
         f.text(x+.028,.097,txt,va='center')
-    finish(f,'delay','4,096 settling + 32,768 recorded clocks per cell. Gold outlines mark −4 dB at ½ T. Input dB refers to DAC peak. A finite run cannot prove global stability.')
+    finish(f,'delay','4,096 settling + 32,768 recorded clocks per cell. Gold outlines mark −4 dB at ½ T. Input dB refers to DAC peak. Completion can occur with unstable linear poles.')
 
 
 def architecture():
@@ -203,7 +203,7 @@ def transfer():
 
 def measurements():
     f = sheet('Where the measurements need more information',
-              'Open circles are sparse journal readings. Curves are conditional model outputs. The original digital filter and overload thresholds are unknown.')
+              'Open circles are journal readings. A and B show zero-phase starts from rest. The digital filter and overload thresholds are unknown.')
     data = read('amplitude')
     direct = subset(data,clamp=0)
     a = panel(f,[.076,.56,.385,.25],'A    Level sweep at 3.68 MHz','SNR  /  dB','Input level  /  dB')
@@ -238,7 +238,7 @@ def measurements():
 
 def spectra():
     f = sheet('A long transform can reveal a repeating code sequence',
-              '40 MS/s after the 20 MHz FIR   /   Kaiser β = 17   /   −4 dB relative to code peak   /   spectra referenced to integrated carrier power')
+              'Zero-phase examples   /   40 MS/s   /   20 MHz FIR   /   Kaiser β = 17   /   −4 dB relative to code peak   /   spectra referenced to integrated carrier power')
     data = read('bins')
     for i,(mhz,n,spread) in enumerate([(4,32768,1.),(16,2097152,1.5)]):
         a = panel(f,[.078+.487*i,.557,.385,.252],
