@@ -144,6 +144,14 @@ def check_files(reference, results, extensions=False):
                 compare(a, b, f'{name} row {i}')
         else:
             compare(read_json(before, name), read_json(after, name), name)
+    if extensions:
+        fixed = ('proofs.json', 'independent.json', 'region.json', 'region_coverage.csv',
+                 'offsets.json', 'held.json', 'saturation.json', 'joint.json',
+                 'dc_ranges.json', 'certificates.json')
+        for name in fixed:
+            if reference(name) != (results / name).read_text(encoding='utf-8'):
+                raise ValueError(f'{name} differs from the exact reference')
+        print('Passed exact comparison of 10 proof and coverage files including DC grid labels.')
     print(f'Passed {sum(tables.values())} rows across {len(tables)} CSV files '
           f'and {len(records)} JSON files.')
 

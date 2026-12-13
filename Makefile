@@ -63,6 +63,7 @@ reproduce:
 	$(MAKE) records
 	$(MAKE) extensions
 	$(MAKE) plots
+	$(MAKE) phase3
 	$(MAKE) check
 clean:
 	rm -f .build/kernel.so
@@ -86,3 +87,33 @@ lean-setup:
 lean:
 	test "$$(git -C "$(MATHLIB)" rev-parse HEAD)" = "$(MATHLIB_REV)"
 	cd "$(MATHLIB)" && lake env lean -DwarningAsError=true "$(CURDIR)/formal/lean/Feedback.lean"
+
+.PHONY: phase3 phase3-check audit
+phase3: .build/kernel.so
+	mkdir -p results figures
+	$(PYTHON) -m formal.independent
+	$(PYTHON) -m formal.region
+	$(PYTHON) -m formal.held
+	$(PYTHON) -m formal.dc_ranges
+	$(PYTHON) -m formal.offsets
+	$(PYTHON) -m formal.saturation
+	$(PYTHON) -m formal.joint
+	$(PYTHON) -m formal.records
+
+phase3-check:
+	$(PYTHON) -m formal.records --check
+	$(PYTHON) -m formal.region --check
+	$(PYTHON) -m formal.held --check
+	$(PYTHON) -m formal.dc_ranges --check
+	$(PYTHON) -m formal.offsets --check
+	$(PYTHON) -m formal.saturation --check
+	$(PYTHON) -m formal.joint --check
+
+# Requires the generated records. Keep proposal generation and audits separate.
+audit:
+	$(PYTHON) -m formal.held --search
+	$(PYTHON) -m formal.offsets --search
+	$(PYTHON) -m formal.phase_controls
+	$(PYTHON) -m review.saturation_geometry
+	$(PYTHON) -m review.saturation_replay
+	$(PYTHON) -m review.joint_sweep

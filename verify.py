@@ -87,7 +87,7 @@ def checks():
         assert len(seq)==3 and all(int(r['trials'])==64 for r in seq)
         assert int(seq[0]['escapes']) < int(seq[-1]['escapes'])
     for name in ['architecture','circuit','delay','transfer','jitter','spectra','measurements','dc-proof',
-                 'retune','clock','rc','ensemble','ensemble_overload']:
+                 'retune','clock','rc','ensemble','ensemble_overload','region','dc-sensitivity','offsets']:
         with Image.open('figures/'+name+'.png') as im:
             assert im.width>1200 and im.height>800
             assert not set(im.info)-{'Software','dpi'}
@@ -106,6 +106,12 @@ def checks():
     baseline = json.loads(Path('results/exact_baseline.json').read_text())
     for key in 'ABC':
         np.testing.assert_allclose(sample[key], baseline['linear'][key], atol=1e-11, rtol=0)
+    from formal import records, ctsdm_bound as ct
+    np.testing.assert_allclose(list(map(float, ct.E1)),
+                               [baseline['loop'][k] for k in ('c','b','a','w2','r')],
+                               atol=1e-11, rtol=0)
+    records.run(check=True)
+    records.validate_coverage()
     proof = json.loads(Path('results/proofs.json').read_text())
     assert proof['dc']['removed_last_first_overload'] == 12
     assert proof['held_direct']['first_overload_index'] == 19
@@ -117,7 +123,7 @@ def manifest():
     # that will contain this file. Never record a pathname outside the tree.
     patterns=['*.py','*.m','extensions/*.py','kernel.c','Makefile','requirements.txt','data/*.csv',
               'docs/protocol.md','tests/*.py','review/*.py','tools/*.py','tools/*.cjs',
-              '.github/workflows/smoke.yml','formal/*.py','formal/sampled.json','formal/lean/*.lean']
+              '.github/workflows/smoke.yml','formal/*.py','formal/*.json','formal/lean/*.lean']
     inputs=sorted(p for glob in patterns for p in Path('.').glob(glob))
     hashes={str(p):fingerprint(p) for p in inputs}
     outfiles=sorted(p for root in ('figures','results') for p in Path(root).iterdir()
@@ -127,7 +133,7 @@ def manifest():
         computational_source_sha256=sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest(),
         input_sha256=hashes, output_sha256={str(p):fingerprint(p) for p in outfiles},
         commands=['python -m pip install -r requirements.txt','make test','make reproduce'],
-        stages=['make test','make core','make sweeps','make records','make extensions','make plots','make check'],
+        stages=['make test','make core','make sweeps','make records','make extensions','make plots','make phase3','make check'],
         python=platform.python_version(), system=platform.system(), architecture=platform.machine(),
         compiler=subprocess.check_output([os.getenv('CC','cc'),'--version'],text=True).splitlines()[0],
         packages={p:version(p) for p in ['numpy','scipy','mpmath','sympy','matplotlib','pillow',
@@ -142,6 +148,13 @@ def manifest():
             roles=['retune','ensemble','rcsweep','jitter','regression','octave','response_review'],
             model='gpt-6.3-astra', reasoning_effort='xhigh', fork_turns='none',
             octave_checked='9.4.0', optional=['make smoke', 'make compare', 'make octave', 'node tools/check_explorer.cjs']),
+        phase_iii=dict(
+            base_revision='587e57330fd7e91bef64588068c6fff82b63b034',
+            authors=['lproof', 'dcnew', 'heldnew', 'timing', 'saturation', 'freshkernel'],
+            reviewers=['review_saturation', 'review_joint', 'review_discrete', 'review_lean'],
+            coordinator=['contract', 'region', 'offsets', 'integration', 'release'],
+            model='gpt-6.3-astra', reasoning_effort='xhigh', fork_turns='none',
+            commands=['make phase3', 'make phase3-check', 'make audit']),
         formal_extension=dict(
             base_revision='a04a3a05f8fcafab073c8864bedcb94dfe8000d8',
             roles=['reachable','bounded','deductive','smt','review_bounds','proof_review'],
