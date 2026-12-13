@@ -13,6 +13,8 @@ All four rightmost entries are strictly below $16/15$. This margin also covers t
 
 The input and three continuous states start at zero with previous code zero. In units of a 640 MHz period, require a continuous input of magnitude at most 0.64 and Lipschitz constant at most 0.026. The shared main feedback edge can move by up to 2 ps from half a period on every cycle. Sampling and the delayed DAC edge are exact. The shifts and timing bounds are hypotheses chosen for this test. They give no measured tolerance for the chip.
 
+One modeled step is 2/15. Our 0.004 allowance is 0.03 LSB. Under this normalization, the [post-trim design bound](../data/claims.csv) below 0.25 LSB (p. 2645, §III.A.3) suggests testing a closed radius of 1/30. It supplies neither a measured distribution nor a calibration of this model. The strip and [impulse-sum](continuous.md) arguments share the same interval kernels and similar worst-case sums. Solver agreement does not independently verify the physical equations or those kernels.
+
 ## Replay
 
 From the repository root, with `z3-solver==4.13.3.0` installed, run

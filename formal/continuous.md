@@ -8,6 +8,8 @@ Suppose an overload occurs for the first time at decision $n$. Every earlier qua
 
 Start at zero, including the input and previous word. Normalize time to the 640 MHz period and voltage to the DAC endpoint. Allow any input of magnitude at most 0.64 with Lipschitz constant 0.026 per clock, so the slew limit applies even between decisions. A zero-phase 4 MHz sinusoid at −4 dB relative to the modeled peak has amplitude about 0.631 and maximum normalized slope about 0.02478. It qualifies. A 16 MHz tone at the same level does not.
 
+At 4.013 MHz and −4 dB, the abrupt input starts at zero for phase indices 0 and 32 of 64. The 62 other starts and the staircase gain ramp are outside this theorem. RMS jitter alone gives no deterministic bound on every edge.
+
 The main feedback edge may move independently on each cycle within ±2 ps of 781.25 ps. Sampling and the delayed copy stay fixed. Both models here use ideal thresholds. The [solver proof](smt.md) separately allows comparator shifts. We selected these limits to pose a test. They are neither optimized limits nor measured chip parameters.
 
 | Upper bounds on magnitude | Direct | Retuned pair |

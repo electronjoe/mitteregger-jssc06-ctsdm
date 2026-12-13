@@ -44,20 +44,21 @@ Each trial includes 4,096 startup clocks and 32,768 measured clocks. We stop if 
 
 ## What formal verification adds to our reconstruction
 
-A simulation checks one waveform for a finite time. **Some proofs cover entire families of inputs for every future decision.** We start our model with zero internal states and an idle feedback DAC. We define overload as a quantizer input magnitude above 16/15 of the largest DAC code, where the rounding error exceeds half a code step. This is our test criterion. A crossing can be momentary.
+A simulation follows one waveform for a finite time. Some of our proofs cover **every future decision**. All start from zero states and an idle DAC. We call a flash input above 16/15 of DAC peak in magnitude an excursion or overload. Choosing an outer code is allowed. A flash excursion, a simulation stop at a state limit of 32 and the chip’s protection circuit are three different events.
 
-| Question about our model | What we established |
+| Question about our reconstruction | What we checked |
 |---|---|
-| [Smooth signals](formal/continuous.md) | Both corrected models stay within range at every decision for inputs starting at zero, with peak ≤0.64 and slope ≤0.026 per clock. This covers our zero-phase 4 MHz, −4 dB tone. The main feedback edge may move by ±2 ps each clock. [Two solvers](formal/smt.md) also checked threshold shifts of ±0.004 per comparator. |
-| [RC tolerance](docs/rc.md) | The same smooth inputs stay within our quantizer range for **every fixed common RC error from −2% to +2%** at exact clock timing with ideal thresholds. We did not combine this allowance with jitter or threshold shifts. |
-| [Linear stability](formal/gain.md) | Exact rational arithmetic brackets both gain limits in the frozen linearized model. Stability requires a constant quantizer gain between approximately 0.44635 and 1.33333. |
-| [Abrupt changes](formal/invariant.md) | With direct correction, any sequence held one clock per value is safe through peak **0.254480**. A specific 19-clock sequence with peak ≤**0.254485** overloads. The gap between the guarantee and the counterexample is five millionths of DAC peak. |
-| [Constant input from reset](formal/bounded.md) | The corrected model has three separate safe input ranges. With the correction deleted and the other gains frozen, every constant input crosses the quantizer limit by decision 12, counting reset as 0. This result does not apply to the retuned control above. |
-| [What the DAC pair preserves](formal/equivalence.md) | [Lean](formal/lean/Feedback.lean) verified the zero-input feedback identity for every forced code history. Within the ideal model, three exact samples of the incremental feedback error after a forced code step determine the three gain adjustments. Two can agree with the wrong gains. |
+| [Smooth signals](formal/continuous.md) | The direct summer and the nominal DAC pair stay in range from zero input at peak ≤0.64 and slope ≤0.026 per clock. Only the main edge moves, by at most ±2 ps every clock. Sampling and the late edge are fixed. A 400 fs RMS clock figure cannot guarantee that hard limit. |
+| [Threshold errors](formal/smt.md) | Under those assumptions, each comparator can move independently by ±0.004 of DAC peak, **0.03 LSB**. The post-trim design target in §III.A.3 is below 0.25 LSB, equivalent to 1/30 of peak at our assumed scale. The paper gives no measured distribution here. Z3 and cvc5 check the same encoding, which shares its kernels with the smooth-input proof. |
+| [RC tolerance](docs/rc.md) | The same smooth inputs stay in range for any fixed common RC error within ±2% with exact timing and ideal thresholds. |
+| [Abrupt changes](formal/invariant.md) | Direct summer only, ideal timing and thresholds. Every sequence held one clock per value is safe through peak **0.254480**. One sequence of peak ≤**0.254485** exceeds the limit at decision 19. |
+| [Constant input from reset](formal/bounded.md) | The direct summer has three separate safe intervals at ideal timing and thresholds, with upper ties. Deleting the correction with the gains frozen makes every constant cross by decision 12. The redesigned control is a different experiment. |
+| [Linear stability](formal/gain.md) | The frozen linear model requires a constant quantizer gain between approximately 0.44635 and 1.33333. |
+| [Feedback identity](formal/equivalence.md) | [Lean](formal/lean/Feedback.lean) starts with transformed error coordinates and forced code changes at exact timing. With zero external drive the sampled error vanishes. Three exact incremental observations identify the gains. Two can miss a wrong gain. |
 
-The abrupt and constant tests assume exact half-clock timing and ideal thresholds. The smooth test allows a moving feedback edge while sampling stays fixed. These are sufficient conditions for the **ideal equations** with assumed gains. We tested the Python and C simulators against independent calculations. Proving that every floating-point decision matches the equations remains open. The proofs cannot establish the chip's internal voltage limits, noise or measured 12-bit performance.
+**Which experiments qualify?** At 4.013 MHz and −4 dB only the two zero-crossing phases of the 64 abrupt starts of E1 and its nominal pair meet the smooth theorem’s reset condition. Its continuity assumption excludes the staircase ramps. A 16 MHz tone at this level exceeds the slope limit. None of those exclusions predicts failure. Our proofs concern ideal real-valued equations. They cannot establish bit-for-bit floating-point equivalence, silicon headroom, noise or measured ENOB.
 
-**A surprise in our model.** A constant step to 0.44 overloads at decision 2, while 0.45 stays in range indefinitely. At decision 1 the two inputs straddle a code threshold, so the larger step receives stronger feedback. The gap depends on our chosen gains, reset state and tie rule. We have no evidence of such a gap in the chip.
+**Why the constant-input ranges have gaps.** With the direct summer, 0.44 overloads at decision 2 while 0.45 stays in range indefinitely. The larger input receives stronger feedback at decision 1. This example depends on our gains, reset and tie rule. We have no evidence of such a gap in the chip.
 
 ![Safe constant inputs from reset and the decisions at 0.44 and 0.45](figures/dc-proof.png)
 

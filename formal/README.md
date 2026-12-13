@@ -10,7 +10,7 @@ In 2006 Mitteregger and colleagues reported a fabricated converter and measured 
 
 The four-bit flash quantizer chooses a code every 1.5625 ns. The largest code has magnitude 1. With levels spaced by $2/15$, the nearest ideal code is within half a step as long as the sampled flash drive satisfies $|v_n|\le16/15$. We call a violation **overload**. Selecting an outer code is allowed. A single violation need not cause runaway. The state limit of 32 used to end simulations is a separate test.
 
-All three safety calculations start from idle with zero integrator states and zero previous code. Decision 0 is taken before the first clock of integration. The following questions have different answers because the allowed waveforms differ.
+The original three safety calculations start from idle with zero integrator states and zero previous code. Decision 0 is taken before the first clock of integration. The following questions have different answers because the allowed waveforms differ.
 
 | Input and feedback | What is guaranteed | How to inspect the claim |
 |---|---|---|
@@ -21,6 +21,8 @@ All three safety calculations start from idle with zero integrator states and ze
 The last two rows use exact half-clock timing and ideal thresholds. They apply both to the [decimal sampled coefficients](sampled.json) and, via outward interval bounds, to the exact flows of the decimal continuous-time E1 equations. The DC classification and supplied witness choose the upper code at ties. The held-input guarantee and the smooth-input proofs allow either neighbor. A value outside a sufficient bound alone tells us nothing about a particular signal. In particular, a smooth tone can exceed the worst-case held-input bound without overloading.
 
 ![Three safe DC intervals and two nearby input values that receive different feedback](../figures/dc-proof.png)
+
+**Interpretation after the [formal review](../reviews/2026-12-14-230ec13-formal.md).** The original DC and held-input certificates cover the direct summer alone. The comparator allowance is 0.03 LSB. The main edge tolerance is a hard bound, with sampling and the delayed edge fixed. The original strip induction and impulse sum use closely related budgets and shared interval kernels. The two solvers recheck the same implications. The reviewers listed below were internal agents with access to the same reconstruction.
 
 ## What the Lean kernel checks
 
