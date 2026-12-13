@@ -13,7 +13,7 @@ NOTES = {
                    'main ±2 ps only, shifts 0 or 0.004, either tie, all decisions',
     'region': 'direct and pair, nominal RC, main ±2 ps only, either tie, '
               'zero start, all decisions, peak, slew, jump and shift in each row',
-    'held': 'direct and tracking pair, arbitrary real held inputs, upper ties, '
+    'held': 'direct and tracking pair, arbitrary real held inputs, either tie for safety and upper ties for witnesses, '
             'ideal timing and thresholds, nominal RC, all decisions or finite witness',
     'dc_ranges': 'six fixed plants, constant input, ideal timing and thresholds, '
                  'upper ties, all decisions. The floating grid is excluded from this digest',

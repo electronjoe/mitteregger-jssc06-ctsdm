@@ -47,9 +47,9 @@
       "contract_and_record_sha256": "2ee369dcb2d1da19aeec2a1f5f097def0876fa9aad5218db63e94fe10c06e0aa"
     },
     "held": {
-      "assumptions": "direct and tracking pair, arbitrary real held inputs, upper ties, ideal timing and thresholds, nominal RC, all decisions or finite witness",
+      "assumptions": "direct and tracking pair, arbitrary real held inputs, either tie for safety and upper ties for witnesses, ideal timing and thresholds, nominal RC, all decisions or finite witness",
       "file": "held.json",
-      "contract_and_record_sha256": "9fc62bb9868cb347336dd58c726be13b6588435213637f379cbbb8fa4ee9bd49"
+      "contract_and_record_sha256": "c2fad1b5f58eee98ed75ce37b15706f5e15d768a174a4fc77bc02b690a874b42"
     },
     "dc_ranges": {
       "assumptions": "six fixed plants, constant input, ideal timing and thresholds, upper ties, all decisions. The floating grid is excluded from this digest",
