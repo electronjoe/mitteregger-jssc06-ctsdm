@@ -58,7 +58,7 @@ These runs fix all timing and thresholds. The first two rows use the archived ra
 
 The 320-cell direct result with eight ranges is at most 1.040432028. Rounding to nearest gives the review's 1.040432. The table rounds upward. At nominal RC the same direct estimate falls from 1.016280 to 1.008190 when only the number of ranges changes from 8 to 32, then to 1.005451 with interpolation.
 
-The joint results use 320 RC cells and 32 linear time intervals. Every 320-cell flash maximum occurs in the last closed cell, $k\in[40795/39984,50/49]$. Other inequalities can have different worst cells. For instance, the fixed-sample tracking result with $\eta=0.004$ has flash margin at least 0.001327491 in cell 319. The smallest jump margin is 0.000125436 in cell 243. The four minimum state margins are 0.045120573, 0.047067628, 0.178660824 and 0.081994116. The [record](../results/joint.json) gives each minimum, worst zero-based index, contraction bound and flash budget for every case.
+The joint results use 320 RC cells and 32 linear time intervals. Every 320-cell flash maximum occurs in the last closed cell, $k\in[40795/39984,50/49]$. Other inequalities can have different worst cells. For instance, the fixed-sample tracking result with $\eta=0.004$ has flash margin at least 0.001327491 in cell 319. The smallest jump margin, in cell 243, is at least 0.000125436. The four minimum state margins are at least 0.045120573, 0.047067628, 0.178660824 and 0.081994116. The [record](../results/joint.json) gives each minimum, worst zero-based index, contraction bound and flash budget for every case.
 
 ## Accounting for the delayed copy
 
@@ -87,7 +87,7 @@ D\delta\left(\operatorname{mag}(m_i)+
 \max(\operatorname{mag}(p_i),\operatorname{mag}(l_{i-1}))\right).
 $$
 
-For equal shifts the oriented widths have the same sign, so use $D\delta\max(\operatorname{mag}(m_i+p_i),\operatorname{mag}(m_i+l_{i-1}))$. At nominal RC with the coarse rail limit $D=2$, an always-early copy costs at most 0.015502729 and an always-late copy 0.015478248. These agree in scale with the review's single impulse estimate. Allowing the sign to vary gives 0.023314597 because a different lag can dominate for each word. This distinction matters even with fixed sampling.
+For equal shifts the oriented widths have the same sign, so use $D\delta\max(\operatorname{mag}(m_i+p_i),\operatorname{mag}(m_i+l_{i-1}))$. At nominal RC with the coarse rail limit $D=2$, an always-early copy costs at most 0.015502729 and an always-late copy 0.015478248. These agree in scale with the review's single impulse estimate. Allowing the sign to vary gives 0.023314597 because a different lag can dominate for each word. At nominal RC and fixed sampling with 32 time ranges, the main-only estimate 1.042281 becomes 1.065595 for the pair with independent copy timing. Adding $\eta=0.004$ raises the rail-based estimate to 1.087574, which is inconclusive. The jump argument below gives 1.049875 for the same inputs and timing.
 
 For lags $0\le i<24$ compute each projection explicitly. With $\rho=\|A_0^{24}\|_\infty<1$, use $T=\sum_{i<24}\|H_i\|_1\rho/(1-\rho)$ for the remaining sum of row norms. For a vector enclosure $V$ the tail costs at most $T\sup\|V\|_\infty$. The timing tail adds this cap for each of the three integrands and also $\operatorname{mag}(l_{23})$ for the delayed arrival at lag 24, all multiplied by $D\delta$.
 
@@ -103,7 +103,7 @@ $$
 
 This follows by integrating the linear interpolant's absolute envelope and its pointwise error bound $\sup|f''|\,(r-t)(t+h-r)/2$. Enclose the curvature using $R''=(MF(t)(1,0,0)^T,0)$ over the entire clock. Sum the same geometric tails for the endpoints and curvature. Multiply the final integral by the slew limit.
 
-To recover the archived box, start at radius zero and evaluate the four coordinate budgets, including the residual $E[-B_z,B_z]$, on all three 20-cell runs with eight time ranges and exact events. Increase each radius to at least the next strictly higher multiple of $(0.05,0.05,0.1,0.1)$ in its coordinate. This gives $(0.25,0.20,0.60,0.50)$ then $(0.30,0.25,0.60,0.60)$. The search only proposes a box. The verifier rechecks every inequality with the final radius $B_z$ in every cell. At $\eta=1/30$ we double those radii to accommodate larger error histories and recompute the residual.
+To recover the archived box, start at radius zero and evaluate the four coordinate budgets, including the residual $E[-B_z,B_z]$, on all three 20-cell runs with eight time ranges and exact events. Round each resulting coordinate bound to the next strictly higher multiple of its grid spacing, respectively $(0.05,0.05,0.1,0.1)$, keeping any larger current radius. This gives $(0.25,0.20,0.60,0.50)$ then $(0.30,0.25,0.60,0.60)$. The search only proposes a box. The verifier rechecks every inequality with the final radius $B_z$ in every cell. At $\eta=1/30$ we double those radii to accommodate larger error histories and recompute the residual.
 
 ### Sample motion and induction order
 

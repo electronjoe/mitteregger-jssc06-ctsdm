@@ -24,7 +24,7 @@ class Case:
     holds: int
 
 
-DIRECT = Case('direct', False, inv.U, Q('0.254485'), 19)
+DIRECT = Case('direct', False, inv.HELD_PEAK, Q('0.254485'), 19)
 PAIR = Case('tracking_pair', True, Q('0.251520'), Q('0.251521'), 22)
 PAIR_FILE = Path(__file__).with_name('held_pair.json')
 

@@ -5,6 +5,7 @@ from functools import lru_cache
 import unittest
 
 from mpmath import mp
+import numpy as np
 
 from formal import ctsdm_bound as ct
 from formal import joint
@@ -141,6 +142,28 @@ class JointTests(unittest.TestCase):
             self.assertEqual(fixed.check(joint.Case('independent', aperture=True, rails=True),
                                          ranges, BOX),
                              cell.check(joint.Case('exact', rails=True), ranges, BOX))
+
+    def test_interpolated_slew_against_dense_midpoints(self):
+        # Diagnostic only. Use the analytic quadratic-in-M integral instead
+        # of Taylor interpolation, keeping the same nominal projection rows.
+        def midpoint(value):
+            return (value.lo+value.hi)/(2*ct.S)
+
+        t = (np.arange(8192)+.5)/8192
+        for design in ('direct', 'coupled'):
+            cell = joint.Cell(design, joint.Grid(1, 1, 1), 0, (REFINED,))
+            M, _, _, _, _, s = joint.plant(design, ct.I(1))
+            M = np.vectorize(midpoint)(M)
+            w2, w = -M[1, 2], np.sqrt(-M[1, 2])
+            R = np.zeros((4, len(t)))
+            R[0] = t
+            R[:3] += np.outer(M[:, 0], (1-np.cos(w*t))/w2)
+            R[:3] += np.outer((M@M)[:, 0], (t-np.sin(w*t)/w)/w2)
+            R -= np.vectorize(midpoint)(s)[:, None]
+            for (rows, _), estimate in zip(cell.rows, cell.slew[REFINED], strict=True):
+                samples = np.vectorize(midpoint)(rows)@R
+                gap = float(estimate)-np.abs(samples).mean(axis=1).sum()
+                self.assertTrue(0 < gap < .002, (design, gap))
 
     def test_one_sided_vs_mixed_copy_lags(self):
         grid = joint.Grid(1, 1, 1)

@@ -30,7 +30,7 @@ $$
 
 The physical corrections are $\Delta B=kw^2$, $G_2=wg$ and $G_3=wj$. Other coefficients and the initial reference state remain arbitrary. The zero state with $p_0=0$ is one matched start.
 
-**Coordinate bridge to the [interval model](ctsdm_bound.py).** In each plant set $x=x_1$, $y=x_3$ and $v=x_2+q x_1$, using that plant’s own $q$. Then $A=p$, $B=q_{direct}$, $O=r_{direct}$ and $D=d_{direct}$. In the paired plant the Python coefficient multiplying the copy is $G_3$ and $r_{pair}=O+G_2-G_3=O-Dw\\tan(w/4)$. The symbol $v$ in this note is a resonator coordinate. The numerical checker uses that letter for the sampled flash input. This change of notation and the mapping to the particular decimal generator are external to Lean.
+**Coordinate bridge to the [interval model](ctsdm_bound.py).** In each plant set $x=x_1$, $y=x_3$ and $v=x_2+q x_1$, using that plant’s own $q$. Then $A=p$, $B=q_{direct}$, $O=r_{direct}$ and $D=d_{direct}$. In the paired plant the Python coefficient multiplying the copy is $G_3$ and $r_{pair}=O+G_2-G_3=O-Dw\tan(w/4)$. The symbol $v$ in this note is a resonator coordinate. The numerical checker uses that letter for the sampled flash input. This change of notation and the mapping to the particular decimal generator are external to Lean.
 
 ## What Lean derives
 
