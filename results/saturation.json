@@ -1,0 +1,123 @@
+{
+  "bounded": {
+    "db": "-0.6",
+    "models": {
+      "direct": {
+        "all_decisions_abs_upper": {
+          "v": "3.289283",
+          "x1": "1.039969",
+          "x2": "2.354048",
+          "x3": "4.250737"
+        },
+        "base_rectangles": 24,
+        "cell_branches": 108887,
+        "continuous_abs_upper": {
+          "x1": "2.039969",
+          "x2": "3.079750",
+          "x3": "8.672540"
+        },
+        "mandatory_excursion_window_repeated_each_period": {
+          "first_index": 4200,
+          "last_index": 4743,
+          "polygons": 178930
+        },
+        "map_sha256": "7a1c805e521697b01c8bcdbcb155abe0d5fe3b0f3ee56c8dfabc9ebf1f5dd502",
+        "phase_0_startup_by_reset_tie": {
+          "lower": {
+            "entry_slack_lower": "0.120823",
+            "excursions": 3,
+            "first_excursion_index": 3780
+          },
+          "upper": {
+            "entry_slack_lower": "0.148886",
+            "excursions": 4,
+            "first_excursion_index": 3953
+          }
+        },
+        "polygons": 49939,
+        "return_keys": 7,
+        "return_slack_lower": "0.091374"
+      },
+      "retuned_pair": {
+        "all_decisions_abs_upper": {
+          "v": "3.276997",
+          "x1": "0.990632",
+          "x2": "2.377950",
+          "x3": "3.276997"
+        },
+        "base_rectangles": 24,
+        "cell_branches": 108485,
+        "continuous_abs_upper": {
+          "x1": "1.990632",
+          "x2": "3.099383",
+          "x3": "9.611105"
+        },
+        "mandatory_excursion_window_repeated_each_period": {
+          "first_index": 4200,
+          "last_index": 4646,
+          "polygons": 81564
+        },
+        "map_sha256": "75ce551bac519945f46f384777b0351d4c527b9d261660d65869a61c349e9895",
+        "phase_0_startup_by_reset_tie": {
+          "lower": {
+            "entry_slack_lower": "0.097708",
+            "excursions": 4,
+            "first_excursion_index": 4036
+          },
+          "upper": {
+            "entry_slack_lower": "0.146162",
+            "excursions": 4,
+            "first_excursion_index": 3692
+          }
+        },
+        "polygons": 49749,
+        "return_keys": 7,
+        "return_slack_lower": "0.028985"
+      }
+    },
+    "period_clocks": 4000,
+    "phase_indices": [
+      0,
+      32
+    ],
+    "startup_decisions": 4174,
+    "symmetry": "phase 32 reverses all signs and the reset tie",
+    "ties": "either, ideal thresholds"
+  },
+  "controls": {
+    "db": "-0.4",
+    "direct_by_phase": {
+      "2": {
+        "at_stop_abs_state_max_lower": "35.088541",
+        "at_stop_abs_state_max_upper": "35.088542",
+        "excursions": 112579,
+        "first_excursion_index": 3603,
+        "first_stop_clock": 1258781,
+        "map_sha256": "4445549e872659484550f313912627c6ffc7d8538566ad1f431f1e7705aa2c22"
+      },
+      "7": {
+        "at_stop_abs_state_max_lower": "37.283042",
+        "at_stop_abs_state_max_upper": "37.283043",
+        "excursions": 101880,
+        "first_excursion_index": 3936,
+        "first_stop_clock": 1136503,
+        "map_sha256": "a1573a505efdf0e1bdb4b246b4107a0159653e407f4ffbba74ba8feac4dfe842"
+      }
+    },
+    "ties": "upper, ideal thresholds"
+  },
+  "edges_clocks": {
+    "delayed_pair": 1,
+    "main": "1/2",
+    "sample": 0
+  },
+  "excursion": "abs(v) > 16/15",
+  "fixed_point_denominator": 300000000000000000,
+  "guard": "max abs(x) > 32 after update, first clock count is 1",
+  "model": "exact real CT E1 and analytically retuned DAC pair, nominal RC, no rescue",
+  "normalized_dac_peak": 1,
+  "reset": "zero x and previous DAC word, decision index 0",
+  "row_error_units": 134,
+  "sample_rate_hz": 640000000,
+  "stimulus": "3.68 MHz sine, phase 2*pi*i/64, gain 10^(dB/20) times min(n/4096,1) held per clock"
+}
