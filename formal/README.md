@@ -26,17 +26,16 @@ The last two rows use exact half-clock timing and ideal thresholds. They apply b
 
 ## What the Lean kernel checks
 
-[Feedback.lean](lean/Feedback.lean) works over the real numbers. Subtraction of the two ideal models gives a rotating error between switches. The [coordinate calculation](equivalence.md) supplies the differential equations and the two jumps. Lean starts from those equations, including smooth one-sided arc extensions. It derives the half-clock rotation by differentiating a conserved projection. It checks three theorems.
+[Feedback.lean](lean/Feedback.lean) now begins the physical proof with the two three-state plants, their prior words and exact half-clock drives. It derives the transformed coordinates and both jumps. [Physical proof and assumptions](physical.md) lists the theorem statements, hypotheses and existence results.
 
-| Theorem | Meaning |
+| Result over the real numbers | Scope |
 |---|---|
-| `matched` | With the tuned gains and matching initial error coordinates, both coordinates are zero at **every** decision for **any** real sequence of forced code changes, with zero external drive in the error equations. |
-| `realizable` | For every such sequence there exists a trajectory satisfying the hypotheses. This rules out a proof that succeeds only because the model is inconsistent. |
-| `identify` | In a unit-step difference experiment, zero incremental errors at decisions 1, 2 and 3 force all three gain conditions within this model. Sine and cosine of the half-angle must be nonzero. |
+| Matched feedback | Arbitrary shared words, matched preload, zero analog drive. At every decision the sampled voltages agree. With identical deterministic sample-to-word rules the two closed loops agree by induction. |
+| Existence | The fixed-word physical model has trajectories for arbitrary held inputs on each half. A corresponding zero-input closed-loop trajectory exists. |
+| Gain identification | In a unit-step difference experiment three exact incremental errors force the three gain conditions. Both half-angle sine and cosine must be nonzero. Two observations can miss a wrong gain, as in the [algebraic example](test_equivalence.py). |
+| Input dependence | The general residual uses physical trajectories with the stated derivative and integrability assumptions. With matched preload and the same forced words a unit input step gives a first error $D(1-\cos w)>0$ for $D>0$ and $0<w<\pi$. |
 
-This last result strengthens the [continuous-tail argument](../docs/note.md). Three exact observations suffice in the ideal model. Two can miss a wrong gain. At half-angle cosine 4/5 and sine 3/5 the [exact example](test_equivalence.py) gives step errors 0, 0 and 36/25. These statements concern identifiability with ideal observations. They give no error bars for noisy bench calibration.
-
-A separate [integer-polynomial checker](equivalence.py) checks the subtraction and coordinate algebra. The mapping from diagrams to equations, subtraction of two probes with a common drive, and the general forced integral in [the derivation](equivalence.md) remain outside Lean. In particular a unit analog input step with identical forced codes leaves a first-sample difference $D(1-\cos w)$. Agreement on the feedback path does not imply agreement for arbitrary signals. The overload calculations likewise have their own trust boundaries.
+The [integer-polynomial checker](equivalence.py) separately checks the coordinate algebra. Lean does not validate our choice of model, diagram transcription, numerical interval bounds, floating-point arithmetic or hardware.
 
 ## Additional checks after external review
 
