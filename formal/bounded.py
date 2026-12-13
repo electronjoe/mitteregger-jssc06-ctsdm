@@ -13,7 +13,7 @@ else:
 SOURCE = Path(__file__).with_name('sampled.json')
 LINEAR = json.loads(SOURCE.read_text(encoding='utf-8'), parse_float=Q, parse_int=Q)
 A = LINEAR['A']
-U, Y = zip(*LINEAR['B'], strict=True)
+INPUT, Y = zip(*LINEAR['B'], strict=True)
 C, = LINEAR['C']
 RAW = (0, 0, 1, 0)
 
@@ -31,7 +31,7 @@ def enclosed_map():
         return [ct.I.raw(min(z.lo, ct.I(q).lo), max(z.hi, ct.I(q).hi))
                 for z, q in zip(row, reference, strict=True)]
 
-    return [hull(r, s) for r, s in zip(a, A, strict=True)], hull(u, U), hull(y, Y)
+    return [hull(r, s) for r, s in zip(a, A, strict=True)], hull(u, INPUT), hull(y, Y)
 
 
 @dataclass(frozen=True)
@@ -66,7 +66,7 @@ def forms(model, removed, last):
 
 def partition(model, *, removed, last):
     """Split all real DC inputs and certify every comparison for both models."""
-    exact = forms((A, U, Y), removed, last)
+    exact = forms((A, INPUT, Y), removed, last)
     enclosed = forms(model, removed, last)
     cuts, levels = {}, []
     active = [(None, (1,))]  # all real u, v_0 = 0, upper tie gives y_0 = 1/15
@@ -114,13 +114,13 @@ def union(paths):
     return result
 
 
-def tail_bounds(model):
+def tail_bounds(model, sense=None):
     """Upper bounds on ||A^16||_inf, step gain from n=4, error impulse l1 gain."""
     a, u, y = model
     power, step = ct.eye(4), ct.I(0)
     row_sum = error = largest = Q(0)
     for n in range(1, 17):
-        row = ct.mm([C], power)[0]
+        row = ct.mm([C if sense is None else sense], power)[0]
         row_sum += ct.one(row)
         step += ct.dot(row, u)
         if n >= 4:
@@ -142,7 +142,7 @@ def replay(u, *, removed, last):
         k = max(-15, min(15, 2*((15*v)//2)+1))
         yield v, k
         x = [ct.dot(row, x) + b*u + y*(Q(k, 15)-nominal)
-             for row, b, y in zip(A, U, Y, strict=True)]
+             for row, b, y in zip(A, INPUT, Y, strict=True)]
 
 
 def display(x):

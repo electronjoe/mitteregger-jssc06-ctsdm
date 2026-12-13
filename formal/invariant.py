@@ -6,7 +6,8 @@ from pathlib import Path
 
 
 BASELINE = Path(__file__).with_name("sampled.json")
-U = Q("0.254480")
+HELD_PEAK = Q("0.254480")
+U = HELD_PEAK  # historical public name
 LIMIT = Q(16, 15)
 HALF_STEP = Q(1, 15)
 WORDS = tuple(range(-15, 16, 2))  # multiply by 1/15 for physical levels
@@ -124,7 +125,7 @@ def bound(system, amplitude, codes, weights, startup=False):
     return value if startup else value + support(row, system, amplitude)[0]
 
 
-def check(amplitude=U, duals=DUALS):
+def check(amplitude=HELD_PEAK, duals=DUALS):
     """Prove the state and flash bounds from idle, including all short histories."""
     require(isinstance(amplitude, Q) and amplitude >= 0, "rational amplitude required")
     system = model()
@@ -173,7 +174,7 @@ def transfer():
         import ctsdm_bound as ct
 
     A, b, d, C = model()
-    states, _ = envelope((A, b, d, C), U)
+    states, _ = envelope((A, b, d, C), HELD_PEAK)
     M, h, k, sense, _ = ct.model(False)
     require(all((x-y).mag() == 0 for x, y in zip(sense, C, strict=True)), "CT sense")
     require(all((x-y).mag() == 0 for x, y in zip(h, k, strict=True)), "CT feedback")
@@ -192,7 +193,7 @@ def transfer():
                  for r, c, a in zip(open_row, C, A[i], strict=True)]
         db = (ct.dot(F[i], signal) + signal[i] - b[i]).mag()
         dd = (code[i] - d[i]).mag()
-        residual = max(residual, dot(delta, states) + db*U + dd*HALF_STEP)
+        residual = max(residual, dot(delta, states) + db*HELD_PEAK + dd*HALF_STEP)
     require(residual <= DISTURBANCE, "CT map outside invariant allowance")
 
     # Independently propagate the CT witness. Check the entire interval
@@ -222,7 +223,7 @@ def decimal(x, rounding, digits=10):
 if __name__ == "__main__":
     states, tail, flash = check()
     words, peak = witness()
-    print(f"Sampled E1, all clocks, |u| <= {decimal(U, ceil)}")
+    print(f"Sampled E1, all clocks, |u| <= {decimal(HELD_PEAK, ceil)}")
     print(f"  terminal block radius <= {decimal(tail, ceil)}")
     for i, radius in enumerate(states[:3], 1):
         print(f"  |x{i}| <= {decimal(radius, ceil)}")

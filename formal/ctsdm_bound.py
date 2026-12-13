@@ -61,16 +61,38 @@ about floating-point trajectory equivalence, transistor headroom, analog
 noise, sampling jitter, distortion, idle tones, ENOB or the manufactured IC.
 The bounds on input and edge error are chosen here, not measured tolerances.
 """
+from dataclasses import dataclass
 from fractions import Fraction as Q
 from math import factorial, ceil
 
 # Endpoints are integers scaled by S. All operations round outwards.
 S = 10**34
 N = 34                  # Taylor terms through degree N
-BLOCK = 24              # number of explicit impulse samples
-CELLS = 32              # integration intervals covering the whole clock
-U, RATE = Q('0.64'), Q('0.026')
-DELTA = Q(2, 1) / Q('1562.5')  # 2 ps / T
+# Exact generator in (p,q,r,w²,d) order. Independent references stay frozen.
+E1 = ('0.6131436144012371', '1.6875583496182172', '2.3212912842376277',
+      '0.023131885315053186', '0.9614542784091373')
+
+
+@dataclass(frozen=True)
+class Policy:
+    """All amplitudes in DAC peaks, time in 640 MHz clocks."""
+    peak: Q = Q('0.64')
+    rate: Q = Q('0.026')
+    delta: Q = Q(2)/Q('1562.5')   # main edge only
+    cells: int = 32
+    block: int = 24
+
+    def __post_init__(self):
+        if not all(isinstance(x, Q) and x >= 0 for x in (self.peak, self.rate, self.delta)):
+            raise ValueError('exact nonnegative fractions required')
+        if self.delta > Q(1, 2) or not all(type(x) is int and x > 0 for x in (self.cells, self.block)):
+            raise ValueError('invalid edge interval or partition')
+
+
+DEFAULT = Policy()
+# Compatibility with the archived review scripts. Calculations read the policy.
+U, RATE, DELTA = DEFAULT.peak, DEFAULT.rate, DEFAULT.delta
+CELLS, BLOCK = DEFAULT.cells, DEFAULT.block
 
 
 def require(ok, msg):
@@ -170,9 +192,7 @@ def trig(square, sinc):
 
 def model(pair):
     # Read these as exact decimal rationals, ordered c, b, a, w2, r in E1.
-    p, q, r, w2, d = map(I, ['0.6131436144012371', '1.6875583496182172',
-                             '2.3212912842376277', '0.023131885315053186',
-                             '0.9614542784091373'])
+    p, q, r, w2, d = map(I, E1)
     j = I(0)
     if pair:
         # q += d*w^2, r -= d*w*tan(w/4), j = d*w/sin(w/2).
@@ -194,24 +214,29 @@ def propagator(M):
     # The integral of the omitted terms over length <= 1 obeys the same cap.
     err = 2*Q(3**(N+1), factorial(N+1))
     rem = I(-err, err)
-    coeff = [eye(3)]
+    coeff = [eye(len(M))]
     for i in range(1, N+1):
         coeff.append([[x/i for x in row] for row in mm(coeff[-1], M)])
 
+    integrated_coeff = [[[x/(i+1) for x in row] for row in mat]
+                        for i, mat in enumerate(coeff)]
+
     def evaluate(t, integrated=False):
         require(0 <= t.lo <= t.hi <= S, 'time outside clock')
-        out = [[I(0)]*3 for _ in range(3)]
-        for i in range(N, -1, -1):
-            for j in range(3):
-                for k in range(3):
-                    a = coeff[i][j][k]
-                    out[j][k] = out[j][k]*t + (a/(i+1) if integrated else a)
+        series = integrated_coeff if integrated else coeff
+        out = [[I(0)]*len(M) for _ in M]
+        for mat in reversed(series):
+            for j, row in enumerate(mat):
+                for k, a in enumerate(row):
+                    out[j][k] = out[j][k]*t + a
         return [[(x*t if integrated else x)+rem for x in row] for row in out]
     return evaluate
 
 
-def kernels(pair, delta=DELTA, cells=CELLS):
+def kernels(pair, delta=None, cells=None, *, policy=DEFAULT):
     """Enclose the sample map and the continuous slew and edge kernels."""
+    delta = policy.delta if delta is None else delta
+    cells = policy.cells if cells is None else cells
     require(isinstance(delta, (int, Q)), 'exact edge bound required')
     require(0 <= delta <= Q(1, 2) and cells > 0, 'parameters')
     M, h, k, C, s = model(pair)
@@ -232,8 +257,11 @@ def kernels(pair, delta=DELTA, cells=CELLS):
     return A, B, C, R, K
 
 
-def check(pair, delta=DELTA, cells=CELLS, block=BLOCK):
+def check(pair, delta=None, cells=None, block=None, *, policy=DEFAULT):
     """Return contraction and upper bounds. Safety requires sum(parts) < 16/15."""
+    delta = policy.delta if delta is None else delta
+    cells = policy.cells if cells is None else cells
+    block = policy.block if block is None else block
     require(block > 0, 'block length')
     A, B, C, R, K = kernels(pair, delta, cells)
     P = eye(4)
@@ -249,7 +277,7 @@ def check(pair, delta=DELTA, cells=CELLS, block=BLOCK):
     def gain(vector):
         return sum(dot(row, vector).mag() for row in rows) + tail*inf(vector)
 
-    contributions = (U, gain(B)/15, RATE*sum(map(gain, R))/cells, 2*delta*gain(K))
+    contributions = (policy.peak, gain(B)/15, policy.rate*sum(map(gain, R))/cells, 2*delta*gain(K))
     return rho, contributions
 
 

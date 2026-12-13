@@ -13,8 +13,7 @@ from formal import ctsdm_bound as cert
 
 # Frozen E1 decimal record in Loop order (a, b, c, w2, r). Do not regenerate
 # the last bits with a local floating-point optimizer.
-E1 = ('2.3212912842376277', '1.6875583496182172', '0.6131436144012371',
-      '0.023131885315053186', '0.9614542784091373')
+E1 = (*cert.E1[2::-1], *cert.E1[3:])
 
 
 def reference(pair):

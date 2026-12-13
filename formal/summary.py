@@ -50,8 +50,8 @@ def record():
     return dict(
         basis='Ideal E1, zero states and idle DAC, normalized endpoint 1, decision 0 at reset',
         overload='abs(v) > 16/15', smooth=dict(
-            start=0, peak=str(ct.U), rate_per_clock=str(ct.RATE),
-            main_edge_error_clocks=str(ct.DELTA), threshold_units='normalized DAC peak',
+            start=0, peak=str(ct.DEFAULT.peak), rate_per_clock=str(ct.DEFAULT.rate),
+            main_edge_error_clocks=str(ct.DEFAULT.delta), threshold_units='normalized DAC peak',
             models=smooth),
         held_direct=dict(
             all_sequences_peak='0.254480', v_upper=invariant.decimal(peak, ceil),

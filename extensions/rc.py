@@ -73,10 +73,12 @@ def sweep():
 BOX = tuple(map(Q, ['.30', '.25', '.60', '.60']))
 PARTS = 20
 CELLS = 8
+EXACT_CLOCK = ct.Policy(delta=Q(0), cells=CELLS)
 
 
-def enclosure(design, k):
+def enclosure(design, k, *, policy=EXACT_CLOCK):
     """Enclose the sample map, error column, flash row and input slew kernel."""
+    ct.require(policy.delta == 0, 'this RC check requires exact timing')
     if design not in DESIGNS:
         raise ValueError('unknown model')
     M, h, a, C, s = ct.model(design != 'direct')
@@ -95,23 +97,24 @@ def enclosure(design, k):
     open_loop = [row + [H[i]-B[i]] for i, row in enumerate(F)] + [[ct.I(0)]*4]
     A = [[x + B[i]*C[j] for j, x in enumerate(row)] for i, row in enumerate(open_loop)]
     R = []
-    for i in range(CELLS):
-        L = flow(ct.I(Q(i, CELLS), Q(i+1, CELLS)), True)
+    for i in range(policy.cells):
+        L = flow(ct.I(Q(i, policy.cells), Q(i+1, policy.cells)), True)
         R.append([row[0]-s[j] for j, row in enumerate(L)] + [-s[3]])
     return A, B, C, R
 
 
-def bound(design, lo, hi):
+def bound(design, lo, hi, *, policy=EXACT_CLOCK, box=BOX):
     """Prove the state box closes on one interval of reciprocal RC gains."""
-    A, B, C, R = enclosure(design, ct.I(lo, hi))
+    ct.require(len(box) == 4 and all(isinstance(x, Q) and x > 0 for x in box), 'state box')
+    A, B, C, R = enclosure(design, ct.I(lo, hi), policy=policy)
     # Center on a single fixed-point matrix. The residual becomes another
-    # bounded forcing until any first exit of the centered state from BOX.
+    # bounded forcing until any first exit of the centered state from box.
     A0 = [[ct.I.raw((a.lo+a.hi)//2, (a.lo+a.hi)//2) for a in row] for row in A]
     E = [[a-b for a, b in zip(row, mid)] for row, mid in zip(A, A0)]
-    residual = ct.mv(E, [ct.I(-x, x) for x in BOX])
+    residual = ct.mv(E, [ct.I(-x, x) for x in box])
     P = ct.eye(4)
     rows = []
-    for _ in range(ct.BLOCK):
+    for _ in range(policy.block):
         rows.append(P + [ct.mm([C], P)[0]])
         P = ct.mm(P, A0)
     contraction = ct.norm(P)
@@ -123,24 +126,24 @@ def bound(design, lo, hi):
         def gain(v):
             return sum(ct.dot(row, v).mag() for row in lags) + tail*ct.inf(v)
 
-        bounds.append(gain(B)/15 + ct.RATE*sum(map(gain, R))/CELLS + gain(residual))
-    state, flash = bounds[:4], ct.U + bounds[4]
-    ct.require(all(x < y for x, y in zip(state, BOX)), 'state enclosure inconclusive')
+        bounds.append(gain(B)/15 + policy.rate*sum(map(gain, R))/policy.cells + gain(residual))
+    state, flash = bounds[:4], policy.peak + bounds[4]
+    ct.require(all(x < y for x, y in zip(state, box)), 'state enclosure inconclusive')
     ct.require(flash < Q(16, 15), 'overload check inconclusive')
     return [*state, flash, contraction]
 
 
-def certificate():
+def certificate(*, policy=EXACT_CLOCK, box=BOX, parts_count=PARTS):
     lo, hi = Q(50, 51), Q(50, 49)
-    cuts = [lo + (hi-lo)*i/PARTS for i in range(PARTS+1)]
+    cuts = [lo + (hi-lo)*i/parts_count for i in range(parts_count+1)]
     upper = {}
     for design in DESIGNS:
-        parts = [bound(design, x, y) for x, y in zip(cuts, cuts[1:])]
+        parts = [bound(design, x, y, policy=policy, box=box) for x, y in zip(cuts, cuts[1:])]
         keys = ('z1', 'z2', 'z3', 'previous_centered', 'flash', 'contraction')
         upper[design] = {key: ct.upper(max(vals)) for key, vals in zip(keys, zip(*parts))}
-    return dict(rc_interval=['0.98', '1.02'], k_partitions=PARTS, time_cells=CELLS,
-                lags=ct.BLOCK, peak=str(ct.U), slew=str(ct.RATE),
-                centered_state_box=list(map(str, BOX)), upper=upper)
+    return dict(rc_interval=['0.98', '1.02'], k_partitions=parts_count, time_cells=policy.cells,
+                lags=policy.block, peak=str(policy.peak), slew=str(policy.rate),
+                centered_state_box=list(map(str, box)), upper=upper)
 
 
 def plot(rows):

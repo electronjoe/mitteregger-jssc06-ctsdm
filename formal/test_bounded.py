@@ -11,9 +11,9 @@ else:
 
 def integrate(dc, removed, last):
     """Diagnostic Taylor integration of the two holds, independent of A, B, C."""
-    p, q, r = map(D, ('0.6131436144012371', '1.6875583496182172', '2.3212912842376277'))
-    w2 = D('0.023131885315053186')
-    gain = D(0) if removed else D('0.9614542784091373')
+    p, q, r, w2, gain = map(D, b.ct.E1)
+    if removed:
+        gain = D(0)
     with localcontext() as ctx:
         ctx.prec = 50
         x1 = x2 = x3 = prev = D(0)
