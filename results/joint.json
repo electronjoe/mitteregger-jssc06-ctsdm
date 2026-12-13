@@ -1,0 +1,4054 @@
+{
+  "model": "E1 decimal continuous generator, nominal pair tuning before RC scaling",
+  "horizon": "all decisions from zero states, past words and input",
+  "input": "Lipschitz, peak in DAC endpoints and slew per clock",
+  "thresholds": "independent shifts of all 15 thresholds at every decision, either tie",
+  "clock_ps": "3125/2",
+  "event_radius_ps": "2",
+  "sample": "fixed except moving_sample rows, sample zero always fixed",
+  "k": "static common reciprocal RC, closed uniform cells indexed from zero",
+  "grids": {
+    "20": [
+      "50/51",
+      "50/49"
+    ],
+    "1": [
+      "1",
+      "1"
+    ],
+    "320": [
+      "50/51",
+      "50/49"
+    ]
+  },
+  "lags": 24,
+  "state_box_search": [
+    [
+      "1/4",
+      "1/5",
+      "3/5",
+      "1/2"
+    ],
+    [
+      "3/10",
+      "1/4",
+      "3/5",
+      "3/5"
+    ]
+  ],
+  "rows": [
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 20,
+      "time_cells": 8,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.257055976",
+        "z2": "0.208802362",
+        "z3": "0.542395509",
+        "z4": "0.517165215",
+        "flash_plus_eta": "1.064498522",
+        "flash": "1.064498522",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.042944024",
+        "z2": "0.041197638",
+        "z3": "0.057604491",
+        "z4": "0.082834785",
+        "flash_plus_eta": "0.002168144"
+      },
+      "worst_cell": {
+        "rho": 4,
+        "z1": 19,
+        "z2": 19,
+        "z3": 19,
+        "z4": 19,
+        "flash_plus_eta": 19
+      },
+      "flash_cell_k": [
+        "2545/2499",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.320499505",
+        "slew": "0.077432537",
+        "timing": "0.000000000",
+        "residual": "0.026566482",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 20,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.247701962",
+        "z2": "0.201653935",
+        "z3": "0.524305382",
+        "z4": "0.505347223",
+        "flash_plus_eta": "1.052680530",
+        "flash": "1.052680530",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.052298038",
+        "z2": "0.048346065",
+        "z3": "0.075694618",
+        "z4": "0.094652777",
+        "flash_plus_eta": "0.013986136"
+      },
+      "worst_cell": {
+        "rho": 4,
+        "z1": 19,
+        "z2": 19,
+        "z3": 19,
+        "z4": 19,
+        "flash_plus_eta": 19
+      },
+      "flash_cell_k": [
+        "2545/2499",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.320499505",
+        "slew": "0.065614545",
+        "timing": "0.000000000",
+        "residual": "0.026566482",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 20,
+      "time_cells": 8,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000187",
+        "z1": "0.258463172",
+        "z2": "0.211631540",
+        "z3": "0.415399200",
+        "z4": "0.508065904",
+        "flash_plus_eta": "1.055399200",
+        "flash": "1.055399200",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999813",
+        "z1": "0.041536828",
+        "z2": "0.038368460",
+        "z3": "0.184600800",
+        "z4": "0.091934096",
+        "flash_plus_eta": "0.011267466"
+      },
+      "worst_cell": {
+        "rho": 19,
+        "z1": 19,
+        "z2": 19,
+        "z3": 19,
+        "z4": 19,
+        "flash_plus_eta": 19
+      },
+      "flash_cell_k": [
+        "2545/2499",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.310710709",
+        "slew": "0.078750742",
+        "timing": "0.000000000",
+        "residual": "0.025937750",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 20,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000187",
+        "z1": "0.248926042",
+        "z2": "0.204225276",
+        "z3": "0.403749725",
+        "z4": "0.496416428",
+        "flash_plus_eta": "1.043749725",
+        "flash": "1.043749725",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999813",
+        "z1": "0.051073958",
+        "z2": "0.045774724",
+        "z3": "0.196250275",
+        "z4": "0.103583572",
+        "flash_plus_eta": "0.022916942"
+      },
+      "worst_cell": {
+        "rho": 19,
+        "z1": 19,
+        "z2": 19,
+        "z3": 19,
+        "z4": 19,
+        "flash_plus_eta": 19
+      },
+      "flash_cell_k": [
+        "2545/2499",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.310710709",
+        "slew": "0.067101267",
+        "timing": "0.000000000",
+        "residual": "0.025937750",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "held",
+      "k_cells": 20,
+      "time_cells": 8,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000571",
+        "z1": "0.257920606",
+        "z2": "0.209696545",
+        "z3": "0.422173465",
+        "z4": "0.514840168",
+        "flash_plus_eta": "1.062173465",
+        "flash": "1.062173465",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999429",
+        "z1": "0.042079394",
+        "z2": "0.040303455",
+        "z3": "0.177826535",
+        "z4": "0.085159832",
+        "flash_plus_eta": "0.004493202"
+      },
+      "worst_cell": {
+        "rho": 1,
+        "z1": 19,
+        "z2": 19,
+        "z3": 19,
+        "z4": 19,
+        "flash_plus_eta": 19
+      },
+      "flash_cell_k": [
+        "2545/2499",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.320546163",
+        "slew": "0.078379691",
+        "timing": "0.000000000",
+        "residual": "0.023247612",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "held",
+      "k_cells": 20,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000571",
+        "z1": "0.248436042",
+        "z2": "0.202394623",
+        "z3": "0.410205764",
+        "z4": "0.502872467",
+        "flash_plus_eta": "1.050205764",
+        "flash": "1.050205764",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999429",
+        "z1": "0.051563958",
+        "z2": "0.047605377",
+        "z3": "0.189794236",
+        "z4": "0.097127533",
+        "flash_plus_eta": "0.016460903"
+      },
+      "worst_cell": {
+        "rho": 1,
+        "z1": 19,
+        "z2": 19,
+        "z3": 19,
+        "z4": 19,
+        "flash_plus_eta": 19
+      },
+      "flash_cell_k": [
+        "2545/2499",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.320546163",
+        "slew": "0.066411990",
+        "timing": "0.000000000",
+        "residual": "0.023247612",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 1,
+      "time_cells": 8,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000146",
+        "z1": "0.239241662",
+        "z2": "0.191324481",
+        "z3": "0.486986177",
+        "z4": "0.468946285",
+        "flash_plus_eta": "1.016279601",
+        "flash": "1.016279601",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999854",
+        "z1": "0.060758338",
+        "z2": "0.058675519",
+        "z3": "0.113013823",
+        "z4": "0.131053715",
+        "flash_plus_eta": "0.050387066"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.299642170",
+        "slew": "0.076637431",
+        "timing": "0.000000000",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 1,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000146",
+        "z1": "0.229889167",
+        "z2": "0.184284957",
+        "z3": "0.469900318",
+        "z4": "0.458117537",
+        "flash_plus_eta": "1.005450853",
+        "flash": "1.005450853",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999854",
+        "z1": "0.070110833",
+        "z2": "0.065715043",
+        "z3": "0.130099682",
+        "z4": "0.141882463",
+        "flash_plus_eta": "0.061215814"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.299642170",
+        "slew": "0.065808683",
+        "timing": "0.000000000",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 1,
+      "time_cells": 32,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000146",
+        "z1": "0.232242912",
+        "z2": "0.186044137",
+        "z3": "0.474185324",
+        "z4": "0.460856647",
+        "flash_plus_eta": "1.008189962",
+        "flash": "1.008189962",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999854",
+        "z1": "0.067757088",
+        "z2": "0.063955863",
+        "z3": "0.125814676",
+        "z4": "0.139143353",
+        "flash_plus_eta": "0.058476705"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.299642170",
+        "slew": "0.068547793",
+        "timing": "0.000000000",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 1,
+      "time_cells": 32,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000146",
+        "z1": "0.241994484",
+        "z2": "0.190919241",
+        "z3": "0.496151234",
+        "z4": "0.478590708",
+        "flash_plus_eta": "1.025924022",
+        "flash": "1.025924022",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999854",
+        "z1": "0.058005516",
+        "z2": "0.059080759",
+        "z3": "0.103848766",
+        "z4": "0.121409292",
+        "flash_plus_eta": "0.040742644"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.299642170",
+        "slew": "0.068547793",
+        "timing": "0.017734061",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 1,
+      "time_cells": 32,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000146",
+        "z1": "0.249840432",
+        "z2": "0.194977434",
+        "z3": "0.516525179",
+        "z4": "0.500569239",
+        "flash_plus_eta": "1.047902553",
+        "flash": "1.043902553",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999854",
+        "z1": "0.050159568",
+        "z2": "0.055022566",
+        "z3": "0.083474821",
+        "z4": "0.099430761",
+        "flash_plus_eta": "0.018764114"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.317620700",
+        "slew": "0.068547793",
+        "timing": "0.017734061",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 1,
+      "time_cells": 8,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000157",
+        "z1": "0.242001245",
+        "z2": "0.193508536",
+        "z3": "0.377254721",
+        "z4": "0.469921418",
+        "flash_plus_eta": "1.017254721",
+        "flash": "1.017254721",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999843",
+        "z1": "0.057998755",
+        "z2": "0.056491464",
+        "z3": "0.222745279",
+        "z4": "0.130078582",
+        "flash_plus_eta": "0.049411945"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.299642277",
+        "slew": "0.077612445",
+        "timing": "0.000000000",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 1,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000157",
+        "z1": "0.232542463",
+        "z2": "0.186353296",
+        "z3": "0.366283982",
+        "z4": "0.458950678",
+        "flash_plus_eta": "1.006283982",
+        "flash": "1.006283982",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999843",
+        "z1": "0.067457537",
+        "z2": "0.063646704",
+        "z3": "0.233716018",
+        "z4": "0.141049322",
+        "flash_plus_eta": "0.060382685"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.299642277",
+        "slew": "0.066641705",
+        "timing": "0.000000000",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 1,
+      "time_cells": 32,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000157",
+        "z1": "0.234918481",
+        "z2": "0.188143270",
+        "z3": "0.369046601",
+        "z4": "0.461713297",
+        "flash_plus_eta": "1.009046601",
+        "flash": "1.009046601",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999843",
+        "z1": "0.065081519",
+        "z2": "0.061856730",
+        "z3": "0.230953399",
+        "z4": "0.138286703",
+        "flash_plus_eta": "0.057620066"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.299642277",
+        "slew": "0.069404324",
+        "timing": "0.000000000",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 1,
+      "time_cells": 32,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000157",
+        "z1": "0.253280737",
+        "z2": "0.197272331",
+        "z3": "0.402280372",
+        "z4": "0.494947070",
+        "flash_plus_eta": "1.042280372",
+        "flash": "1.042280372",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999843",
+        "z1": "0.046719263",
+        "z2": "0.052727669",
+        "z3": "0.197719628",
+        "z4": "0.105052930",
+        "flash_plus_eta": "0.024386295"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.299642277",
+        "slew": "0.069404324",
+        "timing": "0.033233771",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 1,
+      "time_cells": 32,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000157",
+        "z1": "0.265026823",
+        "z2": "0.204967045",
+        "z3": "0.425594968",
+        "z4": "0.518261668",
+        "flash_plus_eta": "1.065594968",
+        "flash": "1.065594968",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999843",
+        "z1": "0.034973177",
+        "z2": "0.045032955",
+        "z3": "0.174405032",
+        "z4": "0.081738332",
+        "flash_plus_eta": "0.001071698"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.299642277",
+        "slew": "0.069404324",
+        "timing": "0.056548368",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 1,
+      "time_cells": 32,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000157",
+        "z1": "0.244954595",
+        "z2": "0.193751195",
+        "z3": "0.387896057",
+        "z4": "0.480562754",
+        "flash_plus_eta": "1.027896057",
+        "flash": "1.027896057",
+        "jump": "2/3",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999843",
+        "z1": "0.055045405",
+        "z2": "0.056248805",
+        "z3": "0.212103943",
+        "z4": "0.119437246",
+        "flash_plus_eta": "0.038770610",
+        "jump": "0.052178360"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0,
+        "jump": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.299642277",
+        "slew": "0.069404324",
+        "timing": "0.018849456",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 1,
+      "time_cells": 32,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000157",
+        "z1": "0.261126691",
+        "z2": "0.201194055",
+        "z3": "0.420258908",
+        "z4": "0.516925608",
+        "flash_plus_eta": "1.064258908",
+        "flash": "1.060258908",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999843",
+        "z1": "0.038873309",
+        "z2": "0.048805945",
+        "z3": "0.179741092",
+        "z4": "0.083074392",
+        "flash_plus_eta": "0.002407759"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.317620813",
+        "slew": "0.069404324",
+        "timing": "0.033233771",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "coupled",
+      "k_cells": 1,
+      "time_cells": 32,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000157",
+        "z1": "0.272872777",
+        "z2": "0.208888769",
+        "z3": "0.443573505",
+        "z4": "0.540240206",
+        "flash_plus_eta": "1.087573505",
+        "flash": "1.083573505",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999843",
+        "z1": "0.027127223",
+        "z2": "0.041111231",
+        "z3": "0.156426495",
+        "z4": "0.059759794",
+        "flash_plus_eta": "-0.020906838"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.317620813",
+        "slew": "0.069404324",
+        "timing": "0.056548368",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 1,
+      "time_cells": 32,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000157",
+        "z1": "0.252800549",
+        "z2": "0.197672919",
+        "z3": "0.405874593",
+        "z4": "0.502541292",
+        "flash_plus_eta": "1.049874593",
+        "flash": "1.045874593",
+        "jump": "2/3",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999843",
+        "z1": "0.047199451",
+        "z2": "0.052327081",
+        "z3": "0.194125407",
+        "z4": "0.097458708",
+        "flash_plus_eta": "0.016792074",
+        "jump": "0.014142221"
+      },
+      "worst_cell": {
+        "rho": 0,
+        "z1": 0,
+        "z2": 0,
+        "z3": 0,
+        "z4": 0,
+        "flash_plus_eta": 0,
+        "jump": 0
+      },
+      "flash_cell_k": [
+        "1",
+        "1"
+      ],
+      "flash_cell_terms": {
+        "error": "0.317620813",
+        "slew": "0.069404324",
+        "timing": "0.018849456",
+        "residual": "0.000000001",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 8,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.243093461",
+        "z2": "0.196416233",
+        "z3": "0.510991594",
+        "z4": "0.493098722",
+        "flash_plus_eta": "1.040432028",
+        "flash": "1.040432028",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.056906539",
+        "z2": "0.053583767",
+        "z3": "0.089008406",
+        "z4": "0.106901278",
+        "flash_plus_eta": "0.026234638"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.321452078",
+        "slew": "0.077313526",
+        "timing": "0.000000000",
+        "residual": "0.001666425",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.233732507",
+        "z2": "0.189256966",
+        "z3": "0.492830022",
+        "z4": "0.481229929",
+        "flash_plus_eta": "1.028563235",
+        "flash": "1.028563235",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.066267493",
+        "z2": "0.060743034",
+        "z3": "0.107169978",
+        "z4": "0.118770071",
+        "flash_plus_eta": "0.038103431"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.321452078",
+        "slew": "0.065444733",
+        "timing": "0.000000000",
+        "residual": "0.001666425",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.243953641",
+        "z2": "0.194461104",
+        "z3": "0.516022713",
+        "z4": "0.500526848",
+        "flash_plus_eta": "1.047860153",
+        "flash": "1.047860153",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.056046359",
+        "z2": "0.055538896",
+        "z3": "0.083977287",
+        "z4": "0.099473152",
+        "flash_plus_eta": "0.018806514"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.321452078",
+        "slew": "0.065444733",
+        "timing": "0.019296918",
+        "residual": "0.001666425",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.237139552",
+        "z2": "0.190991679",
+        "z3": "0.500560919",
+        "z4": "0.487662235",
+        "flash_plus_eta": "1.034995541",
+        "flash": "1.034995541",
+        "jump": "2/3",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.062860448",
+        "z2": "0.059008321",
+        "z3": "0.099439081",
+        "z4": "0.112337765",
+        "flash_plus_eta": "0.031671126",
+        "jump": "0.047413671"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.321452078",
+        "slew": "0.065444733",
+        "timing": "0.006432306",
+        "residual": "0.001666425",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.245445220",
+        "z2": "0.195364014",
+        "z3": "0.522325650",
+        "z4": "0.510949361",
+        "flash_plus_eta": "1.058282666",
+        "flash": "1.054282666",
+        "jump": "2/3",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.054554780",
+        "z2": "0.054635986",
+        "z3": "0.077674350",
+        "z4": "0.089050639",
+        "flash_plus_eta": "0.008384001",
+        "jump": "0.007875519"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.340739203",
+        "slew": "0.065444733",
+        "timing": "0.006432306",
+        "residual": "0.001666425",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/30",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/5",
+        "1/2",
+        "6/5",
+        "6/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.309318160",
+        "z2": "0.229285539",
+        "z3": "0.688710948",
+        "z4": "0.687247424",
+        "flash_plus_eta": "1.234580722",
+        "flash": "1.201247388",
+        "jump": "16/15",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.290681840",
+        "z2": "0.270714461",
+        "z3": "0.511289052",
+        "z4": "0.512752576",
+        "flash_plus_eta": "-0.167914055",
+        "jump": "0.000163318"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 246
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.482178117",
+        "slew": "0.065444733",
+        "timing": "0.010291690",
+        "residual": "0.003332850",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "631/1000",
+      "slew": "2487/100000",
+      "eta": "1/250",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.241343136",
+        "z2": "0.190341260",
+        "z3": "0.516764930",
+        "z4": "0.506975032",
+        "flash_plus_eta": "1.046438337",
+        "flash": "1.042438337",
+        "jump": "2/3",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.058656864",
+        "z2": "0.059658740",
+        "z3": "0.083235070",
+        "z4": "0.093024968",
+        "flash_plus_eta": "0.020228330",
+        "jump": "0.011357079"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.340739203",
+        "slew": "0.062600404",
+        "timing": "0.006432306",
+        "residual": "0.001666425",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "12/25",
+      "slew": "377/20000",
+      "eta": "1/30",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/5",
+        "1/2",
+        "6/5",
+        "6/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.283362499",
+        "z2": "0.197504394",
+        "z3": "0.653525862",
+        "z4": "0.662100120",
+        "flash_plus_eta": "1.056583420",
+        "flash": "1.023250087",
+        "jump": "16/15",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.316637501",
+        "z2": "0.302495606",
+        "z3": "0.546474138",
+        "z4": "0.537899880",
+        "flash_plus_eta": "0.010083246",
+        "jump": "0.000123156"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 317
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.482178117",
+        "slew": "0.047447431",
+        "timing": "0.010291690",
+        "residual": "0.003332850",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "main",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.239888203",
+        "z2": "0.192438646",
+        "z3": "0.507763670",
+        "z4": "0.495368803",
+        "flash_plus_eta": "1.042702109",
+        "flash": "1.042702109",
+        "jump": "2/3",
+        "aperture": "0.001323748"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.060111797",
+        "z2": "0.057561354",
+        "z3": "0.092236330",
+        "z4": "0.104631197",
+        "flash_plus_eta": "0.023964558",
+        "jump": "0.034329040"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.327834898",
+        "slew": "0.065444733",
+        "timing": "0.006432306",
+        "residual": "0.001666425",
+        "aperture": "0.001323748"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "main",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.249015866",
+        "z2": "0.197231932",
+        "z3": "0.531442981",
+        "z4": "0.520336559",
+        "flash_plus_eta": "1.067669863",
+        "flash": "1.063669863",
+        "jump": "4/5",
+        "aperture": "0.001391454"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.050984134",
+        "z2": "0.052768068",
+        "z3": "0.068557019",
+        "z4": "0.079663441",
+        "flash_plus_eta": "-0.001003196",
+        "jump": "0.000218773"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 294
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.347448486",
+        "slew": "0.065444733",
+        "timing": "0.007718768",
+        "residual": "0.001666425",
+        "aperture": "0.001391454"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/30",
+      "edge_policy": "main",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/5",
+        "1/2",
+        "6/5",
+        "6/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.313301317",
+        "z2": "0.231382384",
+        "z3": "0.699148680",
+        "z4": "0.698415252",
+        "flash_plus_eta": "1.245748549",
+        "flash": "1.212415216",
+        "jump": "16/15",
+        "aperture": "0.001918284"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.286698683",
+        "z2": "0.268617616",
+        "z3": "0.500851320",
+        "z4": "0.501584748",
+        "flash_plus_eta": "-0.179081882",
+        "jump": "0.000026745"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 176
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.491427661",
+        "slew": "0.065444733",
+        "timing": "0.010291690",
+        "residual": "0.003332850",
+        "aperture": "0.001918284"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "631/1000",
+      "slew": "2487/100000",
+      "eta": "1/250",
+      "edge_policy": "main",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.244896768",
+        "z2": "0.192200221",
+        "z3": "0.525837675",
+        "z4": "0.516314525",
+        "flash_plus_eta": "1.055777830",
+        "flash": "1.051777830",
+        "jump": "4/5",
+        "aperture": "0.001383260"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.055103232",
+        "z2": "0.057799779",
+        "z3": "0.074162325",
+        "z4": "0.083685475",
+        "flash_plus_eta": "0.010888837",
+        "jump": "0.000146045"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 309
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.347408975",
+        "slew": "0.062600404",
+        "timing": "0.007718768",
+        "residual": "0.001666425",
+        "aperture": "0.001383260"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "direct",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "47/100",
+      "slew": "923/50000",
+      "eta": "1/30",
+      "edge_policy": "main",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/5",
+        "1/2",
+        "6/5",
+        "6/5"
+      ],
+      "upper": {
+        "rho": "0.000000542",
+        "z1": "0.285816363",
+        "z2": "0.197807957",
+        "z3": "0.661746906",
+        "z4": "0.671577967",
+        "flash_plus_eta": "1.056451267",
+        "flash": "1.023117933",
+        "jump": "16/15",
+        "aperture": "0.001863608"
+      },
+      "margin_lower": {
+        "rho": "0.999999458",
+        "z1": "0.314183637",
+        "z2": "0.302192043",
+        "z3": "0.538253094",
+        "z4": "0.528422033",
+        "flash_plus_eta": "0.010215400",
+        "jump": "0.000209768"
+      },
+      "worst_cell": {
+        "rho": 72,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 263
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.491164026",
+        "slew": "0.046465760",
+        "timing": "0.010291690",
+        "residual": "0.003332850",
+        "aperture": "0.001863608"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 8,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.244071812",
+        "z2": "0.199107299",
+        "z3": "0.390893923",
+        "z4": "0.483560628",
+        "flash_plus_eta": "1.030893923",
+        "flash": "1.030893923",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.055928188",
+        "z2": "0.050892701",
+        "z3": "0.209106077",
+        "z4": "0.116439372",
+        "flash_plus_eta": "0.035772743"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.310657111",
+        "slew": "0.078614142",
+        "timing": "0.000000000",
+        "residual": "0.001622672",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.234529883",
+        "z2": "0.191689068",
+        "z3": "0.379203872",
+        "z4": "0.471870576",
+        "flash_plus_eta": "1.019203872",
+        "flash": "1.019203872",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.065470117",
+        "z2": "0.058310932",
+        "z3": "0.220796128",
+        "z4": "0.128129424",
+        "flash_plus_eta": "0.047462795"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.310657111",
+        "slew": "0.066924090",
+        "timing": "0.000000000",
+        "residual": "0.001622672",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.253126764",
+        "z2": "0.201242272",
+        "z3": "0.413406693",
+        "z4": "0.506073400",
+        "flash_plus_eta": "1.053406693",
+        "flash": "1.053406693",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.046873236",
+        "z2": "0.048757728",
+        "z3": "0.186593307",
+        "z4": "0.093926600",
+        "flash_plus_eta": "0.013259973"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.310657111",
+        "slew": "0.066924090",
+        "timing": "0.034202822",
+        "residual": "0.001622672",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.265149494",
+        "z2": "0.209291361",
+        "z3": "0.437943566",
+        "z4": "0.530610275",
+        "flash_plus_eta": "1.077943566",
+        "flash": "1.077943566",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.034850506",
+        "z2": "0.040708639",
+        "z3": "0.162056434",
+        "z4": "0.069389725",
+        "flash_plus_eta": "-0.011276899"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.310657111",
+        "slew": "0.066924090",
+        "timing": "0.058739695",
+        "residual": "0.001622672",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.240728843",
+        "z2": "0.194873470",
+        "z3": "0.390604812",
+        "z4": "0.483271518",
+        "flash_plus_eta": "1.030604812",
+        "flash": "1.030604812",
+        "jump": "2/3",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.059271157",
+        "z2": "0.055126530",
+        "z3": "0.209395188",
+        "z4": "0.116728482",
+        "flash_plus_eta": "0.036061854",
+        "jump": "0.038528507"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.310657111",
+        "slew": "0.066924090",
+        "timing": "0.011400941",
+        "residual": "0.001622672",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "common",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.240400104",
+        "z2": "0.194442346",
+        "z3": "0.393190297",
+        "z4": "0.485857004",
+        "flash_plus_eta": "1.033190297",
+        "flash": "1.033190297",
+        "jump": "2/3",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.059599896",
+        "z2": "0.055557654",
+        "z3": "0.206809703",
+        "z4": "0.114142996",
+        "flash_plus_eta": "0.033476369",
+        "jump": "0.033058543"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.310657111",
+        "slew": "0.066924090",
+        "timing": "0.013986426",
+        "residual": "0.001622672",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.250070335",
+        "z2": "0.199712736",
+        "z3": "0.411524427",
+        "z4": "0.508191134",
+        "flash_plus_eta": "1.055524427",
+        "flash": "1.051524427",
+        "jump": "4/5",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.049929665",
+        "z2": "0.050287264",
+        "z3": "0.188475573",
+        "z4": "0.091808866",
+        "flash_plus_eta": "0.011142240",
+        "jump": "0.000054304"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 314
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.329296537",
+        "slew": "0.066924090",
+        "timing": "0.013681129",
+        "residual": "0.001622672",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "common",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.249675848",
+        "z2": "0.199195388",
+        "z3": "0.414627009",
+        "z4": "0.511293718",
+        "flash_plus_eta": "1.058627009",
+        "flash": "1.054627009",
+        "jump": "4/5",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.050324152",
+        "z2": "0.050804612",
+        "z3": "0.185372991",
+        "z4": "0.088706282",
+        "flash_plus_eta": "0.008039657",
+        "jump": "0.000021945"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 287
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.329296537",
+        "slew": "0.066924090",
+        "timing": "0.016783712",
+        "residual": "0.001622672",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.244736420",
+        "z2": "0.197556499",
+        "z3": "0.398783770",
+        "z4": "0.491450476",
+        "flash_plus_eta": "1.038783770",
+        "flash": "1.038783770",
+        "jump": "2/3",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.055263580",
+        "z2": "0.052443501",
+        "z3": "0.201216230",
+        "z4": "0.108549524",
+        "flash_plus_eta": "0.027882897",
+        "jump": "0.024955847"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.310657111",
+        "slew": "0.066924090",
+        "timing": "0.019579899",
+        "residual": "0.001622672",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.254879427",
+        "z2": "0.202932372",
+        "z3": "0.421339176",
+        "z4": "0.518005884",
+        "flash_plus_eta": "1.065339176",
+        "flash": "1.061339176",
+        "jump": "4/5",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.045120573",
+        "z2": "0.047067628",
+        "z3": "0.178660824",
+        "z4": "0.081994116",
+        "flash_plus_eta": "0.001327491",
+        "jump": "0.000125436"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 243
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.329296537",
+        "slew": "0.066924090",
+        "timing": "0.023495878",
+        "residual": "0.001622672",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/30",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/5",
+        "1/2",
+        "6/5",
+        "6/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.319306763",
+        "z2": "0.236916406",
+        "z3": "0.567482935",
+        "z4": "0.693482990",
+        "flash_plus_eta": "1.240816269",
+        "flash": "1.207482935",
+        "jump": "16/15",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.280693237",
+        "z2": "0.263083594",
+        "z3": "0.632517065",
+        "z4": "0.506517010",
+        "flash_plus_eta": "-0.174149602",
+        "jump": "0.000242548"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 109
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.465985666",
+        "slew": "0.066924090",
+        "timing": "0.031327837",
+        "residual": "0.003245344",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "631/1000",
+      "slew": "2487/100000",
+      "eta": "1/250",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.250595454",
+        "z2": "0.197680926",
+        "z3": "0.418430552",
+        "z4": "0.513967260",
+        "flash_plus_eta": "1.053430552",
+        "flash": "1.049430552",
+        "jump": "4/5",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.049404546",
+        "z2": "0.052319074",
+        "z3": "0.181569448",
+        "z4": "0.086032740",
+        "flash_plus_eta": "0.013236115",
+        "jump": "0.000053717"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 262
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.329296537",
+        "slew": "0.064015466",
+        "timing": "0.023495878",
+        "residual": "0.001622672",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "12/25",
+      "slew": "377/20000",
+      "eta": "1/30",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/5",
+        "1/2",
+        "6/5",
+        "6/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.292200206",
+        "z2": "0.203688230",
+        "z3": "0.549078811",
+        "z4": "0.667928863",
+        "flash_plus_eta": "1.062412144",
+        "flash": "1.029078811",
+        "jump": "16/15",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.307799794",
+        "z2": "0.296311770",
+        "z3": "0.650921189",
+        "z4": "0.532071137",
+        "flash_plus_eta": "0.004254523",
+        "jump": "0.000190668"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 194
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.465985666",
+        "slew": "0.048519965",
+        "timing": "0.031327837",
+        "residual": "0.003245344",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "independent",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.253665661",
+        "z2": "0.202302786",
+        "z3": "0.418546686",
+        "z4": "0.514614128",
+        "flash_plus_eta": "1.061947421",
+        "flash": "1.061947421",
+        "jump": "4/5",
+        "aperture": "0.003400735"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.046334339",
+        "z2": "0.047697214",
+        "z3": "0.181453314",
+        "z4": "0.085385872",
+        "flash_plus_eta": "0.004719246",
+        "jump": "0.000025265"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 295
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.326504047",
+        "slew": "0.066924090",
+        "timing": "0.023495878",
+        "residual": "0.001622672",
+        "aperture": "0.003400735"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "independent",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.261894224",
+        "z2": "0.206570977",
+        "z3": "0.437477986",
+        "z4": "0.537608066",
+        "flash_plus_eta": "1.084941356",
+        "flash": "1.080941356",
+        "jump": "4/5",
+        "aperture": "0.003463371"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.038105776",
+        "z2": "0.043429023",
+        "z3": "0.162522014",
+        "z4": "0.062391934",
+        "flash_plus_eta": "-0.018274690",
+        "jump": "0.000122581"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 92
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.345435347",
+        "slew": "0.066924090",
+        "timing": "0.023495878",
+        "residual": "0.001622672",
+        "aperture": "0.003463371"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/30",
+      "edge_policy": "independent",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/5",
+        "1/2",
+        "6/5",
+        "6/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.328780975",
+        "z2": "0.241830721",
+        "z3": "0.589280073",
+        "z4": "0.719957771",
+        "flash_plus_eta": "1.267291048",
+        "flash": "1.233957715",
+        "jump": "16/15",
+        "aperture": "0.004677642"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.271219025",
+        "z2": "0.258169279",
+        "z3": "0.610719927",
+        "z4": "0.480042229",
+        "flash_plus_eta": "-0.200624381",
+        "jump": "0.026417694"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.487782804",
+        "slew": "0.066924090",
+        "timing": "0.031327837",
+        "residual": "0.003245344",
+        "aperture": "0.004677642"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "631/1000",
+      "slew": "2487/100000",
+      "eta": "1/250",
+      "edge_policy": "independent",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.257593505",
+        "z2": "0.201310845",
+        "z3": "0.434530833",
+        "z4": "0.533522645",
+        "flash_plus_eta": "1.072985936",
+        "flash": "1.068985936",
+        "jump": "4/5",
+        "aperture": "0.003455103"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.042406495",
+        "z2": "0.048689155",
+        "z3": "0.165469167",
+        "z4": "0.066477355",
+        "flash_plus_eta": "-0.006319269",
+        "jump": "0.000031661"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 110
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.345396819",
+        "slew": "0.064015466",
+        "timing": "0.023495878",
+        "residual": "0.001622672",
+        "aperture": "0.003455103"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "coupled",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "9/20",
+      "slew": "221/12500",
+      "eta": "1/30",
+      "edge_policy": "independent",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/5",
+        "1/2",
+        "6/5",
+        "6/5"
+      ],
+      "upper": {
+        "rho": "0.000000199",
+        "z1": "0.297115498",
+        "z2": "0.203101250",
+        "z3": "0.567580686",
+        "z4": "0.689877504",
+        "flash_plus_eta": "1.055530784",
+        "flash": "1.022197450",
+        "jump": "16/15",
+        "aperture": "0.004616765"
+      },
+      "margin_lower": {
+        "rho": "0.999999801",
+        "z1": "0.302884502",
+        "z2": "0.296898750",
+        "z3": "0.632419314",
+        "z4": "0.510122496",
+        "flash_plus_eta": "0.011135883",
+        "jump": "0.000261612"
+      },
+      "worst_cell": {
+        "rho": 319,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 57
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.487499125",
+        "slew": "0.045508381",
+        "timing": "0.031327837",
+        "residual": "0.003245344",
+        "aperture": "0.004616765"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 8,
+      "integration": "range",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.245636672",
+        "z2": "0.198587271",
+        "z3": "0.401219595",
+        "z4": "0.493886302",
+        "flash_plus_eta": "1.041219595",
+        "flash": "1.041219595",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.054363328",
+        "z2": "0.051412729",
+        "z3": "0.198780405",
+        "z4": "0.106113698",
+        "flash_plus_eta": "0.025447072"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.321498186",
+        "slew": "0.078263102",
+        "timing": "0.000000000",
+        "residual": "0.001458307",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "exact",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.236144916",
+        "z2": "0.191279882",
+        "z3": "0.389197725",
+        "z4": "0.481864433",
+        "flash_plus_eta": "1.029197725",
+        "flash": "1.029197725",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.063855084",
+        "z2": "0.058720118",
+        "z3": "0.210802275",
+        "z4": "0.118135567",
+        "flash_plus_eta": "0.037468942"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.321498186",
+        "slew": "0.066241232",
+        "timing": "0.000000000",
+        "residual": "0.001458307",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.254788166",
+        "z2": "0.200694616",
+        "z3": "0.424842645",
+        "z4": "0.517509356",
+        "flash_plus_eta": "1.064842645",
+        "flash": "1.064842645",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.045211834",
+        "z2": "0.049305384",
+        "z3": "0.175157355",
+        "z4": "0.082490644",
+        "flash_plus_eta": "0.001824021"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.321498186",
+        "slew": "0.066241232",
+        "timing": "0.035644921",
+        "residual": "0.001458307",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "rails",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.266771562",
+        "z2": "0.208496977",
+        "z3": "0.449545483",
+        "z4": "0.542212195",
+        "flash_plus_eta": "1.089545483",
+        "flash": "1.089545483",
+        "jump": "2",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.033228438",
+        "z2": "0.041503023",
+        "z3": "0.150454517",
+        "z4": "0.057787805",
+        "flash_plus_eta": "-0.022878817"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.321498186",
+        "slew": "0.066241232",
+        "timing": "0.060347759",
+        "residual": "0.001458307",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.242359333",
+        "z2": "0.194418127",
+        "z3": "0.401079365",
+        "z4": "0.493746074",
+        "flash_plus_eta": "1.041079365",
+        "flash": "1.041079365",
+        "jump": "2/3",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.057640667",
+        "z2": "0.055581873",
+        "z3": "0.198920635",
+        "z4": "0.106253926",
+        "flash_plus_eta": "0.025587302",
+        "jump": "0.037207030"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.321498186",
+        "slew": "0.066241232",
+        "timing": "0.011881641",
+        "residual": "0.001458307",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "common",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.242205798",
+        "z2": "0.194065830",
+        "z3": "0.403142062",
+        "z4": "0.495808771",
+        "flash_plus_eta": "1.043142062",
+        "flash": "1.043142062",
+        "jump": "2/3",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.057794202",
+        "z2": "0.055934170",
+        "z3": "0.196857938",
+        "z4": "0.104191229",
+        "flash_plus_eta": "0.023524605",
+        "jump": "0.031658814"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.321498186",
+        "slew": "0.066241232",
+        "timing": "0.013944338",
+        "residual": "0.001458307",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "main",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.251907657",
+        "z2": "0.199285089",
+        "z3": "0.422745584",
+        "z4": "0.519412295",
+        "flash_plus_eta": "1.066745584",
+        "flash": "1.062745584",
+        "jump": "4/5",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.048092343",
+        "z2": "0.050714911",
+        "z3": "0.177254416",
+        "z4": "0.080587705",
+        "flash_plus_eta": "-0.000078917",
+        "jump": "0.000033445"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 309
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.340788077",
+        "slew": "0.066241232",
+        "timing": "0.014257969",
+        "residual": "0.001458307",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "common",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.251723415",
+        "z2": "0.198862334",
+        "z3": "0.425220820",
+        "z4": "0.521887532",
+        "flash_plus_eta": "1.069220820",
+        "flash": "1.065220820",
+        "jump": "4/5",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.048276585",
+        "z2": "0.051137666",
+        "z3": "0.174779180",
+        "z4": "0.078112468",
+        "flash_plus_eta": "-0.002554154",
+        "jump": "0.000179736"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 285
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.340788077",
+        "slew": "0.066241232",
+        "timing": "0.016733205",
+        "residual": "0.001458307",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.246353798",
+        "z2": "0.197018914",
+        "z3": "0.409313644",
+        "z4": "0.501980354",
+        "flash_plus_eta": "1.049313644",
+        "flash": "1.049313644",
+        "jump": "2/3",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.053646202",
+        "z2": "0.052981086",
+        "z3": "0.190686356",
+        "z4": "0.098019646",
+        "flash_plus_eta": "0.017353022",
+        "jump": "0.023612909"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.321498186",
+        "slew": "0.066241232",
+        "timing": "0.020115920",
+        "residual": "0.001458307",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.256701015",
+        "z2": "0.202406034",
+        "z3": "0.432626719",
+        "z4": "0.529293431",
+        "flash_plus_eta": "1.076626719",
+        "flash": "1.072626719",
+        "jump": "4/5",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.043298985",
+        "z2": "0.047593966",
+        "z3": "0.167373281",
+        "z4": "0.070706569",
+        "flash_plus_eta": "-0.009960053",
+        "jump": "0.000068327"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 251
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.340788077",
+        "slew": "0.066241232",
+        "timing": "0.024139104",
+        "residual": "0.001458307",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/30",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/5",
+        "1/2",
+        "6/5",
+        "6/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.322499328",
+        "z2": "0.236521416",
+        "z3": "0.583590595",
+        "z4": "0.709590654",
+        "flash_plus_eta": "1.256923929",
+        "flash": "1.223590595",
+        "jump": "16/15",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.277500672",
+        "z2": "0.263478584",
+        "z3": "0.616409405",
+        "z4": "0.490409346",
+        "flash_plus_eta": "-0.190257262",
+        "jump": "0.000089802"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 82
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.482247279",
+        "slew": "0.066241232",
+        "timing": "0.032185472",
+        "residual": "0.002916614",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "631/1000",
+      "slew": "2487/100000",
+      "eta": "1/250",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.252489040",
+        "z2": "0.197195292",
+        "z3": "0.429747773",
+        "z4": "0.525284484",
+        "flash_plus_eta": "1.064747773",
+        "flash": "1.060747773",
+        "jump": "4/5",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.047510960",
+        "z2": "0.052804708",
+        "z3": "0.170252227",
+        "z4": "0.074715516",
+        "flash_plus_eta": "0.001918893",
+        "jump": "0.000095997"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 266
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.340788077",
+        "slew": "0.063362287",
+        "timing": "0.024139104",
+        "residual": "0.001458307",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "23/50",
+      "slew": "1807/100000",
+      "eta": "1/30",
+      "edge_policy": "independent",
+      "moving_sample": false,
+      "jump_policy": "lattice",
+      "box": [
+        "3/5",
+        "1/2",
+        "6/5",
+        "6/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.292940952",
+        "z2": "0.199953995",
+        "z3": "0.563387020",
+        "z4": "0.681457075",
+        "flash_plus_eta": "1.056720353",
+        "flash": "1.023387020",
+        "jump": "16/15",
+        "aperture": "0.000000000"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.307059048",
+        "z2": "0.300046005",
+        "z3": "0.636612980",
+        "z4": "0.518542925",
+        "flash_plus_eta": "0.009946314",
+        "jump": "0.000182095"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 220
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.482247279",
+        "slew": "0.046037657",
+        "timing": "0.032185472",
+        "residual": "0.002916614",
+        "aperture": "0.000000000"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "0",
+      "edge_policy": "independent",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.255426016",
+        "z2": "0.201755241",
+        "z3": "0.429665457",
+        "z4": "0.525718114",
+        "flash_plus_eta": "1.073051403",
+        "flash": "1.073051403",
+        "jump": "4/5",
+        "aperture": "0.003385946"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.044573984",
+        "z2": "0.048244759",
+        "z3": "0.170334543",
+        "z4": "0.074281886",
+        "flash_plus_eta": "-0.006384736",
+        "jump": "0.000146783"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 292
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.337826815",
+        "slew": "0.066241232",
+        "timing": "0.024139104",
+        "residual": "0.001458307",
+        "aperture": "0.003385946"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/250",
+      "edge_policy": "independent",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.263864355",
+        "z2": "0.206062389",
+        "z3": "0.449264012",
+        "z4": "0.549380675",
+        "flash_plus_eta": "1.096713962",
+        "flash": "1.092713962",
+        "jump": "4/5",
+        "aperture": "0.003449951"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.036135645",
+        "z2": "0.043937611",
+        "z3": "0.150735988",
+        "z4": "0.050619325",
+        "flash_plus_eta": "-0.030047296",
+        "jump": "0.000044295"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 48
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.357425370",
+        "slew": "0.066241232",
+        "timing": "0.024139104",
+        "residual": "0.001458307",
+        "aperture": "0.003449951"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "16/25",
+      "slew": "13/500",
+      "eta": "1/30",
+      "edge_policy": "independent",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/5",
+        "1/2",
+        "6/5",
+        "6/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.332179040",
+        "z2": "0.241462193",
+        "z3": "0.606072314",
+        "z4": "0.736734240",
+        "flash_plus_eta": "1.284067513",
+        "flash": "1.250734179",
+        "jump": "16/15",
+        "aperture": "0.004661866"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.267820960",
+        "z2": "0.258537807",
+        "z3": "0.593927686",
+        "z4": "0.463265760",
+        "flash_plus_eta": "-0.217400846",
+        "jump": "0.025245329"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.504728997",
+        "slew": "0.066241232",
+        "timing": "0.032185472",
+        "residual": "0.002916614",
+        "aperture": "0.004661866"
+      }
+    },
+    {
+      "status": "inconclusive",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "631/1000",
+      "slew": "2487/100000",
+      "eta": "1/250",
+      "edge_policy": "independent",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/10",
+        "1/4",
+        "3/5",
+        "3/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.259635162",
+        "z2": "0.200842859",
+        "z3": "0.446345077",
+        "z4": "0.545323448",
+        "flash_plus_eta": "1.084786736",
+        "flash": "1.080786736",
+        "jump": "4/5",
+        "aperture": "0.003441659"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.040364838",
+        "z2": "0.049157141",
+        "z3": "0.153654923",
+        "z4": "0.054676552",
+        "flash_plus_eta": "-0.018120069",
+        "jump": "0.000006186"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 82
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.357385381",
+        "slew": "0.063362287",
+        "timing": "0.024139104",
+        "residual": "0.001458307",
+        "aperture": "0.003441659"
+      }
+    },
+    {
+      "status": "certified",
+      "design": "held",
+      "k_cells": 320,
+      "time_cells": 32,
+      "integration": "linear",
+      "peak": "11/25",
+      "slew": "54/3125",
+      "eta": "1/30",
+      "edge_policy": "independent",
+      "moving_sample": true,
+      "jump_policy": "lattice",
+      "box": [
+        "3/5",
+        "1/2",
+        "6/5",
+        "6/5"
+      ],
+      "upper": {
+        "rho": "0.000000575",
+        "z1": "0.299543144",
+        "z2": "0.201184047",
+        "z3": "0.583547439",
+        "z4": "0.705425373",
+        "flash_plus_eta": "1.061478649",
+        "flash": "1.028145316",
+        "jump": "16/15",
+        "aperture": "0.004597877"
+      },
+      "margin_lower": {
+        "rho": "0.999999425",
+        "z1": "0.300456856",
+        "z2": "0.298815953",
+        "z3": "0.616452561",
+        "z4": "0.494574627",
+        "flash_plus_eta": "0.005188017",
+        "jump": "0.053071800"
+      },
+      "worst_cell": {
+        "rho": 30,
+        "z1": 319,
+        "z2": 319,
+        "z3": 319,
+        "z4": 319,
+        "flash_plus_eta": 319,
+        "jump": 319
+      },
+      "flash_cell_k": [
+        "40795/39984",
+        "50/49"
+      ],
+      "flash_cell_terms": {
+        "error": "0.504420413",
+        "slew": "0.044024942",
+        "timing": "0.032185472",
+        "residual": "0.002916614",
+        "aperture": "0.004597877"
+      }
+    }
+  ]
+}
