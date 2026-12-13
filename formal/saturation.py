@@ -60,7 +60,7 @@ def _rotate(sc, step):
     return s*d+c*t, c*d-s*t
 
 
-def _phases(step, phase_index):
+def _phases(step, phase_index, period=PERIOD):
     """Binary products avoid interval wrapping in long rotation recurrences."""
     require(isinstance(phase_index, int) and 0 <= phase_index < 64, 'phase index')
     angle = _pi()/32
@@ -69,10 +69,10 @@ def _phases(step, phase_index):
     for _ in range(phase_index):
         start = _rotate(start, (root[0][1], root[0][0]))
     values = [start]
-    while len(values) < PERIOD:
+    while len(values) < period:
         values += [_rotate(sc, step) for sc in values]
         step = _rotate(step, step)
-    return values[:PERIOD]
+    return values[:period]
 
 
 def _scaled(x):
@@ -90,12 +90,14 @@ class Map:
     rows: tuple
     delay: int
     stimulus: tuple
+    period: int = PERIOD
+    ramp: int = RAMP
 
     def at(self, n):
-        return self.stimulus[n if n < RAMP else RAMP+(n-RAMP) % PERIOD]
+        return self.stimulus[n if n < self.ramp else self.ramp+(n-self.ramp) % self.period]
 
 
-def model(pair=False, tenths=-6, phase_index=0):
+def model(pair=False, tenths=-6, phase_index=0, *, mhz=None):
     """Enclose the driven CT flow, prior-word hold and current half hold."""
     require(isinstance(pair, bool), 'direct or pair')
     require((PERIOD, RAMP, BASE) == (4000, 4096, 4174) and D % 30 == 0, 'time and scale')
@@ -105,17 +107,21 @@ def model(pair=False, tenths=-6, phase_index=0):
     require(C[0].mag() == C[1].mag() == (C[2]-1).mag() == 0, 'sense row')
     require(M[1][1].mag() == M[2][2].mag() == (M[2][1]-1).mag() == 0
             and ct.S <= -49*M[1][2].hi <= -49*M[1][2].lo <= 49*ct.S, 'oscillator')
-    omega = 46*_pi()/PERIOD
+    # The two extra probes are abrupt, zero-phase, integer-period tones.
+    require(mhz is None or (mhz in (4, 16) and type(mhz) is int and phase_index == 0),
+            'unsupported probe')
+    period, cycles, ramp = (PERIOD, 23, RAMP) if mhz is None else (640//mhz, 1, 0)
+    omega = 2*cycles*_pi()/period
     # State order x1, x2, x3, sin, cos. The gain is held over each clock.
     F = _flow([row+[I(int(i == 0)), I(0)] for i, row in enumerate(M)]
               + [[I(0)]*4+[omega], [I(0)]*3+[-omega, I(0)]])
-    phases = _phases((F[3][4], F[3][3]), phase_index)
+    phases = _phases((F[3][4], F[3][3]), phase_index, period)
     peak = _peak(tenths)
     total = I(0)
     stimulus = []
-    for n in range(RAMP+PERIOD):
-        s, c = phases[n % PERIOD]
-        a = peak*Q(min(n, RAMP), RAMP)
+    for n in range(ramp+period):
+        s, c = phases[n % period]
+        a = peak*Q(min(n, ramp), ramp) if ramp else peak
         u = [(row[3]*s+row[4]*c)*a for row in F[:3]]
         # The integral over a full period is exactly zero after the staircase.
         stimulus.append((_scaled(total), *(_scaled(u[i]+F[i][0]*total) for i in (1, 2))))
@@ -128,7 +134,7 @@ def model(pair=False, tenths=-6, phase_index=0):
         # Multiply x2,x3,s/15,p/15,j/15 respectively. x1 = total+(s+p/2)/15.
         row = F[i][1], F[i][2], F[i][0], held[i]-new[i]+F[i][0]/2, new[i]
         rows.append(tuple(map(_scaled, row)))
-    return Map(pair, tenths, phase_index, tuple(rows), _scaled(-C[3]), tuple(stimulus))
+    return Map(pair, tenths, phase_index, tuple(rows), _scaled(-C[3]), tuple(stimulus), period, ramp)
 
 
 def _word(v):
@@ -224,10 +230,11 @@ def _clip(points, lower, upper):
         x0, y0 = x, y
 
 
-def cells(points, delay, p, radius=0):
+def cells(points, delay, p, radius=0, *, shift=0):
     """All intersected closed cells. The outer two extend to infinity."""
     offset = delay*p//15
-    margin = 2+7*radius
+    require(type(shift) is int and 0 <= shift < D//15, 'ordered thresholds')
+    margin = 2+7*radius+shift
     lo = min(y for x, y in points)-offset-margin
     hi = max(y for x, y in points)-offset+margin
     for j in range(_word(lo-1), _word(hi)+1, 2):
@@ -272,7 +279,7 @@ def restart(m, base, tie):
     return t
 
 
-def step(m, n, table):
+def step(m, n, table, *, shift=0):
     """One safe-state check and all successors. No flash-excursion pruning."""
     following = {}
     a, b = m.rows
@@ -285,7 +292,7 @@ def step(m, n, table):
         topv = max(topv, max(abs(y-m.delay*p//15)+2 for x, y in points))
         require(max(top1, top2, top3) < GUARD, 'polygon guard inconclusive')
         prior = branches
-        for j, clipped in cells(points, m.delay, p):
+        for j, clipped in cells(points, m.delay, p, shift=shift):
             branches += 1
             out = following.setdefault((s-j, j), [])
             ux = _offset(a, s, p, j, u)
@@ -347,6 +354,7 @@ def intersample(pair, peaks):
 
 
 def certificate(m):
+    require((m.period, m.ramp) == (PERIOD, RAMP), 'wrong saturation stimulus')
     base = _base(m)
     starts = [restart(m, base, tie) for tie in (-1, 1)]
     table = base
