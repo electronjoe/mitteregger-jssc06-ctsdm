@@ -1,0 +1,280 @@
+{
+  "grid": [
+    {
+      "sensor": "x2",
+      "delay": 0,
+      "lower_inclusive": 2.36,
+      "upper_exclusive": 7.803,
+      "width": 5.443,
+      "H": 5.0815,
+      "witnesses": [
+        {
+          "phase": 2,
+          "last": 1258780,
+          "lower": "7.803936",
+          "witness": 1258780,
+          "upper": "7.803937"
+        },
+        {
+          "phase": 7,
+          "last": 1136502,
+          "lower": "8.853755",
+          "witness": 1136502,
+          "upper": "8.853756"
+        }
+      ]
+    },
+    {
+      "sensor": "x2",
+      "delay": 0.5,
+      "lower_inclusive": 2.36,
+      "upper_exclusive": 7.803,
+      "width": 5.443,
+      "H": 5.0815,
+      "witnesses": [
+        {
+          "phase": 2,
+          "last": 1258780,
+          "lower": "7.803936",
+          "witness": 1258780,
+          "upper": "7.803937"
+        },
+        {
+          "phase": 7,
+          "last": 1136502,
+          "lower": "8.853755",
+          "witness": 1136502,
+          "upper": "8.853756"
+        }
+      ]
+    },
+    {
+      "sensor": "x2",
+      "delay": 1,
+      "lower_inclusive": 2.36,
+      "upper_exclusive": 5.177,
+      "width": 2.817,
+      "H": 3.7685,
+      "witnesses": [
+        {
+          "phase": 2,
+          "last": 1258779,
+          "lower": "5.177872",
+          "witness": 1258773,
+          "upper": "5.177873"
+        },
+        {
+          "phase": 7,
+          "last": 1136501,
+          "lower": "5.573201",
+          "witness": 1136501,
+          "upper": "5.573202"
+        }
+      ]
+    },
+    {
+      "sensor": "x3",
+      "delay": 0,
+      "lower_inclusive": 4.179,
+      "upper_exclusive": 27.937,
+      "width": 23.758,
+      "H": 16.058,
+      "witnesses": [
+        {
+          "phase": 2,
+          "last": 1258780,
+          "lower": "29.086492",
+          "witness": 1258775,
+          "upper": "29.086493"
+        },
+        {
+          "phase": 7,
+          "last": 1136502,
+          "lower": "27.937520",
+          "witness": 1136497,
+          "upper": "27.937521"
+        }
+      ]
+    },
+    {
+      "sensor": "x3",
+      "delay": 0.5,
+      "lower_inclusive": 4.179,
+      "upper_exclusive": 27.937,
+      "width": 23.758,
+      "H": 16.058,
+      "witnesses": [
+        {
+          "phase": 2,
+          "last": 1258780,
+          "lower": "29.086492",
+          "witness": 1258775,
+          "upper": "29.086493"
+        },
+        {
+          "phase": 7,
+          "last": 1136502,
+          "lower": "27.937520",
+          "witness": 1136497,
+          "upper": "27.937521"
+        }
+      ]
+    },
+    {
+      "sensor": "x3",
+      "delay": 1,
+      "lower_inclusive": 4.179,
+      "upper_exclusive": 27.937,
+      "width": 23.758,
+      "H": 16.058,
+      "witnesses": [
+        {
+          "phase": 2,
+          "last": 1258779,
+          "lower": "29.086492",
+          "witness": 1258775,
+          "upper": "29.086493"
+        },
+        {
+          "phase": 7,
+          "last": 1136501,
+          "lower": "27.937520",
+          "witness": 1136497,
+          "upper": "27.937521"
+        }
+      ]
+    },
+    {
+      "sensor": "flash",
+      "delay": 0,
+      "lower_inclusive": 3.217,
+      "upper_exclusive": 26.976,
+      "width": 23.759,
+      "H": 15.0965,
+      "witnesses": [
+        {
+          "phase": 2,
+          "last": 1258780,
+          "lower": "28.125037",
+          "witness": 1258775,
+          "upper": "28.125038"
+        },
+        {
+          "phase": 7,
+          "last": 1136502,
+          "lower": "26.976066",
+          "witness": 1136497,
+          "upper": "26.976067"
+        }
+      ]
+    },
+    {
+      "sensor": "flash",
+      "delay": 0.5,
+      "lower_inclusive": 3.217,
+      "upper_exclusive": 26.976,
+      "width": 23.759,
+      "H": 15.0965,
+      "witnesses": [
+        {
+          "phase": 2,
+          "last": 1258780,
+          "lower": "28.125037",
+          "witness": 1258775,
+          "upper": "28.125038"
+        },
+        {
+          "phase": 7,
+          "last": 1136502,
+          "lower": "26.976066",
+          "witness": 1136497,
+          "upper": "26.976067"
+        }
+      ]
+    },
+    {
+      "sensor": "flash",
+      "delay": 1,
+      "lower_inclusive": 3.217,
+      "upper_exclusive": 26.976,
+      "width": 23.759,
+      "H": 15.0965,
+      "witnesses": [
+        {
+          "phase": 2,
+          "last": 1258779,
+          "lower": "28.125037",
+          "witness": 1258775,
+          "upper": "28.125038"
+        },
+        {
+          "phase": 7,
+          "last": 1136501,
+          "lower": "26.976066",
+          "witness": 1136497,
+          "upper": "26.976067"
+        }
+      ]
+    }
+  ],
+  "quiet_phase_upper": [
+    [
+      "2.359326",
+      "4.178163",
+      "3.216708"
+    ],
+    [
+      "2.320742",
+      "4.133596",
+      "3.172141"
+    ]
+  ],
+  "quiet_witnesses": [
+    {
+      "phase": 2,
+      "x2": {
+        "lower": "2.047501",
+        "witness": 4044
+      },
+      "x3": {
+        "lower": "2.015440",
+        "witness": 4034
+      },
+      "flash": {
+        "lower": "1.085237",
+        "witness": 3953
+      }
+    },
+    {
+      "phase": 7,
+      "x2": {
+        "lower": "2.047960",
+        "witness": 4023
+      },
+      "x3": {
+        "lower": "2.094768",
+        "witness": 4022
+      },
+      "flash": {
+        "lower": "1.133314",
+        "witness": 4022
+      }
+    }
+  ],
+  "controls": [
+    {
+      "phase": 2,
+      "first_over_index": 3603,
+      "excursions": 112579,
+      "stop_clock": 1258781,
+      "stop_lower": "35.088541"
+    },
+    {
+      "phase": 7,
+      "first_over_index": 3936,
+      "excursions": 101880,
+      "stop_clock": 1136503,
+      "stop_lower": "37.283042"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "clocks": 2048,
+  "aperture_before_at_after": [
+    825,
+    416,
+    807
+  ],
+  "max_abs_error": 3.410605131648481e-11,
+  "omitted_copy_motion_max_error": 0.17913346012164766
+}

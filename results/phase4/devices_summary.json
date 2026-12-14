@@ -1,0 +1,93 @@
+{
+  "changes": {
+    "excess_to_excess": 4,
+    "open_to_inside": 7,
+    "open_to_open": 2
+  },
+  "counts": {
+    "excess": 95,
+    "inside": 28,
+    "open": 9
+  },
+  "final_counts": {
+    "excess": 95,
+    "inside": 35,
+    "open": 2
+  },
+  "first_transition": [
+    {
+      "branch": "2p",
+      "cerr_ps": -0.8416364607573144,
+      "qerr": 0.00743263770412503,
+      "status": "inside"
+    },
+    {
+      "branch": "2m",
+      "cerr_ps": 0.24737208265469235,
+      "qerr": 0.0014076068314353215,
+      "status": "inside"
+    },
+    {
+      "branch": "3p",
+      "cerr_ps": -0.6597394792134423,
+      "qerr": -0.0038794414210592764,
+      "status": "inside"
+    },
+    {
+      "branch": "3m",
+      "cerr_ps": 9.069892104473467,
+      "qerr": -0.04244490597170536,
+      "status": "excess"
+    }
+  ],
+  "fit_sha256": [
+    "d06648bf88679cce3515fce13c82eaeca28ab9a12c37a23d438df60a97739bde",
+    "14526a0044dfc7ea780e897c7cee1e1b7c82cbf3363f979a7cd6663ad198e80e",
+    "a7b41d67a70579bc3391111d109a61831f10215f1512b9678016fdc05eda39e0"
+  ],
+  "ids_A": 1.145621294804182e-06,
+  "interaction": {
+    "fraction": 0.02998044181980535,
+    "interaction_fC": 1.3464558333465564,
+    "setting": [
+      0.625,
+      1e-08,
+      "trap"
+    ]
+  },
+  "kit": "e73adb4045731ddec21634146d536380057f6a26",
+  "settings": [
+    [
+      10,
+      1e-05,
+      "gear"
+    ],
+    [
+      5,
+      1e-06,
+      "gear"
+    ],
+    [
+      2.5,
+      1e-07,
+      "trap"
+    ]
+  ],
+  "sha256": {
+    "cornerHBT.lib": "b907e1b9681d4ca389e511525dda0babe4193e9893d1ba07fad5751e6a08eddd",
+    "cornerMOSlv.lib": "03d505847c880d233b341be115a1e5460edf4d8e9b3e8a7df791a52fa4455d67",
+    "psp103.osdi": "8234100d42604e8848c72149506b360ff39249c2d190ed4fb402f0d45e5aad48",
+    "psp103_nqs.osdi": "7a6bff2a6449f52593fa38b12f1d3adf35e56b0440693ba5b10992b74d371f25",
+    "sg13g2_hbt_mod.lib": "370f15b1a125a58cc44964cc7291f7d018e7b74c6731bd332a00fab53f94503d",
+    "sg13g2_hbt_stat.lib": "badafaca780a89ab2a7a2ebb4b3e04d0f482e0f52f6c6677f29c419fd99fccc2",
+    "sg13g2_moslv_mismatch.lib": "2d3251e2d42eadb0f8af152a4915fdc60a68bceb95a2d17a52f90cfb34b7e63e",
+    "sg13g2_moslv_mod.lib": "84ec57080b9dd4666417f05db6f7b34c8dd3f12118929f9b308018613bece16e",
+    "sg13g2_moslv_mod_mismatch.lib": "fac66b4344da4e31dece9a95c32d7af5aac7b40a60b4e029201e1904fb4e8acd",
+    "sg13g2_moslv_parm.lib": "cbf10b8453a18bb70b8ad0d6e40faa0937338e699b5460947a94900db6c92a6e",
+    "sg13g2_moslv_stat.lib": "8d807e0ae41be381e655bf51f0eecf72269c8eaa022a2da59a1c90b0772e229a"
+  },
+  "unit_uA": [
+    18.09276459889154,
+    8.21232282529061
+  ]
+}

@@ -1,0 +1,9 @@
+topology,policy,phases,count,quiet_controls_stopped,quiet_spared,quiet_tripped,quiet_stopped,loud_controls_stopped,loud_stopped,loud_rescues,loud_recovered,loud_rescue_recovered,joint
+direct,P029,transfer,62,0,0,62,0,61,0,61,62,61,0
+direct,P029,original,2,0,0,2,0,2,0,2,2,2,0
+direct,E015,transfer,62,0,62,0,0,61,0,61,62,61,61
+direct,E015,original,2,0,2,0,0,2,0,2,2,2,2
+pair,P029,transfer,62,0,0,62,0,59,0,59,62,59,0
+pair,P029,original,2,0,0,2,0,2,0,2,2,2,0
+pair,E015,transfer,62,0,62,0,0,59,5,54,57,54,54
+pair,E015,original,2,0,2,0,0,2,0,2,2,2,2

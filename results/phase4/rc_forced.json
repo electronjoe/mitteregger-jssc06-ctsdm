@@ -1,0 +1,15 @@
+{
+  "analog_limit": 0.01109870578531205,
+  "analog_n1": 0.011098860508051311,
+  "decisions": 377,
+  "fault_peak_vs_tuned": {
+    "area": 0.022718624497660045,
+    "omit": 1.1595272927937348,
+    "reverse": 3.8347017348754586
+  },
+  "max_abs_error": 3.005779634079886e-07,
+  "pass": true,
+  "transitions": 256,
+  "worst_case": "edge_20000",
+  "worst_n": 2
+}

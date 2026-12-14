@@ -1,0 +1,107 @@
+{
+  "primary": {
+    "count": 72,
+    "both_rescued": 36,
+    "both_spared": 36,
+    "joint": [],
+    "first_rescue": "P029",
+    "selected": null,
+    "challenge": "P029"
+  },
+  "exploratory": {
+    "count": 36,
+    "both_rescued": 7,
+    "both_spared": 36,
+    "joint": [
+      "E015",
+      "E019",
+      "E025",
+      "E026",
+      "E027",
+      "E031",
+      "E035"
+    ],
+    "first_rescue": "E015",
+    "selected": "E015",
+    "challenge": "E015"
+  },
+  "cases": 1976,
+  "clean_controls": 148,
+  "blocks": 11648,
+  "clocks": 3244730715,
+  "archived": {
+    "rows": 128,
+    "stop_changed": 0,
+    "count_changed": 3
+  },
+  "legacy": {
+    "rows": 64,
+    "word_splits": 2,
+    "excursion_splits": 3,
+    "archive_differences": 0
+  },
+  "continuous": {
+    "cases": 24,
+    "contacts": 80,
+    "unresolved": 0,
+    "peak_depth_hits": 0
+  },
+  "checks": {
+    "forced": [
+      {
+        "pair": false,
+        "tau": 0.0625,
+        "clocks": 32,
+        "loose": 1.9725332478515156e-12,
+        "tight": 8.448797217397441e-14,
+        "wrong_coordinate": 2.249322336914451
+      },
+      {
+        "pair": false,
+        "tau": 0.5,
+        "clocks": 32,
+        "loose": 4.232436623397007e-11,
+        "tight": 5.639932965095795e-14,
+        "wrong_coordinate": 2.139998979047686
+      },
+      {
+        "pair": true,
+        "tau": 0.0625,
+        "clocks": 32,
+        "loose": 2.004008070599639e-12,
+        "tight": 3.805289416902724e-14,
+        "wrong_coordinate": 2.278966047514693
+      },
+      {
+        "pair": true,
+        "tau": 0.5,
+        "clocks": 32,
+        "loose": 4.534089770302785e-11,
+        "tight": 4.39648317751562e-14,
+        "wrong_coordinate": 2.168201922386929
+      }
+    ],
+    "held_limit": [
+      {
+        "pair": false,
+        "max_errors": [
+          0.2588300003759265,
+          0.03514216768585171,
+          0.0021869423069151295,
+          0.0001366709538142552,
+          1.2212453270876722e-15
+        ]
+      },
+      {
+        "pair": true,
+        "max_errors": [
+          0.25785862579441243,
+          0.034782584804620154,
+          0.0021586035795946312,
+          0.0001348735666434342,
+          1.4432899320127035e-15
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "phase": 2,
+    "extra_words": 0,
+    "status": "inconclusive-outer-guard",
+    "index": 4283,
+    "start": 4168,
+    "source_polygons": 29342,
+    "peak_live": 751,
+    "closed_branches": 11885
+  },
+  {
+    "phase": 2,
+    "extra_words": 1,
+    "status": "inconclusive-outer-guard",
+    "index": 4288,
+    "start": 4168,
+    "source_polygons": 79567,
+    "peak_live": 2010,
+    "closed_branches": 16073
+  },
+  {
+    "phase": 2,
+    "extra_words": 2,
+    "status": "inconclusive-outer-guard",
+    "index": 4288,
+    "start": 4168,
+    "source_polygons": 160121,
+    "peak_live": 4618,
+    "closed_branches": 20971
+  },
+  {
+    "phase": 7,
+    "extra_words": 0,
+    "status": "inconclusive-outer-guard",
+    "index": 4274,
+    "start": 4155,
+    "source_polygons": 29088,
+    "peak_live": 697,
+    "closed_branches": 11437
+  },
+  {
+    "phase": 7,
+    "extra_words": 1,
+    "status": "inconclusive-outer-guard",
+    "index": 4275,
+    "start": 4155,
+    "source_polygons": 69810,
+    "peak_live": 1726,
+    "closed_branches": 12366
+  },
+  {
+    "phase": 7,
+    "extra_words": 2,
+    "status": "inconclusive-outer-guard",
+    "index": 4281,
+    "start": 4155,
+    "source_polygons": 116418,
+    "peak_live": 3428,
+    "closed_branches": 17491
+  }
+]

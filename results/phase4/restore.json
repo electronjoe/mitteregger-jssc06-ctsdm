@@ -1,0 +1,148 @@
+[
+  {
+    "stop": null,
+    "completed": 2097152,
+    "trips": 72,
+    "trip": 29610,
+    "closure_half": 59220,
+    "release": 29614,
+    "releases": 72,
+    "closed_halves": 722,
+    "excursions": 186547,
+    "final_peak_lower_milli": 1639,
+    "recovery": {
+      "sha256_int8": "ff0d76ace33c618d256c8f3769420d4995ccfef6a58a0e9fab0f23b62bbc324f",
+      "peak_v_upper": "0.780476",
+      "peak_x3_upper": "1.455272"
+    },
+    "control": {
+      "sha256_int8": "711274b462c4cc4b1bc97f6dacddb07b3a4a3cbf107f9223caedcd5691661b6e",
+      "peak_v_upper": "0.776375",
+      "peak_x3_upper": "1.267644"
+    },
+    "phase": 2,
+    "blocks": [
+      {
+        "block": 1,
+        "gain_db": 5.192e-06,
+        "sndr_delta_db": 0.3785892,
+        "sndr_db": 85.81494303
+      },
+      {
+        "block": 2,
+        "gain_db": 3.68823e-05,
+        "sndr_delta_db": -0.7669759,
+        "sndr_db": 85.87759804
+      },
+      {
+        "block": 3,
+        "gain_db": -6.5011e-06,
+        "sndr_delta_db": 0.07774323,
+        "sndr_db": 86.37138476
+      },
+      {
+        "block": 4,
+        "gain_db": 3.34e-07,
+        "sndr_delta_db": 0.44801679,
+        "sndr_db": 86.1053186
+      },
+      {
+        "block": 5,
+        "gain_db": 2.21214e-05,
+        "sndr_delta_db": 0.11636986,
+        "sndr_db": 86.04896657
+      },
+      {
+        "block": 6,
+        "gain_db": 3.0719e-06,
+        "sndr_delta_db": 0.38366866,
+        "sndr_db": 86.12799263
+      },
+      {
+        "block": 7,
+        "gain_db": 3.0548e-06,
+        "sndr_delta_db": -0.30657516,
+        "sndr_db": 85.37273025
+      },
+      {
+        "block": 8,
+        "gain_db": 1.86163e-05,
+        "sndr_delta_db": -0.05646924,
+        "sndr_db": 85.93998543
+      }
+    ]
+  },
+  {
+    "stop": null,
+    "completed": 2097152,
+    "trips": 129,
+    "trip": 48991,
+    "closure_half": 97982,
+    "release": 48995,
+    "releases": 129,
+    "closed_halves": 1164,
+    "excursions": 188604,
+    "final_peak_lower_milli": 2021,
+    "recovery": {
+      "sha256_int8": "961b6afdde2761cfb58bc733b2d0ef5f0e038c76aea0f7c64d7d21a346b40044",
+      "peak_v_upper": "0.899775",
+      "peak_x3_upper": "1.861230"
+    },
+    "control": {
+      "sha256_int8": "6315f1b46f095c9526437aa4468880c5fbc62da03bb301523e2a090edf473fba",
+      "peak_v_upper": "0.777455",
+      "peak_x3_upper": "1.265907"
+    },
+    "phase": 7,
+    "blocks": [
+      {
+        "block": 1,
+        "gain_db": 1.89322e-05,
+        "sndr_delta_db": 0.01224177,
+        "sndr_db": 85.73482435
+      },
+      {
+        "block": 2,
+        "gain_db": -9.771e-06,
+        "sndr_delta_db": 0.63577123,
+        "sndr_db": 86.45637902
+      },
+      {
+        "block": 3,
+        "gain_db": 2.29572e-05,
+        "sndr_delta_db": -0.81667929,
+        "sndr_db": 85.29390633
+      },
+      {
+        "block": 4,
+        "gain_db": -1.67402e-05,
+        "sndr_delta_db": -0.01041707,
+        "sndr_db": 85.59366474
+      },
+      {
+        "block": 5,
+        "gain_db": -8.1017e-06,
+        "sndr_delta_db": 0.64503648,
+        "sndr_db": 86.31904202
+      },
+      {
+        "block": 6,
+        "gain_db": 3.05875e-05,
+        "sndr_delta_db": -0.0836717,
+        "sndr_db": 85.6465411
+      },
+      {
+        "block": 7,
+        "gain_db": -7.0717e-06,
+        "sndr_delta_db": 0.50626301,
+        "sndr_db": 85.80574379
+      },
+      {
+        "block": 8,
+        "gain_db": 1.91716e-05,
+        "sndr_delta_db": 0.20109013,
+        "sndr_db": 86.16894106
+      }
+    ]
+  }
+]

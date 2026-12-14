@@ -1,0 +1,17 @@
+{
+  "gate": 1e-05,
+  "case": {
+    "case": "holdout",
+    "samples": 64,
+    "max_error": 9.92313375913767e-09,
+    "clock": 31.0,
+    "field": "x3_direct",
+    "first_difference": -1.5420202981175635e-07,
+    "max_abs_difference": 3.0812507312294457e-07,
+    "max_d": 6.124775555615969e-07,
+    "max_b": 0.0,
+    "first_step_d_over_004": null,
+    "first_sample_b_over_001": null
+  },
+  "failures": []
+}

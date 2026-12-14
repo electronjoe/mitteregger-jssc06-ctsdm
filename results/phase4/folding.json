@@ -1,0 +1,73 @@
+{
+  "base": {
+    "predicted": 0.00010589995351105817,
+    "runs": [
+      {
+        "max_step_T": 0.015625,
+        "observed": 0.0001058997161460699,
+        "difference_dB": -9.734321566001188e-06,
+        "max_abs_difference": 3.3120104513117976e-08
+      },
+      {
+        "max_step_T": 0.0078125,
+        "observed": 0.00010589978501207101,
+        "difference_dB": -6.9101294304032025e-06,
+        "max_abs_difference": 3.8849162293380646e-08
+      },
+      {
+        "max_step_T": 0.00390625,
+        "observed": 0.0001058998063758941,
+        "difference_dB": -6.034000216100189e-06,
+        "max_abs_difference": 4.0810435510130194e-08
+      }
+    ]
+  },
+  "image": {
+    "predicted": 0.04201199035265585,
+    "runs": [
+      {
+        "max_step_T": 0.015625,
+        "observed": 0.04200684159145768,
+        "difference_dB": -0.0005322803300312433,
+        "max_abs_difference": 3.078098302988774e-05
+      },
+      {
+        "max_step_T": 0.0078125,
+        "observed": 0.04200682768532162,
+        "difference_dB": -0.0005337180384908125,
+        "max_abs_difference": 3.084722575230625e-05
+      },
+      {
+        "max_step_T": 0.00390625,
+        "observed": 0.04200825105553866,
+        "difference_dB": -0.00038656306576738354,
+        "max_abs_difference": 1.9417712759761674e-05
+      }
+    ]
+  },
+  "joint": {
+    "predicted": 0.042128825427433056,
+    "runs": [
+      {
+        "max_step_T": 0.015625,
+        "observed": 0.042123627010018774,
+        "difference_dB": -0.0005359236283816567,
+        "max_abs_difference": 3.1158107520967704e-05
+      },
+      {
+        "max_step_T": 0.0078125,
+        "observed": 0.04212361232800639,
+        "difference_dB": -0.0005374373437300273,
+        "max_abs_difference": 3.1259106487491195e-05
+      },
+      {
+        "max_step_T": 0.00390625,
+        "observed": 0.042125072211076094,
+        "difference_dB": -0.0003869259939260905,
+        "max_abs_difference": 1.9422765038135115e-05
+      }
+    ]
+  },
+  "cross_power": 1.0935121266151746e-05,
+  "image_omitted_switch_db": -29.68665814918438
+}
