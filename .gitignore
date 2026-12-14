@@ -9,3 +9,27 @@ __pycache__/
 *.PDF
 *.ipynb
 private/
+
+# Use the generator for local Phase IV per-case records. Publish only compact summaries.
+/results/phase4/*
+!/results/phase4/claims.csv
+!/results/phase4/manifest.json
+!/results/phase4/phase_outcomes.csv
+!/results/phase4/devices_summary.json
+!/results/phase4/thresholds.json
+!/results/phase4/shield.json
+!/results/phase4/shield_extended.csv
+!/results/phase4/shield_transfer.csv
+!/results/phase4/induction.json
+!/results/phase4/restore.json
+!/results/phase4/reentry.json
+!/results/phase4/proof.json
+!/results/phase4/gm_holdout.json
+!/results/phase4/rc_forced.json
+!/results/phase4/rc_unseen.json
+!/results/phase4/rc_switch.json
+!/results/phase4/folding.json
+!/results/phase4/timing_checks.json
+!/results/phase4/spectra_budget.csv
+!/results/phase4/spectra_joint.csv
+!/results/phase4/spectra_ext_joint.csv
