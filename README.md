@@ -6,9 +6,29 @@
 > Gerhard Mitteregger, Christian Ebner, Stephan Mechnig, Thomas Blon, Christophe Holuigue and Ernesto Romani<br>
 > *IEEE Journal of Solid-State Circuits*, vol. 41, no. 12, December 2006, pp. 2641–2649 · [DOI 10.1109/JSSC.2006.884332](https://doi.org/10.1109/JSSC.2006.884332)
 
+## Results for Gerhard and the design team
+
+**Gerhard, could the chip’s overload detector tell these two cases apart?** In our reconstruction without protection, just **0.2 dB** separates two striking outcomes. We ramped up a 3.68 MHz tone over 4,096 clocks and held the starting phase fixed for each comparison.
+
+| Input relative to DAC peak | What we proved for the direct summer at two starting phases |
+|---|---|
+| −0.6 dB | The flash exceeds its range infinitely often, yet all three internal states stay bounded forever. |
+| −0.4 dB | The first crossing of our simulation guard occurs after **1,258,781 clocks** in one run and **1,136,503** in the other. |
+
+**What triggered the switches across C₂, and what allowed them to reopen?** We’d add the protection circuit described on p. 2644 to the model and replay [those same two phases](formal/phase_controls.md). That would let us test whether protection intervenes in the bounded runs and whether it prevents the late stops in the louder ones.
+
+### Two more experiments to try
+
+* **Which offset patterns could survive trim?** For a −4 dB tone starting at zero phase with nominal RC and timing, our [4 MHz proof](formal/offsets.md) covers every comparator shift up to 0.25 LSB. At 16 MHz we found two fixed patterns within that limit that cause overload. We could repeat the search using only patterns the trim circuit can produce.
+* **Could three samples check the feedback gains?** In our ideal model, [three exact observations after a forced code step](formal/physical.md) uniquely identify the three gain corrections. Two can miss a wrong setting. We could add settling and noise to find out how many samples a practical test would need.
+
+These Phase III results apply to our reconstruction. We found no high-confidence error in the paper. [Response to Fable 5.2’s ten findings](docs/formal-review-response.md)
+
+## What we reconstructed
+
 **We recovered how the converter compensates for a half-clock delay.** At 640 MHz, each four-bit decision takes 781.25 ps to reach the analog feedback path. Two copies of the decision arrive half a clock apart. Subtracting them creates a short current pulse whenever the code changes. We derived how to set the current and two other gains so the feedback contribution matches the ideal summer at every decision, even with the resonator connected. The analog signal paths can still differ.
 
-**No high-confidence errors found in the claims we could check.** We examined the equations, all 19 figures and Table I. The authors measured a fabricated chip. We tested a reconstruction with assumed gains, voltage scaling and ideal components. The [independent review](reviews/2026-12-13-a04a3a0.md) confirmed the core derivation and challenged how **we** designed controls and reported precision. The [first response](docs/review-response.md) addresses its 12 findings.
+**What we checked.** We examined the equations, all 19 figures and Table I. The authors measured a fabricated chip. We tested a reconstruction with assumed gains, voltage scaling and ideal components. The [independent review](reviews/2026-12-13-a04a3a0.md) confirmed the core derivation and challenged how **we** designed controls and reported precision. The [first response](docs/review-response.md) addresses its 12 findings.
 
 **How we checked it.** We translated the diagrams into equations, built two Python simulators and compared their decisions. A compiled C loop ran the long sweeps. GNU Octave checked the numerical integration. Lean, two constraint solvers and interval arithmetic checked specific mathematical claims. [Tools, substitutions and limits](#how-we-did-it)
 
@@ -16,11 +36,9 @@
 
 ## Phase III · Can the loop keep working after overload?
 
-**Yes, in specific cases we can prove it stays bounded forever.** Consider a 3.68 MHz sine at −0.6 dB, gradually switched on over 4,096 clocks. At phase 0 or π both models must cross our flash limit again and again. Yet every internal state stays below 9.62 in magnitude, even between samples. The simulation guard is 32. The proof covers the ideal equations at nominal timing and RC with ideal thresholds and an idle reset. It leaves signal quality and the chip’s actual voltage limits open.
+**We can prove the states stay bounded despite recurring overload.** For the same 3.68 MHz ramp at −0.6 dB, starting at phase 0 or π, both the direct summer and the DAC pair must cross our flash limit repeatedly. Every internal state stays below 9.62 in magnitude, even between samples. The [all-time proof](formal/saturation.md) assumes an idle reset, nominal timing and RC, and ideal thresholds.
 
-A louder input shows why this distinction matters. We held the starting phase fixed in two more tests of the direct summer. At −0.6 dB the same bounded behavior persists. At −0.4 dB the first simulation guard crossings come after **1,258,781 and 1,136,503 clocks**. A short run would miss both. [All-time proof](formal/saturation.md) · [Same-phase comparison](formal/phase_controls.md) · [Response to Fable 5.2’s ten findings](docs/formal-review-response.md)
-
-**These findings concern our reconstruction.** The paper reports measured silicon. We added mathematical guarantees and counterexamples for explicitly stated models. We found no high-confidence error in the paper.
+The [two additional phases in the opening comparison](formal/phase_controls.md) show why short simulations can miss a late stop. Our guard ends a run when a sampled state exceeds 32 in magnitude. Crossing it establishes neither runaway nor a physical voltage limit. Signal quality and the chip’s actual protection behavior remain open.
 
 ## What does the correction buy?
 
