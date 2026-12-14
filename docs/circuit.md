@@ -126,7 +126,7 @@ The impulse starts at code index zero with zero prehistory. This linear probe ma
 | 32 | 0.180142 | $2.83\times10^{-6}$ | $1.59\times10^{-6}$ |
 | 128 | 0.180145 | $1.77\times10^{-7}$ | $9.94\times10^{-8}$ |
 
-The first two error columns use 64 forced codes with seed 2006, zero reference states and the preload above. The impulse comparison uses 64 decision periods. The example takes $A=1/8$, $B=1/4$ and $w=0.14$ rad per clock. The computed adjustments are $(G_2,G_3,\Delta B)=(1.9967323,2.0016343,0.0196)$. The retuned numerical error falls by a factor of about 16 on each refinement. The equal-pair error persists. This tests an ideal return path and states, without transistor settling, overload reset or amplifier limits. No SPICE run was performed.
+The first two error columns use 64 forced codes with seed 2006, zero reference states and the preload above. The impulse comparison uses 64 decision periods. The example takes $A=1/8$, $B=1/4$ and $w=0.14$ rad per clock. The computed adjustments are $(G_2,G_3,\Delta B)=(1.9967323,2.0016343,0.0196)$. The retuned numerical error falls by a factor of about 16 on each refinement. The equal-pair error persists. This tests an ideal return path and states, without transistor settling, overload reset or amplifier limits. This example used numerical integration. A [separate ngspice pilot](../spice/README.md) tests the E1 coefficients with finite ramps and altered loading. The [proposed active-RC tests](phase-iv-experiments.md#differential-circuit) would add amplifier and device dynamics.
 
 ## 4. Which uncertainties matter here?
 

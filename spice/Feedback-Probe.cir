@@ -1,0 +1,67 @@
+Feedback probe for the 640 MHz continuous-time sigma-delta reconstruction
+* Run with ngspice -b Feedback-Probe.cir  (tested with ngspice 44.2)
+* Standalone ideal transconductors and capacitors. No PDK, transistor models,
+* quantizer, feedback decisions, overload logic, noise or supply limits.
+* This checks the sampled feedback path of the public E1 model only.
+* https://github.com/electronjoe/mitteregger-jssc06-ctsdm/blob/511d508/docs/circuit.md
+*
+* Zero analog drive. Force a unit word for one clock, then mathematical zero.
+* One clock = 1562.5 ps. A 1 V control means one normalized unit.
+* Illustrative gm = 1 mS, C = gm*T = 1.5625 pF. Absolute values are arbitrary.
+* Nominal and perturbed cases share the first integrator and code input.
+* At each integer clock measure (pair output) - (direct summer output).
+* 'area' uses equal correction currents. 'tuned' includes the resonator.
+* 'late' delays both edges of the tuned copy by 2 ps. 'load' adds 1% to C3.
+* Specify times in SI. Center the very short linear ramps on each ideal edge.
+.param T=1562.5p gm=1m C0={gm*T} tr=1f skew=2p
+.param A0=0.6131436144012371 B0=1.6875583496182172
+.param O0=2.3212912842376277 W2=0.023131885315053186 D0=0.9614542784091373
+.param w={sqrt(W2)} H={w/2}
+.param G2={D0*w*cos(H)/sin(H)} G3={D0*w/sin(H)} DB={D0*W2}
+Va a 0 pulse(0 1 {T/2-tr/2} {tr} {tr} {T-tr} {10*T})
+Vb b 0 pulse(0 1 {T-tr/2} {tr} {tr} {T-tr} {10*T})
+Vl bl 0 pulse(0 1 {T+skew-tr/2} {tr} {tr} {T-tr} {10*T})
+Cx x 0 {C0} ic=0
+Gx x 0 a 0 {gm}
+
+* Two coupled integrators in the x,v,y coordinates of the public derivation.
+* Ground-to-node currents are positive contributions to the derivative.
+.subckt cell x a b y params: extra=0 early=0 copy=0 load=1
+Cv v 0 {C0} ic=0
+Cy y 0 {C0*load} ic=0
+Gvx 0 v x 0 {gm*A0}
+Gva v 0 a 0 {gm*(B0+extra)}
+Gvy v 0 y 0 {gm*W2}
+Gyv 0 y v 0 {gm}
+Gya y 0 a 0 {gm*(O0+early)}
+Gyb 0 y b 0 {gm*copy}
+.ends cell
+
+Xref x a b yr cell
+Edirect direct yr a 0 {-D0}
+Xarea x a b ya cell extra=0 early={2*D0} copy={2*D0}
+Xtuned x a b yt cell extra={DB} early={G2} copy={G3}
+Xlate x a bl yl cell extra={DB} early={G2} copy={G3}
+Xload x a b yc cell extra={DB} early={G2} copy={G3} load=1.01
+Earea ea 0 ya direct 1
+Etuned et 0 yt direct 1
+Elate el 0 yl direct 1
+Eload ec 0 yc direct 1
+
+* Repeat with a smaller maximum step and shorter edge to check convergence.
+* Finite rise/fall times leave a small residual at the sampling instant.
+.options method=trap reltol=1e-9 abstol=1e-15 vntol=1e-12 numdgt=12
+.tran 0.1p {3.1*T} 0 0.1p uic
+.meas tran area_1 find v(ea) at={T}
+.meas tran area_2 find v(ea) at={2*T}
+.meas tran area_3 find v(ea) at={3*T}
+.meas tran tuned_1 find v(et) at={T}
+.meas tran tuned_2 find v(et) at={2*T}
+.meas tran tuned_3 find v(et) at={3*T}
+.meas tran late_1 find v(el) at={T}
+.meas tran late_2 find v(el) at={2*T}
+.meas tran late_3 find v(el) at={3*T}
+.meas tran load_1 find v(ec) at={T}
+.meas tran load_2 find v(ec) at={2*T}
+.meas tran load_3 find v(ec) at={3*T}
+.end

@@ -15,7 +15,13 @@
 | −0.6 dB | The flash exceeds its range infinitely often, yet all three internal states stay bounded forever. |
 | −0.4 dB | The first crossing of our simulation guard occurs after **1,258,781 clocks** in one run and **1,136,503** in the other. |
 
-**What triggered the switches across C₂, and what allowed them to reopen?** We’d add the protection circuit described on p. 2644 to the model and replay [those same two phases](formal/phase_controls.md). That would let us test whether protection intervenes in the bounded runs and whether it prevents the late stops in the louder ones.
+**What triggered the switches across C₂, and what allowed them to reopen?** The protection circuit on p. 2644 could change both outcomes. Our [same-phase comparison](formal/phase_controls.md) gives us a way to test how.
+
+### Phase IV · What changes when the currents switch?
+
+**First result from SPICE.** We forced a single code through an ideal circuit with the loop open. With 1 fs switching edges the tuned currents nearly cancelled the second-sample error. Delaying the copy by **2 ps** changed the error to **−0.24% of modeled DAC peak**. Increasing the final capacitance by 1% instead gave **+4.21%**. We chose those disturbances to probe sensitivity. The chip’s actual timing and loads remain unknown. [See the plot](spice/sample-two.png) · [Run the pilot and inspect all 144 comparisons](spice/README.md)
+
+**Next experiment.** Test whether one detector setting can leave both bounded runs alone, close the C₂ switches before both late stops **and restore a clean tone**. Then freeze the setting and try the other 62 starting phases. The [Phase IV plan](docs/phase-iv.md) also describes how we’ll test these assumptions with a transistor model. [Execution brief for Astra Max agents](prompts/phase-iv.md)
 
 ### Two more experiments to try
 
@@ -116,14 +122,14 @@ Six GPT-6.3 Astra agents ran at xHigh reasoning effort for the reconstruction. T
 | Step | What the 2006 paper describes | What we used | What would improve fidelity |
 |---|---|---|---|
 | Recover the loop | MATLAB Control System Toolbox (`d2d`, `d2c`) | SciPy propagated between switching events. SymPy checked the algebra. A separate Python solver used a sparse Fig. 2 fit and Runge–Kutta integration. GNU Octave checked that fit with an adaptive solver. | The original MATLAB scripts and exact filter coefficients |
-| Test the feedback | A 130 nm CMOS chip with three digital-to-analog converters (DACs) in the feedback loop | Python checked all 256 four-bit transitions. C ran [987 trials](results/delay.csv) varying delay, input level and compensation. | Transistor-level SPICE simulation with the original circuit, device models and calibration settings |
+| Test the feedback | A 130 nm CMOS chip with three digital-to-analog converters (DACs) in the feedback loop | Python checked all 256 four-bit transitions. C ran [987 delay trials](results/delay.csv). The [ngspice pilot](spice/README.md) tested an ideal switched-current circuit against matrix integration and a 70-digit convolution. | Transistor-level SPICE simulation with the original circuit, device models and calibration settings |
 | Compare spectra | Measured 4 and 16 MHz tones, Kaiser window | NumPy and SciPy analyzed 32,768 and 2,097,152 simulated output samples at an inferred 40 MS/s. We tried two substitute digital filters. | Raw bench recordings, the actual digital filter and calibrated input levels |
 
 Six more GPT-6.3 Astra agents at xHigh worked on Phase II. They split up the algebra, reachability, constant-input analysis, solver checks and two independent reviews. The coordinator integrated the proofs, including Lean and a second solver. [The guide](formal/README.md) distinguishes the kernel-checked theorems from arguments that rely on the interval code.
 
 **What the cross-check tells us.** E1 matches the standard [Delta Sigma Toolbox recipe](docs/derivation.md#which-toolbox-design-is-this) `synthesizeNTF(3,16,1,4)`. We have no record of the authors’ exact script. The solvers share a circuit interpretation, state equations and quantizer conventions. The two models inferred slightly different correction gains (0.9615 and 0.9429). In a separate half-amplitude test they first disagreed on the 12th decision. With identical coefficients, both solvers agreed on [all 36,864 decisions](results/distributions.csv). That checks the implementation. The chip’s exact gains remain unknown.
 
-**Where the model falls short.** We assumed how input voltage maps to codes and omitted device noise and distortion. At 4 MHz the median signal-to-noise ratio across 32 starts was **88.5 dB** with our 20 MHz filter. The authors measured **76 dB**. [Measurement analysis](docs/performance.md) explains the differences in operating conditions and filtering. [GNU Octave](docs/octave.md) matched Python on all 256 decisions in the sparse-fit sine test. MATLAB and transistor-level SPICE remain untested.
+**Where the model falls short.** We assumed how input voltage maps to codes and omitted device noise and distortion. At 4 MHz and −4 dB relative to DAC peak the median signal-to-noise ratio across 32 starts was **88.5 dB** with our 20 MHz filter. The authors measured **76 dB** at their full scale. The two input levels and filters have yet to be matched. [Measurement analysis](docs/performance.md) explains the differences in operating conditions and filtering. [GNU Octave](docs/octave.md) matched Python on all 256 decisions in the sparse-fit sine test. MATLAB and transistor-level SPICE remain untested.
 
 **Phase III checks.** Six additional GPT-6.3 Astra workers and four fresh reviewers ran at xHigh. One worker derived a separate bound from the equations before seeing our checker or its targets. Z3 and cvc5 recheck the same encoded obligations. The [independent calculation](formal/independent.md) uses different kernels and arithmetic. The [review response](docs/formal-review-response.md) lists what each check shares with the others.
 
@@ -155,6 +161,8 @@ make compare
 
 The public build runs offline once dependencies are installed. It does not need the paper, licensed software or any account. The full build simulates more than 33 million clock cycles for the 16 MHz tone alone. For a quick check, `make test` runs known-answer fixtures, both loop models, circuit tests, compiled-kernel checks and the independent convolution review. See [commands, seeds and source fingerprint](docs/reproduction.md) and the [manifest](results/manifest.json).
 
+The optional [SPICE pilot](spice/README.md) is separate from the main rebuild. Run `python spice/check_archive.py` to check every recorded row with the pinned Python packages. With ngspice on your path, run `python spice/verify_probe.py` for fresh transients.
+
 ## Read the evidence
 
 | Question | Starting point | Runnable evidence |
@@ -162,6 +170,7 @@ The public build runs offline once dependencies are installed. It does not need 
 | Which coefficient belongs at the summer? | [Half-grid derivation](docs/derivation.md) | [Matrix-log and pulse tests](tests/test_exact.py) |
 | Can an independent solver recover it? | [RK4 fit](docs/independent.md) | [Aligned trajectories](results/alignment.csv) · [first splits](results/splits.json) |
 | Does the two-DAC realization work? | [Charge and resonator proof](docs/circuit.md) | [Waveforms](figures/circuit.png) · [forced histories](results/returns.csv) |
+| What happens with finite switching edges? | [SPICE pilot](spice/README.md) · [Phase IV plan](docs/phase-iv.md) | [Circuit](spice/Feedback-Probe.cir) · [signed sample errors](spice/results.csv) |
 | How much delay can the model tolerate? | [Controls and limits](docs/methods.md) | [987 runs](results/delay.csv) · [design family](results/family.csv) |
 | What survives the measurement conventions? | [Analyzer](docs/metrology.md) · [experiment results](docs/performance.md) | [Full records](results/records.csv) · [clock sensitivity](figures/jitter.png) |
 | Which details are missing? | [Source investigation](docs/sources.md) · [claim inventory](data/claims.csv) | [Paper parameters](data/parameters.csv) · [model choices](results/model_parameters.csv) |

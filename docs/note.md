@@ -18,6 +18,8 @@ Ground the input. Inject a unit word followed by zeros as a mathematical probe. 
 
 The first sample alone nearly hides the difference. With the return resistor connected, the intersample ramp changes what the second integrator sees. Holding all other gains fixed and scaling the pair until the **first** sample is exact still leaves a measurable tail in the normalized equations. The [independent convolution test](../review/independent.md) illustrates that falsifier. The [raw residuals](../results/returns.csv) also include steps, alternating rails, reversed polarity and random words.
 
+The [ngspice pilot](../spice/README.md) repeats this one-word experiment with finite switching edges. It reports the comparison in the opposite sign convention, paired voltage minus direct voltage. At sample two a 2 ps delay on the copy produces −0.00244 in normalized units. This is a test of the reconstructed circuit. The [Phase IV plan](phase-iv.md) asks how that sensitivity changes once the loop makes its own decisions.
+
 ![Design magnitude and residuals, unit-pulse tail and change in signal transfer](../figures/transfer.png)
 
 ## Why cancellation is possible

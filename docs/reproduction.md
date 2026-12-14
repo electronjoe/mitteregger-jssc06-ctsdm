@@ -40,9 +40,21 @@ The Makefile fixes the headless plotting backend, OpenBLAS and OpenMP thread cou
 
 The [Makefile](../Makefile) records the exact entry points. Run the stages in the order shown when starting with no generated data. The [protocol](protocol.md) records the initial design. Its chronology cannot be established from the first release commit alone. [Methods](methods.md) records post-baseline additions. The [claim inventory](../data/claims.csv) and [paper parameters](../data/parameters.csv) are curated inputs, so they are never regenerated from a protected document. Follow the DOI and printed locators to check them.
 
+## Optional ngspice pilot
+
+The [Phase IV plan](phase-iv.md) starts with a [standalone circuit check](../spice/README.md). The pilot lives under `spice/` and has its own [results](../spice/results.csv). The historical manifest, `make reproduce` and the push workflow cover the earlier studies. Run these additional commands from the root with the same Python environment.
+
+~~~sh
+python spice/check_archive.py
+python spice/verify_probe.py
+python spice/challenge_probe.py
+~~~
+
+The first checks all signed rows using high-precision convolution. The last two require ngspice (tested with 44.2) and run the deck against the matrix reference and seven injected faults. The [replay instructions](../spice/README.md#replay-from-the-repository-root) include how to write and independently check a new CSV.
+
 ## Replication limits
 
-A follow-up [GNU Octave 9.4.0 run](octave.md) exercised the [companion](../independent_ode.m). MATLAB and ngspice were not run. SciPy matrix logarithms, pulse invariance, independent Python RK4 integration, implicit midpoint integration for the resonant cell and DOP853 checks actually ran. SymPy proves restricted transfer and cancellation identities. Rational tests cover every 4-bit transition under ideal charge assumptions. There is no claimed formal proof about undisclosed analog circuitry.
+A follow-up [GNU Octave 9.4.0 run](octave.md) exercised the [companion](../independent_ode.m). MATLAB and transistor-level simulation remain untested. The ngspice pilot uses ideal controlled currents. SciPy matrix logarithms, pulse invariance, independent Python RK4 integration, implicit midpoint integration for the resonant cell and DOP853 checks actually ran. SymPy proves restricted transfer and cancellation identities. Rational tests cover every 4-bit transition under ideal charge assumptions. There is no claimed formal proof about undisclosed analog circuitry.
 
 The white-noise display and dither controls use seed 6416 with the stream splits in [ensemble.py](../extensions/ensemble.py). The seed for the forced-code comparison is 2006. Circuit cases use 2006, 2643 and 640. Timing experiments add 2026. The adaptive review uses 66. Per-test fixtures declare their own seeds in code. The optional retuning search uses seed 2006. For independent machines compare the pulse and charge identities, common pre-split states and robust differences between controls before comparing spectra. Deterministic cycles can change with a last-bit change to coefficients or math libraries. The [independent macOS arm64 rerun](../reviews/2026-12-13-a04a3a0.md) agreed on every status and clock count in the 987 baseline delay trials and on the long 16 MHz period and prefix. The largest reported spectral bucket change was about 0.0006 dB. A change in a cycle is flagged for inspection even when a different floating-point environment could explain it. The reference CSV precision is 12 significant digits. PNGs may change with typography or renderer versions.
 
