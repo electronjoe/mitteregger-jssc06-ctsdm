@@ -45,6 +45,7 @@ phase4-figures:
 
 phase4-device:
 	@test -n "$(PDK_ROOT)" || { echo "Set PDK_ROOT to the external kit directory. See docs/phase-iv-device.md."; exit 1; }
+	$(PYTHON) -m phase4.device
 	$(PYTHON) -m phase4.device --pdk "$(PDK_ROOT)"
 	$(PYTHON) -m phase4.summarize --mos
 	$(PYTHON) -m phase4.archive --mos

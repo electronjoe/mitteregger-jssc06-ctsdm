@@ -23,7 +23,7 @@ We tried **72 protection settings**. All missed at least one goal. In a follow-u
 
 We counted a rescue when the switch acted before the unprotected stop and the model ran for 2,097,152 clocks. All the rescued runs also regained tone quality after we reduced the input. In one paired run the rule actually **brought the stop forward by 1,112,300 clocks**. The stop is a limit we imposed on model states. We have no evidence the chip behaves this way.
 
-**What we can prove now.** Once the input falls to half peak and stays within the stated amplitude and slew limits, **ten clean decisions** with the switch open suffice to rule out another flash excursion or closure in either nominal model. All 251 protected runs that reached restoration satisfied even our stricter 24-decision test within 51 clocks. Whether the loop can handle the loud input indefinitely remains open.
+**What we can prove now.** Suppose the input drops to half peak and stays within [the amplitude and slew limits](docs/phase-iv-detectors.md#a-stronger-result-after-restoration). From a state within the guard, with the switch open and no command pending, **ten clean decisions** suffice to rule out another flash excursion or closure in either nominal model. All 251 protected runs that reached restoration satisfied even our stricter 24-decision test within 51 clocks. Whether the loop can handle the loud input indefinitely remains open.
 
 [**Read the results and next experiments**](docs/phase-iv-results.md) · [See all 64 starts](figures/phase4/transfer.png) · [Open the phase table](results/phase4/phase_outcomes.csv) · [Inspect the proof](docs/phase-iv-review-shield.md) · [Check 28 claims](results/phase4/claims.csv)
 
