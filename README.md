@@ -8,35 +8,38 @@
 
 ## Results for Gerhard and the design team
 
-**Gerhard, could the chip’s overload detector tell these two cases apart?** In our reconstruction without protection, just **0.2 dB** separates two striking outcomes. We ramped up a 3.68 MHz tone over 4,096 clocks and held the starting phase fixed for each comparison.
+**Gerhard, how quickly could the switches across C₂ close?** In our reconstruction a single clock of delay changed the output two decisions after the first trip. We would love to know which voltage the comparators watched, whether they could trip between clocks and what let the switches reopen.
 
-| Input relative to DAC peak | What we proved for the direct summer at two starting phases |
-|---|---|
-| −0.6 dB | The flash exceeds its range infinitely often, yet all three internal states stay bounded forever. |
-| −0.4 dB | The first crossing of our simulation guard occurs after **1,258,781 clocks** in one run and **1,136,503** in the other. |
+### Phase IV · A detector that worked, and five starts where it failed
 
-**What triggered the switches across C₂, and what allowed them to reopen?** The protection circuit on p. 2644 could change both outcomes. Our [same-phase comparison](formal/phase_controls.md) gives us a way to test how.
+We ramped a 3.68 MHz tone at 64 starting phases. Just **0.2 dB** separated two different behaviors. At −0.6 dB relative to DAC peak, our unprotected loop could exceed the quantizer range repeatedly and still stay bounded. At −0.4 dB, most runs crossed our simulation stop limit. The [original two-phase test](formal/phase_controls.md) proves the distinction for those two starts.
 
-### Phase IV · What changes when the currents switch?
+We tried **72 protection settings**. All missed at least one goal. In a follow-up, seven of 36 passed. We froze the first successful rule, E015, on two starts and tried the other 62 without adjusting it.
 
-**First result from SPICE.** We forced a single code through an ideal circuit with the loop open. With 1 fs switching edges the tuned currents nearly cancelled the second-sample error. Delaying the copy by **2 ps** changed the error to **−0.24% of modeled DAC peak**. Increasing the final capacitance by 1% instead gave **+4.21%**. We chose those disturbances to probe sensitivity. The chip’s actual timing and loads remain unknown. [See the plot](spice/sample-two.png) · [Run the pilot and inspect all 144 comparisons](spice/README.md)
+| What happened in those 62 additional starts? | Direct summer | Retuned two-DAC circuit model |
+|---|---:|---:|
+| Quieter runs left alone | 62 of 62 | 62 of 62 |
+| Louder runs rescued among those that otherwise stopped | **61 of 61** | **54 of 59** |
 
-**Next experiment.** Test whether one detector setting can leave both bounded runs alone, close the C₂ switches before both late stops **and restore a clean tone**. Then freeze the setting and try the other 62 starting phases. The [Phase IV plan](docs/phase-iv.md) also describes how we’ll test these assumptions with a transistor model. [Execution brief for Astra Max agents](prompts/phase-iv.md)
+We counted a rescue when the switch acted before the unprotected stop and the model ran for 2,097,152 clocks. All the rescued runs also regained tone quality after we reduced the input. In one paired run the rule actually **brought the stop forward by 1,112,300 clocks**. The stop is a limit we imposed on model states. We have no evidence the chip behaves this way.
 
-### Two more experiments to try
+**What we can prove now.** Once the input falls to half peak and stays within the stated amplitude and slew limits, **ten clean decisions** with the switch open suffice to rule out another flash excursion or closure in either nominal model. All 251 protected runs that reached restoration satisfied even our stricter 24-decision test within 51 clocks. Whether the loop can handle the loud input indefinitely remains open.
 
-* **Which offset patterns could survive trim?** For a −4 dB tone starting at zero phase with nominal RC and timing, our [4 MHz proof](formal/offsets.md) covers every comparator shift up to 0.25 LSB. At 16 MHz we found two fixed patterns within that limit that cause overload. We could repeat the search using only patterns the trim circuit can produce.
-* **Could three samples check the feedback gains?** In our ideal model, [three exact observations after a forced code step](formal/physical.md) uniquely identify the three gain corrections. Two can miss a wrong setting. We could add settling and noise to find out how many samples a practical test would need.
+[**Read the results and next experiments**](docs/phase-iv-results.md) · [See all 64 starts](figures/phase4/transfer.png) · [Open the phase table](results/phase4/phase_outcomes.csv) · [Inspect the proof](docs/phase-iv-review-shield.md) · [Check 28 claims](results/phase4/claims.csv)
 
-These Phase III results apply to our reconstruction. We found no high-confidence error in the paper. [Response to Fable 5.2’s ten findings](docs/formal-review-response.md)
+![First trip in the direct summer. Four shaded switch closures discharge C₂. Active-RC SPICE samples follow the predicted voltage.](figures/phase4/switch.png)
+
+The blue circles come from a separately built active-RC circuit in ngspice. With ideal amplifiers it matched **64 decisions and 128 half-clock switch states** in this window. Adding finite amplifier bandwidth changed a decision in a separate test after just one clock. A [130 nm transistor study](docs/phase-iv-device.md) also showed where our simple DAC approximation broke down.
+
+**We found no high-confidence error in the paper.** The detector, circuit substitutions and failures above belong to our reconstruction. The [earlier review response](docs/formal-review-response.md) and [Phase IV evidence](docs/phase-iv-results.md) separate these findings from the authors’ measurements.
 
 ## What we reconstructed
 
 **We recovered how the converter compensates for a half-clock delay.** At 640 MHz, each four-bit decision takes 781.25 ps to reach the analog feedback path. Two copies of the decision arrive half a clock apart. Subtracting them creates a short current pulse whenever the code changes. We derived how to set the current and two other gains so the feedback contribution matches the ideal summer at every decision, even with the resonator connected. The analog signal paths can still differ.
 
-**What we checked.** We examined the equations, all 19 figures and Table I. The authors measured a fabricated chip. We tested a reconstruction with assumed gains, voltage scaling and ideal components. The [independent review](reviews/2026-12-13-a04a3a0.md) confirmed the core derivation and challenged how **we** designed controls and reported precision. The [first response](docs/review-response.md) addresses its 12 findings.
+**What we checked.** We examined the equations, all 19 figures and Table I. The authors measured a fabricated chip. We tested a reconstruction with assumed gains and voltage scaling. We then tested selected nonideal components separately. The [independent review](reviews/2026-12-13-a04a3a0.md) confirmed the core derivation and challenged how **we** designed controls and reported precision. The [first response](docs/review-response.md) addresses its 12 findings.
 
-**How we checked it.** We translated the diagrams into equations, built two Python simulators and compared their decisions. A compiled C loop ran the long sweeps. GNU Octave checked the numerical integration. Lean, two constraint solvers and interval arithmetic checked specific mathematical claims. [Tools, substitutions and limits](#how-we-did-it)
+**How we checked it.** We translated the diagrams into equations, built two Python simulators and compared their decisions. A compiled C loop ran the long sweeps. GNU Octave checked the numerical integration. ngspice compared independent circuit implementations and a substitute transistor cell. Lean, two constraint solvers and interval arithmetic checked specific mathematical claims. [Tools, substitutions and limits](#how-we-did-it)
 
 [Technical note for the designers](docs/note.md) · [Two-clock diagram](figures/architecture.png) · [Proofs and assumptions](formal/README.md) · [Comparison table](results/comparison.csv)
 
@@ -44,7 +47,7 @@ These Phase III results apply to our reconstruction. We found no high-confidence
 
 **We can prove the states stay bounded despite recurring overload.** For the same 3.68 MHz ramp at −0.6 dB, starting at phase 0 or π, both the direct summer and the DAC pair must cross our flash limit repeatedly. Every internal state stays below 9.62 in magnitude, even between samples. The [all-time proof](formal/saturation.md) assumes an idle reset, nominal timing and RC, and ideal thresholds.
 
-The [two additional phases in the opening comparison](formal/phase_controls.md) show why short simulations can miss a late stop. Our guard ends a run when a sampled state exceeds 32 in magnitude. Crossing it establishes neither runaway nor a physical voltage limit. Signal quality and the chip’s actual protection behavior remain open.
+The [two additional phases used for detector selection](formal/phase_controls.md) show why short simulations can miss a late stop. Our guard ends a run when a sampled state exceeds 32 in magnitude. Crossing it establishes neither runaway nor a physical voltage limit. Signal quality and the chip’s actual protection behavior remain open.
 
 ## What does the correction buy?
 
@@ -122,18 +125,21 @@ Six GPT-6.3 Astra agents ran at xHigh reasoning effort for the reconstruction. T
 | Step | What the 2006 paper describes | What we used | What would improve fidelity |
 |---|---|---|---|
 | Recover the loop | MATLAB Control System Toolbox (`d2d`, `d2c`) | SciPy propagated between switching events. SymPy checked the algebra. A separate Python solver used a sparse Fig. 2 fit and Runge–Kutta integration. GNU Octave checked that fit with an adaptive solver. | The original MATLAB scripts and exact filter coefficients |
-| Test the feedback | A 130 nm CMOS chip with three digital-to-analog converters (DACs) in the feedback loop | Python checked all 256 four-bit transitions. C ran [987 delay trials](results/delay.csv). The [ngspice pilot](spice/README.md) tested an ideal switched-current circuit against matrix integration and a 70-digit convolution. | Transistor-level SPICE simulation with the original circuit, device models and calibration settings |
+| Test the feedback | A 130 nm CMOS chip with three digital-to-analog converters (DACs) in the feedback loop | Python checked all 256 four-bit transitions. C ran [987 delay trials](results/delay.csv). The [ngspice pilot](spice/README.md) led to [two independently built circuits](docs/phase-iv-review-circuit.md) and a [substitute SG13G2 MOS cell](docs/phase-iv-device.md). | Transistor-level SPICE simulation with the original circuit, device models and calibration settings |
+| Protect the loop | Comparators control switches across C₂ | C and Python replayed the detector and bounded its trajectories. A separate [active-RC netlist](docs/phase-iv-rc.md) made local switch decisions. | Sensing node, thresholds, delay, resistance and release logic |
 | Compare spectra | Measured 4 and 16 MHz tones, Kaiser window | NumPy and SciPy analyzed 32,768 and 2,097,152 simulated output samples at an inferred 40 MS/s. We tried two substitute digital filters. | Raw bench recordings, the actual digital filter and calibrated input levels |
 
 Six more GPT-6.3 Astra agents at xHigh worked on Phase II. They split up the algebra, reachability, constant-input analysis, solver checks and two independent reviews. The coordinator integrated the proofs, including Lean and a second solver. [The guide](formal/README.md) distinguishes the kernel-checked theorems from arguments that rely on the interval code.
 
 **What the cross-check tells us.** E1 matches the standard [Delta Sigma Toolbox recipe](docs/derivation.md#which-toolbox-design-is-this) `synthesizeNTF(3,16,1,4)`. We have no record of the authors’ exact script. The solvers share a circuit interpretation, state equations and quantizer conventions. The two models inferred slightly different correction gains (0.9615 and 0.9429). In a separate half-amplitude test they first disagreed on the 12th decision. With identical coefficients, both solvers agreed on [all 36,864 decisions](results/distributions.csv). That checks the implementation. The chip’s exact gains remain unknown.
 
-**Where the model falls short.** We assumed how input voltage maps to codes and omitted device noise and distortion. At 4 MHz and −4 dB relative to DAC peak the median signal-to-noise ratio across 32 starts was **88.5 dB** with our 20 MHz filter. The authors measured **76 dB** at their full scale. The two input levels and filters have yet to be matched. [Measurement analysis](docs/performance.md) explains the differences in operating conditions and filtering. [GNU Octave](docs/octave.md) matched Python on all 256 decisions in the sparse-fit sine test. MATLAB and transistor-level SPICE remain untested.
+**Where the model falls short.** Our initial study assumed how input voltage maps to codes and omitted device noise and distortion. At 4 MHz and −4 dB relative to DAC peak the median signal-to-noise ratio across 32 starts was **88.5 dB** with our 20 MHz filter. The authors measured **76 dB** at their full scale. The two input levels and filters have yet to be matched. [Measurement analysis](docs/performance.md) explains the differences in operating conditions and filtering. [GNU Octave](docs/octave.md) matched Python on all 256 decisions in the sparse-fit sine test. The [seven-level noise study](docs/phase-iv-scales.md) uses assumed source levels. Even allowing arbitrary values for stopped trials, at most five of seven rising markers can match with the completed observations held fixed. MATLAB and the authors’ transistor circuit remain untested.
 
 **Phase III checks.** Six additional GPT-6.3 Astra workers and four fresh reviewers ran at xHigh. One worker derived a separate bound from the equations before seeing our checker or its targets. Z3 and cvc5 recheck the same encoded obligations. The [independent calculation](formal/independent.md) uses different kernels and arithmetic. The [review response](docs/formal-review-response.md) lists what each check shares with the others.
 
 **Where to go next.** The actual gains, reference levels, settling limits and a measured offset distribution would connect more of these questions to silicon. [Further work](formal/README.md#review-and-open-questions) includes wider timing coverage, more phases and a machine-checked reachability proof.
+
+**Phase IV checks.** Six GPT-6.3 Astra workers at Max effort built the primary studies. Six fresh reviewers tested event logic, charge, timing, device behavior, proofs and metrology. Two further Astra Max agents covered the extended drive sweep and its independent review. See [who checked what](docs/phase-iv-results.md#reproducibility-and-review).
 
 ## What changes when the feedback arrives late
 
@@ -161,6 +167,8 @@ make compare
 
 The public build runs offline once dependencies are installed. It does not need the paper, licensed software or any account. The full build simulates more than 33 million clock cycles for the 16 MHz tone alone. For a quick check, `make test` runs known-answer fixtures, both loop models, circuit tests, compiled-kernel checks and the independent convolution review. See [commands, seeds and source fingerprint](docs/reproduction.md) and the [manifest](results/manifest.json).
 
+**Phase IV has separate commands.** Run `make phase4-check` from a fresh checkout with the pinned Python packages and a C compiler. Run `make phase4-reproduce` with ngspice 44.2 to regenerate the [detailed records](docs/phase-iv-data.md) locally. The optional transistor target needs an external process kit. [Device setup, commands and costs](docs/reproduction.md#phase-iv) · [Manifest](results/phase4/manifest.json)
+
 The optional [SPICE pilot](spice/README.md) is separate from the main rebuild. Run `python spice/check_archive.py` to check every recorded row with the pinned Python packages. With ngspice on your path, run `python spice/verify_probe.py` for fresh transients.
 
 ## Read the evidence
@@ -170,7 +178,9 @@ The optional [SPICE pilot](spice/README.md) is separate from the main rebuild. R
 | Which coefficient belongs at the summer? | [Half-grid derivation](docs/derivation.md) | [Matrix-log and pulse tests](tests/test_exact.py) |
 | Can an independent solver recover it? | [RK4 fit](docs/independent.md) | [Aligned trajectories](results/alignment.csv) · [first splits](results/splits.json) |
 | Does the two-DAC realization work? | [Charge and resonator proof](docs/circuit.md) | [Waveforms](figures/circuit.png) · [forced histories](results/returns.csv) |
-| What happens with finite switching edges? | [SPICE pilot](spice/README.md) · [Phase IV plan](docs/phase-iv.md) | [Circuit](spice/Feedback-Probe.cir) · [signed sample errors](spice/results.csv) |
+| What happens with finite switching edges? | [SPICE pilot](spice/README.md) · [Phase IV data](docs/phase-iv-results.md) | [Circuit](spice/Feedback-Probe.cir) · [signed sample errors](spice/results.csv) |
+| Can protection rescue the loop? | [Detection and restoration](docs/phase-iv-detectors.md) · [finite trials](docs/phase-iv-shield.md) | [64 phase outcomes](results/phase4/phase_outcomes.csv) · [independent replay](phase4/review_shield.py) |
+| Can a settling pole fit a proof? | [Error budget](docs/phase-iv-proof.md) · [fifth-state extension](docs/phase-iv-review-proof.md) | [Trace checks](docs/phase-iv-data.md#crossjson) · [gain fits](docs/phase-iv-data.md#proof-gainsjson) |
 | How much delay can the model tolerate? | [Controls and limits](docs/methods.md) | [987 runs](results/delay.csv) · [design family](results/family.csv) |
 | What survives the measurement conventions? | [Analyzer](docs/metrology.md) · [experiment results](docs/performance.md) | [Full records](results/records.csv) · [clock sensitivity](figures/jitter.png) |
 | Which details are missing? | [Source investigation](docs/sources.md) · [claim inventory](data/claims.csv) | [Paper parameters](data/parameters.csv) · [model choices](results/model_parameters.csv) |

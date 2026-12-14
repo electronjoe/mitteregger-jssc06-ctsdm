@@ -1,5 +1,7 @@
 # Sampled feedback from two switched currents
 
+**Phase IV circuit tests.** The [controlled-current](phase-iv-gm.md) and [differential active-RC](phase-iv-rc.md) implementations were derived separately. They agreed on a withheld 64-clock stimulus to within $1.93\times10^{-8}$ across seven signed observables. A centered 20 ps edge can preserve the total charge and still miss the one-step state budget. The [independent current-balance check](phase-iv-review-circuit.md) explains why. With finite bandwidth the autonomous 4 MHz pair changed a code after one clock. The [SG13G2 transistor experiment](phase-iv-device.md) tests only the two switched DACs on a shared load. The ideal identities below retain their original scope.
+
 **Two NRZ currents can implement the direct term.** Their equal-weight difference lasts half a clock. The charge delivered in that interval reproduces the ideal direct contribution at each decision, for every code history and a consistent initial state. The full loop needs a second check. The resistor returning the last stage to the second stage senses the voltage *between* decisions. In a normalized model, three coefficient changes recover the exact sampled feedback response even with this return path.
 
 [Source](https://doi.org/10.1109/JSSC.2006.884332) · [Code](../circuit.py) · [Numerical results](../results/circuit.json) · [Tests](../tests/test_circuit.py)

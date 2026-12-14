@@ -10,6 +10,14 @@ In 2006 Mitteregger and colleagues reported a fabricated converter and measured 
 
 The four-bit flash quantizer chooses a code every 1.5625 ns. The largest code has magnitude 1. With levels spaced by $2/15$, the nearest ideal code is within half a step as long as the sampled flash drive satisfies $|v_n|\le16/15$. We call a violation **overload**. Selecting an outer code is allowed. A single violation need not cause runaway. The state limit of 32 used to end simulations is a separate test.
 
+## Phase IV results
+
+* **After restoration.** In either nominal topology, under the [amplitude, slew and detector restrictions](../docs/phase-iv-detectors.md), 24 clean open decisions imply no later flash excursion or closure. An [independent trigonometric argument](../docs/phase-iv-review-shield.md) gives ten. The 251 protected survivors all qualify. Sustained high drive remains open.
+* **While driving.** The [error budget](../docs/phase-iv-proof.md) permits arbitrary per-clock state error of 0.004, sensing error of 0.001 and comparator shifts up to 0.004 with the specified reset and input. A [fifth-state extension](../docs/phase-iv-review-proof.md) includes fixed copy settling. The actual finite-amplifier example violates the original state budget.
+* **What could cause the 16 MHz histories?** [Ladder constraints](../docs/phase-iv-device.md#which-static-offsets-could-recreate-an-excursion) bound the segment errors required for two exact word prefixes. These are conditional exclusions. Other prefixes could lead to excursions.
+
+Use [the Phase IV checks](../docs/reproduction.md#phase-iv) for the new computer-assisted arguments. They rely on numerical programs and outward arithmetic. The Lean theorem below covers the ideal feedback identity.
+
 ## Phase III results
 
 The [formal review](../reviews/2026-12-14-230ec13-formal.md) asked how far these checks reach into the actual experiments. Our [response](../docs/formal-review-response.md) records the changes and outstanding questions. All-time statements concern mathematical solutions of the indicated equations.

@@ -2,6 +2,8 @@
 
 [Comparison table with evidence categories](../results/comparison.csv) · [45 sparse readings and uncertainty estimates](../data/anchors.csv) · [Analyzer definitions and reading methods](metrology.md)
 
+**Phase IV update.** We reran both tone lengths at seven nominal drive settings with two filters and checked level dependence at 3.68 MHz. The [primary spectral study](phase-iv-spectra.md) records all misses and stops. Even allowing an arbitrary vertical shift, the seven rising markers are [incompatible with the four initial synthetic curves](phase-iv-review-spectra.md) on the specified horizontal grid. The [timing experiment](phase-iv-timing.md) also reveals how a periodic word sequence can distort a jitter comparison. See the [results guide](phase-iv-results.md#where-the-spectral-comparison-ends) for the limits of the comparison.
+
 The spectra below use a **conditional full-scale mapping**. We assign the reported maximum differential 1.6 V peak-to-peak to a sine peak of $10^{-4/20}=0.6310$ in outer-code units. The paper gives no reference-to-DAC ratio. The nearby knee in Fig. 17 motivated a representative operating point. This is a scenario choice informed by the paper, never independent validation of the knee. An FFT line below 0 dB does not by itself establish backoff. [Headroom sensitivity](../results/headroom.csv) varies the mapping from −6 to 0 dB at both tones with 32,768 output points. Unit peak crosses the state guard in 236 and 34 clocks respectively in the unprotected model.
 
 ## Frequency records
