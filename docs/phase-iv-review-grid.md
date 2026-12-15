@@ -1,4 +1,8 @@
-# Independent review of the seven synthetic drive assumptions
+# Scoring audit of the seven synthetic drive assumptions
+
+This review recomputes scores from shared line powers and tables. It does not independently generate the bitstreams or measure their spectra.
+
+**Prerequisites.** Run `make phase4-reproduce` first. The detailed tables used below are generated locally and omitted from Git. [Record guide](phase-iv-data.md)
 
 [Local data and rerun commands](phase-iv-data.md) · [Phase IV results](phase-iv-results.md)
 

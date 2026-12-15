@@ -1,10 +1,12 @@
 # Independent review of edge timing and switched charge
 
+**Prerequisites.** Run `python -m phase4.timing` first to generate timing.csv. [Record guide](phase-iv-data.md)
+
 [Local data and rerun commands](phase-iv-data.md) · [Phase IV results](phase-iv-results.md)
 
 **The largest increase and decrease in raw SNDR both coincide with changes in repeating codes.** For the retuned pair at 16 MHz the measured loss can exceed 50 dB or have the opposite sign. The timing equations pass an independent short-record check. Predicting a silicon penalty from an RMS clock value remains unsupported.
 
-Run `python -m phase4.review_edges` from the repository root. The [review](../phase4/review_edges.py) used the public results and equations, the [E1 decimals](../formal/ctsdm_bound.py), the original [timing implementation](../phase4/timing.py) as the target and the [folding fixture](../phase4/folding.py) as the stimulus. It needs the [pinned Python packages](../requirements.txt) and a C11 compiler. A repeat took 1.12 s and about 101 MiB with Python 3.12.16 and GCC 14.2. The archived transient powers are checked without running SPICE.
+Run `python -m phase4.review_edges` from the repository root. The [review](../phase4/review_edges.py) used local tables and public equations, the [E1 decimals](../formal/ctsdm_bound.py), the original [timing implementation](../phase4/timing.py) as the target and the [folding fixture](../phase4/folding.py) as the stimulus. It needs the [pinned Python packages](../requirements.txt) and a C11 compiler. A repeat took 1.12 s and about 101 MiB with Python 3.12.16 and GCC 14.2. The archived transient powers are checked without running SPICE.
 
 ## Why the sign of the measured loss can change
 

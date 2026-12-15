@@ -6,9 +6,9 @@
 
 **None of the 72 planned settings passed the joint test.** In the direct E1 model the 36 midpoint settings left both quieter runs alone. Every one closed before both matched guard crossings, yet both runs still stopped. The 36 low flash probes rescued both louder runs and restored the tone. Every probe also tripped on both quieter runs.
 
-**A later sensitivity test found a useful setting.** Keeping the same controller, we replaced each midpoint by the conservative lower endpoint of the detector interval. Seven of 36 settings passed the joint test. The first, **E015**, senses $|x_3|>4.179$, closes immediately, stays closed for at least four clocks and uses $R_{\rm on}C_2=T/16$. In the direct model it spared all 64 quieter runs and rescued all 63 louder ones that otherwise stopped. The retuned pair supplies a counterexample to generalizing that result.
+**A later sensitivity test found a useful setting.** Keeping the same controller, we replaced each midpoint by the conservative lower endpoint of the detector interval. Seven of 36 settings passed the joint test. The first, **E015**, senses $|x_3|>4.179$, closes immediately, stays closed for at least four clocks and uses $R_{\rm on}C_2=T/16$. In the direct model it spared all 64 quieter runs and rescued all 63 louder ones that otherwise stopped. With this number copied unchanged to the pair, five louder starts crossed 32 and returned. Sensing the flash input at 3.217 in both models avoided all eligible crossings. See the [new comparisons](phase-iv-results.md#why-the-choice-of-sensor-matters).
 
-These are deterministic, finite tests. We chose the supplementary thresholds after observing midpoint failures. We kept the original comparison, its fallback P029 and both sets of failures. The [source inventory](../data/claims.csv) identifies the switches on p. 2644. The source leaves their control law open. We used no rail clipping, slew limits, extra switch injection, noise or random variation. A state crossing 32 is a simulation stop.
+These are deterministic, finite tests. We chose the supplementary thresholds after observing midpoint failures. We kept the original comparison, its fallback P029 and both sets of failures. The [source inventory](../data/claims.csv) identifies the switches on p. 2644. The source leaves their control law open. We used no rail clipping, slew limits, extra switch injection, noise or random variation. In the original experiment a sampled state magnitude above 32 ended the simulation. The [continuations](../results/phase4/continuation.csv) measure return and peak excursion separately.
 
 ## When the two direct runs diverge
 
@@ -19,7 +19,7 @@ Inputs are continuous 3.68 MHz sines with an amplitude held for each clock, ramp
 | 2 | 3,603 | 1,258,781 | 1,258,773 | 1,258,799 | 29,610 | 72 | 361 | 186,547 |
 | 7 | 3,936 | 1,136,503 | 1,136,495 | 1,136,505 | 48,991 | 129 | 582 | 188,604 |
 
-P001 watches $x_2$ at 5.0815, has zero latency and holds at least one clock with $\tau/T=1/16$. Its eight clocks of lead buy 18 and two extra clocks of operation respectively. For E015, the original upper enclosure 4.178163 on quiet $|x_3|$ leaves only **0.000837** of guaranteed quiet margin in the direct model. Total sensing and threshold errors consume this margin. On the loud side the conservative 27.937 deadline bound leaves 23.758 of margin for a first trip. Neither margin guarantees the later switch schedule.
+P001 watches $x_2$ at 5.0815, has zero latency and holds at least one clock with $\tau/T=1/16$. Its eight clocks of lead buy 18 and two extra clocks of operation respectively. For E015, the original upper enclosure 4.178163 on quiet $|x_3|$ leaves only **0.000837** of guaranteed quiet margin in the direct model. Total sensing and threshold errors consume this margin. On the loud side the conservative 27.937 deadline bound leaves 23.758 of margin for a first trip. Neither margin guarantees the later switch schedule. The simulated quiet peaks at the two starts were 3.383 and 3.426. The 64-start finite maximum was about 3.864, leaving about 0.315. All tested direct stage-3 levels from 3.87 to 4.75 met the guard and quiet criteria. At 4.8 two starts crossed 32. [Discrete threshold results](../results/phase4/guard_sweep.csv).
 
 In the [aligned trace](phase-iv-data.md#shield_tracecsv), the direct phase-2 sample at 29,610 has $x_3=4.3657$ and $x_2=2.3673$. Half a clock after closing, $x_2$ is −0.00268. At decision 29,614 the switch reopens with $x_2=0.06179$ and $x_3=2.6483$. It closes again two clocks later. Simply zeroing the capacitor at each edge would discard residual charge.
 
@@ -36,9 +36,9 @@ After $2^{21}$ clocks the drive returns to peak 0.5 at the same phase progressio
 | Pair P029 | 0 | 59 | 59 / 59 | 0 |
 | Pair E015 | 62 | 59 | 54 / 59 | 5 |
 
-The direct OFF run at phase 34 and the pair OFF runs at 26, 58 and 60 already survive. E015 stops on the pair at phases 13, 23, 45, 55 and 62. **At phase 55 E015 brings the stop forward from 1,260,892 to 148,592.** These five cases falsify universal transfer. For the separate $+1/15$ prehistory with the same zero states, direct OFF at phases 2 and 7 stops after 33,309 and 65,033 clocks. E015 still spares both quieter cases and rescues both louder cases. Prehistories are kept separate.
+The direct OFF run at phase 34 and the pair OFF runs at 26, 58 and 60 already survive. E015 stops on the pair at phases 13, 23, 45, 55 and 62. **At phase 55 E015 brings the stop forward from 1,260,892 to 148,592.** The first return at phase 55 was nine clocks later. These are failures of the 32 criterion only. All five returned and all 64 paired trajectories stayed within 64 for $2^{27}$ clocks. For the separate $+1/15$ prehistory with the same zero states, direct OFF at phases 2 and 7 stops after 33,309 and 65,033 clocks. E015 still spares both quieter cases and rescues both louder cases. Prehistories are kept separate.
 
-In a [longer exploratory check](../results/phase4/shield_extended.csv), E015 completed $2^{27}$ sustained clocks (209.7152 ms) for each direct selection phase. Phases 2 and 7 tripped 3,784 and 7,178 times. This increases exposure 64-fold and leaves indefinite operation open.
+In a [longer exploratory check](../results/phase4/shield_extended.csv), E015 completed $2^{27}$ sustained clocks (209.7152 ms) for each direct selection phase. Phases 2 and 7 tripped 3,784 and 7,178 times. The [extended check](../results/phase4/long_guard.csv) now covers all 64 phases of both topologies. Direct had 671,185 trips with zero crossings. Six paired starts crossed 32, including phase 30 for the first time after clock four million.
 
 ### Four-megahertz bursts
 
@@ -49,7 +49,7 @@ At clock 4,832 we change the peak of a zero-phase 4 MHz sine from 0.5 to 1 or 1.
 | Direct | 5 | 0 | 0 | 3 |
 | Pair | 1 | 1 | 3 | 3 |
 
-Direct E015 fails all three longer peak-1.2 bursts, reaching the guard at 4,849 even when restoration occurs at 4,848. The pair under a 64-clock peak-1 burst passes two blocks and falls 3.349 dB below clean SNDR in block 3. The switch is already open and the gain error is below 0.0001 dB in that block. Both unprotected models stop on all eight bursts, including two stops after restoration. Each legacy proxy at each of its three thresholds passes five of eight direct bursts. Surviving a guard check alone would miss the quality failures.
+Direct E015 crosses 32 on all three longer peak-1.2 bursts, reaching the guard at 4,849 even when restoration occurs at 4,848. The pair under a 64-clock peak-1 burst passes two blocks and falls 3.349 dB below clean SNDR in block 3. The switch is already open and the gain error is below 0.0001 dB in that block. Both unprotected models stop on all eight bursts, including two stops after restoration. Each legacy proxy at each of its three thresholds passes five of eight direct bursts. Surviving a guard check alone would miss the quality failures.
 
 ## Circuit and event convention
 

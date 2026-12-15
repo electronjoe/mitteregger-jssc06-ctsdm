@@ -73,14 +73,16 @@ Begin at a fresh checkout of this revision, with the Python environment above ac
 
 ~~~sh
 python -m pip install -r requirements.txt
-make phase4-check
+make phase4-check phase4-certify
 ~~~
 
-This is the [public CI path](../.github/workflows/phase4.yml). It needs the pinned Python stack and a C11 compiler supporting signed 128-bit integers. No process kit or simulator is required. It checks the compact release and its source hashes, the earlier pilot, two interval derivations, gain fits, the ten-decision recovery bound, selected fresh enclosures and switch events, timing, folding and known signal controls. It does not rerun every circuit or every spectrum. Allow several minutes on one core.
+The [public workflow](../.github/workflows/phase4.yml) runs both targets. The short target checks the compact ledger and source hashes, deliberate mutations, the two recovery bounds, gain and timing controls, folding and known input power. The second target rederives the threshold intervals, restoration blocks and sustained-drive attempts. It generates the complete 514-row integer transfer table in memory, checks every published phase and split and compares the full table to the historical digest. Neither needs an external process kit.
+
+Run `make phase4-extended JOBS4=4` for the additional 128 long enclosures, 38 sensor and threshold choices and continuations. Allow longer than the standard workflow. The four charts can now be drawn on a fresh checkout with `make phase4-figures`. New plots go to `.build/phase4/`. For the standalone report see the [report build](../report/README.md).
 
 ### Detailed records
 
-The [result index](phase-iv-data.md) names all 60 detailed records. These are local build products. The Git repository carries compact summaries and SHA-256 values for each detailed file. Run the two regeneration targets below, or use the corresponding simulation-only record set if supplied separately. With a matching record set, place the files under `results/phase4/` preserving the relative paths and run `make phase4-verify`. Use `python -m phase4.archive --mos` to check the optional external-kit file too. Run `make phase4-review` for just the independent programs and `make phase4-figures` to redraw the four charts from local data and summaries.
+The [result index](phase-iv-data.md) names all 60 local records. Their historical fingerprints are public. No bulk download is supplied. `make phase4-review` runs available checks and lists missing reviews. After generation use `make phase4-verify` for the standard records and `python -m phase4.archive --mos` for the external-kit file. The individual review programs explain which inputs are missing. The spectrum reviews recompute scores from shared measurements.
 
 ### Full numerical and SPICE rebuild
 
@@ -95,7 +97,7 @@ This target runs the [pilot](../spice/README.md), threshold and switching proofs
 
 The release used Linux x86-64, CPython 3.12.16, GCC 14.2, single-threaded BLAS and ngspice 44.2. We rebuilt the numerical experiments from a separate export in parallel batches, then scored complete tables and checked the integrated release. The normal Make target serializes them to limit memory. Example times from the execution host are approximately 5 min 21 s for 1,976 fast cases, 2 min 46 s for the enclosure grid, 10 min 17 s for the 15,296 synthetic level trials and 4 min 30 s for 999 null searches. The longest tone job used about 1.1 GiB. Allow at least 2 GiB free memory per simultaneous long job and roughly two hours for the serial run including the scale extension, depending on CPU. Set `JOBS4=4` to use four processes for the two supplementary batches if memory permits. The optional MOS replay took another 151 s. Costs exclude setup, development iterations and manual inspection.
 
-**Check numerical meaning before interpreting differences.** The manifest deliberately demands byte equality for the reference environment. It is stricter than the scientific tolerances. A different math library can change a limit cycle or the low digits in a solver record. A different renderer can change PNG bytes. Keep the reference, inspect the first changed word, mode, raw value or output pixel, then use the [experiment gates](phase-iv-experiments.md), `make phase4-review` and individual checks to assess the impact. Do not refresh hashes to make a regression disappear. Most of the computational comparisons are numerical, even when a word history is proved exactly. The new manifest uses the earlier computational inputs as well as the new sources. It excludes itself. Git records the complete publication tree.
+**Numerical comparisons and byte checks.** Compact references and source files must match the manifest exactly. The shield and timing writers keep the reference if floating-point differences stay within 10⁻⁸ relative or 10⁻¹¹ absolute tolerance. They reject larger changes. Local detailed files must exist for full verification. Their historical byte differences are reported separately from the numerical tests. To require byte identity too, add `--strict` to `python -m phase4.archive --full` or `--mos`. Some other summaries and solver-specific checks still require the pinned environment. A differing hash by itself measures no numerical error. Never refresh a manifest merely to pass a test.
 
 ### External transistor study
 

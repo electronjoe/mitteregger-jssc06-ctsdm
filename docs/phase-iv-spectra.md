@@ -1,5 +1,9 @@
 # Phase IV · Can one scale and filter match the measurements?
 
+**What the two noise checks measure.** The original 0.2 dB calibration compares two evaluations of a linear filter in Python. The added [injection test](../phase4/power.py) drives the production nonlinear C loop for both tones with each of five sources separately and all together. For 4,096 decisions it reconstructs the noise from the first integrator increment, removing the exact sine integral and restoring the average of both half-clock feedback words. The reference fluctuation multiplies that actual average. Both the signed error below 10⁻¹¹ per step and the 0.2 dB power limit must pass.
+
+This tests delivery to the integrator. After quantization the [measured output increments](../results/phase4/spectra_budget.csv) can depart from the linear prediction, particularly at 16 MHz. [Density sensitivity](../results/phase4/density.csv) uses the predicted linear signal gain, measured quiet noise floor, and summed predicted increments. The amplifier, feedback and reference powers scale as the square of their common density multiplier. We assumed the densities in the absence of independent device estimates. The later scoring audits consume shared measurements.
+
 [Local data and rerun commands](phase-iv-data.md) · [Phase IV results](phase-iv-results.md)
 
 **Scope.** This note preserves the primary comparison with one synthetic drive scale. The [supplement](phase-iv-scales.md) adds six more drive levels with the same noise law. Read the two studies together.

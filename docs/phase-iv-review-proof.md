@@ -1,5 +1,7 @@
 # Independent review of the Phase IV bounds
 
+**Prerequisites.** The interval and gain calculations run on a fresh checkout with the pinned packages. Comparing the detailed gain file additionally needs `python -m phase4.proof`. [Record guide](phase-iv-data.md)
+
 [Local data and rerun commands](phase-iv-data.md) · [Phase IV results](phase-iv-results.md)
 
 **Keeping the settled DAC value in the sampled state resolves three previously inconclusive cases.** The flash bound survives a fixed 2 ps or 10 ps copy pole together with 0.004 additional state error. This also covers 10 ps without extra error. A 2 ps pole still violates the original one-clock state budget on a forced transition. The choice of reference flow matters.

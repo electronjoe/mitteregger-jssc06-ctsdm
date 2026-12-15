@@ -1,5 +1,7 @@
 # Local experiment records
 
+**Fresh checkout.** The [claim table](../results/phase4/claims.csv) lists each full command and its prerequisites. Run `make phase4-check phase4-certify` to check the compact evidence and regenerate all original integer enclosures without ngspice. `make phase4-extended JOBS4=4` reruns the longer 128 cases, the threshold sweep and floating-point continuations. `make phase4-figures` draws all four charts into `.build/phase4/` using only tracked measurements. See the [new table definitions](phase-iv-review-response.md#reading-the-new-records). `make phase4-review` prints skipped reviews and runs those with available inputs.
+
 [Reproduction guide](reproduction.md#phase-iv) · [Published outcomes](../results/phase4) · [Reference hashes](../results/phase4/manifest.json) · [Claim ledger](../results/phase4/claims.csv)
 
 The repository contains the source, compact numerical results and original plots. The **60 detailed tables and records below** are generated locally. No journal file, proprietary simulator or online account enters these computations. All names refer to files under `results/phase4/`. Git ignores the detailed records. Each name links back here from the corresponding method note.

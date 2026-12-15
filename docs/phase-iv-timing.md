@@ -1,5 +1,7 @@
 # Which clock moved?
 
+**Four paired draws.** The 576 records reuse four noise seeds across 16 frequency and phase choices and nine scenarios. The [per-seed medians](../results/phase4/diagnostics.json) for a shared clock are 1.63, 1.07, 1.14 and 1.16 dB. Aperture motion alone improved 45 of 64 comparisons as deterministic patterns changed. The pooled median describes this fixture only.
+
 [Local data and rerun commands](phase-iv-data.md) · [Phase IV results](phase-iv-results.md)
 
 The paired feedback current can start before or after the flash samples. That ordering matters even if both events carry the same nominal timestamp. Moving the sampling time alone occasionally *improved* measured SNDR. The largest changes coincide with the appearance or loss of repeating codes.

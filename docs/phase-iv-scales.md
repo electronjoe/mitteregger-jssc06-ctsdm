@@ -1,5 +1,7 @@
 # Seven drive levels with the same noise sources
 
+**Interpretation.** The −6 dB result is at the lower edge of the tested grid. It establishes no optimum. Each filter has one normalized curve, reused over 14 mappings. Seven drives add tone and crossing information. The [review](phase-iv-review-grid.md) is a scoring audit on shared powers. See the [density sensitivity](../results/phase4/density.csv).
+
 **How much could an input-scale assumption explain?** We varied the external sine drive from −6 through 0 dB relative to the DAC. The closest complete synthetic wide-filter medians were 79.58 and 80.15 dB SNR at 4 and 16 MHz, still above the reported 76 dB. The 4 MHz waveform also had far less distortion. The best of the 28 comparisons intersected only five of seven rising markers.
 
 [Primary assumptions](phase-iv-spectra.md) · [Tone experiment](phase-iv-scale-tones.md) · [Independent rank and coverage checks](phase-iv-review-grid.md) · [All 28 scores](../results/phase4/spectra_ext_joint.csv)

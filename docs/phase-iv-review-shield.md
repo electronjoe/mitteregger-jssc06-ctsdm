@@ -1,10 +1,12 @@
 # Independent check of the C₂ switch results
 
+**Prerequisites.** Run `make phase4-reproduce` first. The detailed tables used below are generated locally and omitted from Git. [Record guide](phase-iv-data.md)
+
 [Local data and rerun commands](phase-iv-data.md) · [Phase IV results](phase-iv-results.md)
 
-**The phase-55 failure survives an independent replay.** With the retuned pair at −0.4 dB, E015 advances the first guard stop by 1,112,300 clocks. With the direct summer at that phase, the disabled loop stops at 49,236 clocks and E015 reaches the full 2,097,152. The same sampled policy can help one loop and hurt the other. The guard at state magnitude 32 is a numerical stopping rule.
+**The phase-55 crossing survives independent replay.** The paired E015 rule with the direct threshold copied unchanged first crossed 32 at 148,592 instead of 1,260,892. It returned at 148,601. All five original cases returned. The [matched flash test](../results/phase4/flash_outcomes.csv) avoided all 61 paired crossings. In the original test below, failure means crossing our chosen line. It does not establish physical failure or divergence.
 
-Run the [review](../phase4/review_shield.py) on the published results from the repository root.
+Run the [review](../phase4/review_shield.py) on the regenerated results from the repository root.
 
 ~~~sh
 python -m phase4.review_shield
@@ -12,7 +14,7 @@ python -m phase4.review_shield
 
 It needs Python, NumPy and mpmath from the [pinned environment](../requirements.txt). The replay uses the decimal coefficients from [E1](../results/exact_baseline.json) and the same [stimulus and switch specification](phase-iv-experiments.md#overload-protection). The review had access to the results. It tests the implementation and the argument under shared assumptions.
 
-## Reconstructing the failures
+## Reconstructing the crossings
 
 For the retuned pair the following counts include the startup staircase. A trip is a decision index. A stop counts completed clocks. The guard precedes the decision at that boundary.
 

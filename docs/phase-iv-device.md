@@ -2,9 +2,9 @@
 
 [Local data and rerun commands](phase-iv-data.md) · [Phase IV results](phase-iv-results.md)
 
-**In the substitute circuit, the two DAC updates interact.** Adding four isolated transistor responses missed the 1% charge or 2 ps centroid gate in **95 of 132** paired branch measurements. The first miss was at nominal supply, temperature and load. We stopped using that fast model at this test.
+**The nominal predictor transferred poorly.** [Rebuilding the transistor events](../results/phase4/devices_summary.json) gave 15 misses, 11 inside and two unresolved at the fitted operating point. Under changed conditions 80 missed and 24 were inside. Thus 95 of 132 missed a 1% charge or 2 ps centroid test. This aggregate mixes multiple causes. Direct evidence of interaction comes from one matched four-waveform comparison, +1.346456 fC on one branch.
 
-**Two specific overload histories can be ruled out under one trim assumption.** With unclipped quarter-step trim, reproducing the two [16 MHz witnesses](../formal/offsets.md) requires at least one ladder segment to depart from its ideal value by 22.25% for the summer or 17.80% for the pair. This conclusion concerns those exact word sequences. There may be other routes to an excursion.
+**The assumed residual after trim determines the inference.** A least significant bit (LSB) here is one ideal code step. For two prescribed 16 MHz histories the [necessary ladder segment errors](../results/phase4/residuals.csv) are about 0.2225 and 0.1780 LSB at a hypothetical ⅛ LSB comparator residual allowance. At 3/16 LSB they fall to 0.0975 and 0.0530. Allowing residuals strictly below ¼ LSB, as in the paper, permits both histories with a perfect ladder. All fixed-radius exclusions below use the stricter ⅛ assumption. The witnesses obey the same total-offset limit of 0.249975 LSB.
 
 [SPICE records](phase-iv-data.md#device_spicejson) · [Calibration and exact histories](phase-iv-data.md#devicejson) · [Repeat the work](#reproduction) · [Protocol](#device-protocol-addendum--14-december-2026)
 

@@ -1,5 +1,7 @@
 # A conditional flash bound and a forced gain test
 
+The new [five-state calculation](#primary-check-of-the-10-ps-settling-case) supplements the original disturbance bound. It closes the fixed 10 ps case in the main program.
+
 [Local data and rerun commands](phase-iv-data.md) · [Phase IV results](phase-iv-results.md)
 
 [Phase IV hypotheses](phase-iv-experiments.md#conditional-guarantees) · [Execution protocol](phase-iv-protocol.md) · [E1 generator](../formal/ctsdm_bound.py)
@@ -263,3 +265,9 @@ The checker encloses each coefficient by rotations from short arguments and boun
 Expand the slabs by that error for an outer polytope and shrink for an inner one. For each, enumerate every independent triple of active faces using integer determinants. Check all inequalities before accepting a vertex. Boundedness follows from the first three independent rows. A nonempty bounded polytope has a vertex. Inner vertices are also checked against the gain caps. Coordinate extrema and linear predictions follow from the vertices, preserving the correlations between gains. The upper limits use outer vertices. The lower limits use attainable inner points. Each nonempty trial also includes a decimal witness checked directly on all the original interval rows.
 
 The proof relies on the stated physical equations, the analytical steps here, the interval routines and Python integer arithmetic. The floating-point matrix checks and trace challenges are separate finite evidence. This work does not demonstrate hidden-state bounds for an active-RC implementation, a calibrated chip or a statistical noise model.
+
+### Primary check of the 10 ps settling case
+
+The original conservative bound above treats settling as a free disturbance. The [updated primary checker](../phase4/proof.py) also retains a fifth state, the settled copy value. For time constant $\tau=10/1562.5$ clocks let $\alpha=\exp(-1/\tau)$, enclosed by $[0,2^{-150}]$. The new state at the next clock is $(1-\alpha)y_{n-1}+\alpha b_n$. The correction to the integrators is the impulse response to $b_n-y_{n-1}$ decaying over that clock. The two columns receive opposite signs. The fifth slew kernel is −1 because its constant-input equilibrium is the input. Only the first three coordinates receive the 0.004 disturbance.
+
+The resulting [64-cell upper bound](../results/phase4/proof.json) is 1.059143327375 including sensing and threshold clearance. The [separate interval derivation](phase-iv-review-proof.md) gives a slightly tighter 1.059140 using different integration bounds. Both are below 16/15. No claim here covers arbitrary settling laws or a finite amplifier violating the state budget.

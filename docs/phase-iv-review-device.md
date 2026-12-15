@@ -1,5 +1,9 @@
 # Independent check of the steering and calibration study
 
+The [updated split and residual study](phase-iv-device.md) distinguishes 15 nominal misses and 80 off-condition misses. The strict quarter-LSB residual bound allows both selected word histories with a perfect ladder.
+
+**Prerequisites.** Run `make phase4-device PDK_ROOT=<kit>` with the external kit before this review. [Record guide](phase-iv-data.md)
+
 [Local data and rerun commands](phase-iv-data.md) · [Phase IV results](phase-iv-results.md)
 
 [Experiment](phase-iv-device.md) · [Review code](../phase4/review_device.py) · [Device records](phase-iv-data.md#device_spicejson) · [Calibration records](phase-iv-data.md#devicejson)
@@ -10,7 +14,7 @@
 
 I integrated each piecewise-linear current by two-point Gaussian quadrature per segment, including interpolated aperture boundaries. Both the current and its product with time are within the rule’s degree of exactness. For the predictor I integrated each isolated response at its own time origin, translated to the test aperture, then summed **charges and first moments** before division. Averaging component centroids could give a different answer, especially with opposite polarities. The half-clock charge reference uses the nominal cell current and net population change. The incremental aperture straddles the edge. Even a perfect step has a positive centroid of 195.3125 ps here.
 
-* All 140 initial branch windows and 13 published repeat rows agreed within $3\times10^{-13}$ in fC for charge and ps for centroid. This is agreement on interpolated traces. Simulator discretization uncertainty is larger. Of 132 switched windows, 95 exceed at least one gate, 35 are inside and 2 are unresolved. The four swaps and four holds have no defined transition centroid.
+* All 140 initial branch windows and 13 regenerated repeat rows agreed within $3\times10^{-13}$ in fC for charge and ps for centroid. This is agreement on interpolated traces. Simulator discretization uncertainty is larger. Of 132 switched windows, 95 exceed at least one gate, 35 are inside and 2 are unresolved. The four swaps and four holds have no defined transition centroid.
 * I also regraded **all 92 switched windows** with available finer traces, including rows omitted from the compact repeat table. All 61 resolved failures and 22 resolved passes retained their grades. Seven open rows moved inside and two stayed open. The other 40 switched windows lack this finer check.
 * At the first failure, an index 8→15 update on DAC3 M, the frozen model misses by −4.24449% of 44.91114 fC and +9.06989 ps. At 2 ps maximum step the explicit and grouped arrays give 20.116190 and 20.116153 fC, respectively. Their centroids differ by 0.00051 ps. Grouping cannot explain that discrepancy at this edge.
 * As a separate polarity test I integrated $i_{2M}+i_{3M}$ and compared it with bias charge plus the 100 Ω return contribution minus $C\Delta V_M$. Absolute closure error was under 0.00021 fC in the two 2 ps runs and the 0.625 ps paired control. Reversing just the DAC3 current gives over 100 fC of error. An independent sign mutation also breaks the offline report check. Delaying all model contributions by 20 ps fails all 20 switched branch tests in the nominal burst.

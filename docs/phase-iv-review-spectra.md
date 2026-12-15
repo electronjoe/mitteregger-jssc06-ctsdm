@@ -1,4 +1,8 @@
-# Independent review of Phase IV metrology
+# Scoring audit of Phase IV metrology
+
+This review recomputes scores from shared line powers and tables. It does not independently generate the bitstreams or measure their spectra.
+
+**Prerequisites.** Run `make phase4-reproduce` first. The detailed tables used below are generated locally and omitted from Git. [Record guide](phase-iv-data.md)
 
 [Local data and rerun commands](phase-iv-data.md) · [Phase IV results](phase-iv-results.md)
 
@@ -8,7 +12,7 @@ Run `python -m phase4.review_spectra` at the repository root with Python and [Nu
 
 ## Could the masks explain the misses?
 
-The audit reconstructs distinct harmonic power from the published integrated line bands for completed quiet cases and synthetic seed zero. It checks the noise-plus-distortion sum and invariance of SNDR to relabeling harmonics for every completed confirmation. The raw 16 MHz harmonics H2–H5 all fall outside 20 MHz. At 40 MS/s only one distinct folded harmonic remains at 8 MHz. Counting H3 again there would raise THD by 3.0103 dB. The audit rejected that injected error, a removed phase, a failed gain check and a detection statistic tied with the tenth-largest null maximum.
+The audit reconstructs distinct harmonic power from the locally generated integrated line bands for completed quiet cases and synthetic seed zero. It checks the noise-plus-distortion sum and invariance of SNDR to relabeling harmonics for every completed confirmation. The raw 16 MHz harmonics H2–H5 all fall outside 20 MHz. At 40 MS/s only one distinct folded harmonic remains at 8 MHz. Counting H3 again there would raise THD by 3.0103 dB. The audit rejected that injected error, a removed phase, a failed gain check and a detection statistic tied with the tenth-largest null maximum.
 
 Across guards of 6, 8 and 12 bins and highest orders 3, 5 and 9, these are the most favorable **separate** medians across eligible scales and both FIRs. Eligibility requires all four phases at both tones, with 32,768 output samples at 4 MHz and 2,097,152 at 16 MHz. The synthetic median also requires all 16 seeds.
 

@@ -1,5 +1,9 @@
 # Independent review of the circuit records
 
+The [new run from reset](phase-iv-rc.md#what-the-imposed-tests-can-establish) complements this saved-state study. Distinguish the expected mathematical value −0.148622 from the ideal circuit's held sample −0.148619. Imposed words, modes and charge windows check stimulus delivery. The independent comparisons concern the responses.
+
+**Prerequisites.** Run `make phase4-reproduce` first. The detailed tables used below are generated locally and omitted from Git. [Record guide](phase-iv-data.md)
+
 [Local data and rerun commands](phase-iv-data.md) · [Phase IV results](phase-iv-results.md)
 
 **The 60 dB, 2 GHz finite amplifier changes decision 1 of the −4 dB, 4 MHz cold start even if the half-completed DAC3 edge is removed from the voltage reading.** Output resistance couples a command change directly to the observed pins. Holding the capacitor charges fixed at decision 1, the last output goes from −0.11599423 with the old copy to −0.11678818 at the midpoint. Both give code 7. The ideal midpoint is −0.14862174 and gives code 6. The cut is −2/15. The [recorded hold](phase-iv-data.md#rc_closedcsv) is −0.11599204. The difference between hold and midpoint therefore includes about 0.000794 from output loading alone.
