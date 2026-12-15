@@ -1,4 +1,15 @@
 {
+  "by_condition": {
+    "changed": {
+      "excess": 80,
+      "inside": 24
+    },
+    "nominal": {
+      "excess": 15,
+      "inside": 11,
+      "open": 2
+    }
+  },
   "changes": {
     "excess_to_excess": 4,
     "open_to_inside": 7,

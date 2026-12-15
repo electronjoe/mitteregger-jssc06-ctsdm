@@ -8,6 +8,7 @@ import math
 import os
 from pathlib import Path
 import resource
+import sys
 import subprocess
 import time
 
@@ -258,7 +259,7 @@ def benchmark():
             print(fs, len(a), c, classify(p, f, raw=fs == FS)[0], error, flush=True)
         t3 = time.perf_counter()
         print('wall seconds (simulate, FIR, analyze)', t1-t0, t2-t1, t3-t2,
-              'peak KiB', resource.getrusage(resource.RUSAGE_SELF).ru_maxrss, flush=True)
+              'peak KiB', resource.getrusage(resource.RUSAGE_SELF).ru_maxrss//(1024 if sys.platform=="darwin" else 1), flush=True)
 
 
 @lru_cache(None)
@@ -280,7 +281,7 @@ def store(name, rows):
 
 def elapsed(start, done, total):
     print(f'{done}/{total} in {time.perf_counter()-start:.2f} s, '
-          f'peak RSS {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss} KiB (Linux)',
+          f'peak RSS {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss//(1024 if sys.platform=="darwin" else 1)} KiB',
           flush=True)
 
 

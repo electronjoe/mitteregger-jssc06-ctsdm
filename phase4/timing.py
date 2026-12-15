@@ -149,7 +149,8 @@ if __name__ == '__main__':
     if not args.quick:
         OUT.mkdir(parents=True,exist_ok=True)
         rows = list(experiment())
-        (OUT/'timing_checks.json').write_text(json.dumps(checks,indent=2)+'\n')
+        from .records import save_summary
+        save_summary(OUT/'timing_checks.json',json.dumps(checks,indent=2)+'\n')
         with open(OUT/'timing.csv','w',newline='') as f:
             w = csv.DictWriter(f,fieldnames=rows[0].keys(),lineterminator='\n')
             w.writeheader()

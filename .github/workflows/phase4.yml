@@ -5,7 +5,7 @@ permissions:
 jobs:
   archived-results:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -14,4 +14,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
-      - run: make phase4-check
+      - run: make phase4-check phase4-certify

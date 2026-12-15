@@ -1,4 +1,4 @@
-"""Independent audit from public CSVs. Run python -m phase4.review_spectra."""
+"""Scoring audit from locally generated CSVs. Run python -m phase4.review_spectra."""
 import csv
 from collections import defaultdict
 from hashlib import sha256
@@ -364,4 +364,6 @@ def main():
 
 
 if __name__ == '__main__':
+    from .records import need
+    need('spectra')
     main()

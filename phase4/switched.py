@@ -227,6 +227,8 @@ if __name__ == '__main__':
         if args.flash:
             path = ROOT/'switched_flash.json'
         if args.check:
+            if not path.exists():
+                raise SystemExit(f'Missing local {path.name}. Run the same command without --check first.')
             require(rows == json.loads(path.read_text()), 'switched replay mismatch')
         else:
             path.write_text(json.dumps(rows, indent=2)+'\n')

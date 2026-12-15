@@ -1,4 +1,4 @@
-"""Audit the extended synthetic grid using only the compact public tables."""
+"""Score the extended grid from locally generated aggregate tables."""
 import csv
 from collections import Counter
 from itertools import product
@@ -483,4 +483,6 @@ def main():
 
 
 if __name__ == '__main__':
+    from .records import need
+    need('grid')
     main()

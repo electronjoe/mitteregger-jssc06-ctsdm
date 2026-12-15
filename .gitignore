@@ -33,3 +33,13 @@ private/
 !/results/phase4/spectra_budget.csv
 !/results/phase4/spectra_joint.csv
 !/results/phase4/spectra_ext_joint.csv
+!/results/phase4/long_guard.csv
+!/results/phase4/flash_outcomes.csv
+!/results/phase4/guard_sweep.csv
+!/results/phase4/continuation.csv
+!/results/phase4/cold_switch.csv
+!/results/phase4/density.csv
+!/results/phase4/residuals.csv
+!/results/phase4/diagnostics.json
+!/results/phase4/switch_samples.csv
+!/results/phase4/switch_comparison.csv

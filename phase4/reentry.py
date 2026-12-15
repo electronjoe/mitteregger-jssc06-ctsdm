@@ -21,7 +21,8 @@ def upper(x):
     return str(ceil(x*10**9)/10**9)
 
 
-def theorem(pair, rate=RATE):
+def theorem(pair, rate=RATE, clean=N):
+    require(1<=clean<=N,"prefix")
     A,B,C,R,_ = ct.kernels(pair, delta=0, cells=CELLS)
     s = ct.model(pair)[4]
     init = 32 + PEAK*ct.inf(s)
@@ -43,9 +44,11 @@ def theorem(pair, rate=RATE):
         def gain(v):
             return sum(ct.dot(h,v).mag() for h in vectors)+tail*ct.inf(v)
 
+        # At n=clean,...,23 use the actual finite homogeneous rows.
+        # For larger n the same tail as in the original proof dominates.
         parts = dict(dc=ct.dot(targets[label],s).mag()*PEAK,
                      quantization=gain(B)/15, slew=rate*sum(map(gain,R))/CELLS,
-                     initial=tail*init)
+                     initial=max([tail]+[ct.one(v) for v in vectors[clean:]])*init)
         totals[label] = sum(parts.values())
         ledger[label] = {k:upper(v) for k,v in dict(**parts,total=totals[label]).items()}
     passed = (totals['flash']<Q(16,15) and totals['x3'] < Q('4.179')
@@ -62,6 +65,8 @@ def run():
     result = {}
     for pair,k in enumerate(('direct','pair')):
         result[k] = theorem(bool(pair))
+        result[k]['ten']=theorem(bool(pair),clean=10)
+        require(result[k]['ten']['success'],'ten decisions')
         require(result[k]['success'], 'insufficient safety margin')
         require(not theorem(bool(pair), Q('.20'))['success'], 'negative control')
     # A single clean sample inside the guard is insufficient. Zero input and

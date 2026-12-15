@@ -10,6 +10,7 @@ from math import isfinite
 import os
 from pathlib import Path
 import resource
+import sys
 import subprocess
 from tempfile import TemporaryDirectory
 import time
@@ -476,6 +477,9 @@ class Study:
                                     (list(PHASES), 'original')]:
                     get = lambda level: [self.trial(Stimulus(i, level), pair, name) for i in phases]
                     q, l = get(-6), get(-4)
+                    ids={r['case_id']:r['latency_T'] for r in l if r['rescue'] and r['latency_T']}
+                    delta=[b['delta_sndr_db'] for b in self.blocks
+                           if b['case_id'] in ids and b['block']>=2]
                     summary.append(dict(
                         topology='pair' if pair else 'direct', policy=name, phases=tag,
                         count=len(phases), quiet_controls_stopped=sum(
@@ -490,7 +494,10 @@ class Study:
                         loud_recovered=sum(r['recovered'] for r in l),
                         loud_rescue_recovered=sum(r['rescue']*r['recovered'] for r in l),
                         joint=sum(a['spared']*b['rescue']*b['recovered']
-                                  for a, b in zip(q, l, strict=True))))
+                                  for a, b in zip(q, l, strict=True)),
+                        rescue_blocks12=list(ids.values()).count(2*BLOCK),
+                        rescue_blocks23=list(ids.values()).count(3*BLOCK),
+                        min_sndr_delta_after_first_db=min(delta,default=None)))
         return summary
 
     def bursts_and_reset(self, names):
@@ -508,7 +515,7 @@ class Study:
 
 
 def elapsed(start):
-    return f'{time.perf_counter()-start:.1f} s, {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss} KiB'
+    return f'{time.perf_counter()-start:.1f} s, {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss//(1024 if sys.platform=="darwin" else 1)} KiB'
 
 
 def study():
@@ -966,7 +973,8 @@ def main():
     else:
         result = details(study())
         result.update(checks=checks)
-        (OUT/'shield.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
+        from .records import save_summary
+        save_summary(OUT/'shield.json',json.dumps(result, indent=2, allow_nan=False)+'\n')
     print('Shield checks complete', elapsed(start))
 
 

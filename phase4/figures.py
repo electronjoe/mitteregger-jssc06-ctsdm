@@ -11,7 +11,7 @@ import numpy as np
 
 B = Path(__file__).resolve().parents[1]
 D = B/'results'/'phase4'
-OUT = B/'figures'/'phase4'
+OUT = B/'.build'/'phase4'
 INK, GRAY, PAPER, GRID = '#112d43', '#506577', '#ffffff', '#e3ebee'
 GREEN, BLUE, ORANGE, BAND = '#007468', '#375da8', '#ba4821', '#d9efea'
 mpl.rcParams.update({'font.size':11.5,'axes.spines.top':False,'axes.spines.right':False,
@@ -58,14 +58,14 @@ def switch():
     bar.axis('off')
     bar.plot([lo,hi],[0,0],color=BAND,lw=10,solid_capstyle='butt')
     for x,label,s,c,m in [(lo,'E015  •  lower edge','kept running',GREEN,'o'),
-                          (mid,'Midpoint','both runs stopped',ORANGE,'D'),
+                          (mid,'Midpoint','both crossed 32',ORANGE,'D'),
                           (hi,'Upper limit','excluded',GRAY,'o')]:
         bar.plot(x,0,m,ms=9,color=c,mfc='white' if x==hi else c,mew=1.8)
         bar.text(x,.48,f'{label}   {x:.3f}',color=c,ha='center',weight='bold')
         bar.text(x,-.69,s,ha='center',color=GRAY)
     axes=[f.add_axes([.113,h,.843,.140]) for h in (.495,.304,.113)]
     a,b,c=axes
-    data=[r for r in read('shield_trace') if r['segment']=='e015_trip']
+    data=[r for r in read('switch_samples') if r['segment']=='e015_trip']
     trace=[r for r in data if r['policy']=='E015']
     n0=int(next(r['n'] for r in trace if int(r['trip'])))
     for ax in axes:
@@ -86,7 +86,7 @@ def switch():
         a.plot(t,col(rows,'x3'),style,lw=lw,color=color,label='Unprotected' if mode=='OFF' else 'E015')
         b.plot(t,1000*col(rows,'vc2_V'),style,lw=lw,color=color)
         c.step(t,col(rows,'word')/15,where='post',linestyle=style,lw=lw*.82,color=color)
-    rc=[r for r in read('rc_switch') if r['case']=='autonomous_0.25']
+    rc=read('switch_comparison')
     b.scatter(col(rc,'n')+1-n0,1000*col(rc,'vc2_end'),s=16,ec=BLUE,fc='white',lw=1.1,zorder=4)
     a.set_ylabel('Sensor $x_3$\n(model units)')
     b.set_ylabel('Across C₂\n(mV)')
@@ -97,53 +97,40 @@ def switch():
     handles += [Line2D([],[],color=GREEN,ls=':',label='±4.179'),
                 Line2D([],[],color=BLUE,marker='o',mfc='white',ls='',label='Active-RC SPICE')]
     a.legend(handles=handles,loc='lower center',bbox_to_anchor=(.48,.98),ncol=4,fontsize=10.5)
-    finish(f,'switch','The interval above guarantees timely closure on two starts. Only the lower edge worked here. C₂ uses our 0.1 V/unit scale.')
+    finish(f,'switch','The interval above guarantees timely closure on two starts. Both runs crossed 32 at the midpoint. C₂ uses our 0.1 V/unit scale.')
 
 
 def transfer():
-    f=start(8.45,'02    /    PHASE TRANSFER      •      FROZEN E015 DETECTOR',
-            'The same rule fails on five paired-DAC starts',
-            'First guard stop in millions of clocks at −0.4 dB. An open circle at the top means the run reached the horizon.')
-    tab=read('transfer')
-    for i,(top,name) in enumerate([('direct','Direct summer'),('pair','Retuned pair')]):
-        ax=f.add_axes([.105,.615-i*.248,.85,.173])
-        cases=[r for r in tab if int(r['horizon'])==2**21 and r['level']=='-4' and r['topology']==top]
-        end=2**21/1e6
-        ax.axhline(end,c=GRAY,ls=':',lw=1)
-        for j in [2,7]:
-            ax.axvspan(j-.5,j+.5,color=BAND,alpha=.9)
-        for policy,color,marker in [('OFF',GRAY,'o'),('E015',GREEN,'o')]:
-            for reached in [False,True]:
-                s=[r for r in cases if r['policy']==policy and (r['status']=='enclosed')==reached]
-                x=col(s,'phase')+(.16 if policy=='E015' else -.16)
-                y=np.minimum(end,col(s,'completed')/1e6)
-                if not reached and policy=='E015':
-                    ax.scatter(x,y,marker='X',s=70,fc=ORANGE,ec=PAPER,lw=.5,zorder=5)
-                    for u,v in zip(x,y):
-                        ax.text(u,v+.19,str(round(u)),ha='center',color=ORANGE,weight='bold',fontsize=10)
-                else:
-                    ax.scatter(x,y,marker=marker,s=30 if policy=='OFF' else 41,ec=color,
-                               fc='none' if reached else color,lw=1.3,zorder=3)
-        ax.set(xticks=[0,8,16,24,32,40,48,56,63],xlim=(-1,64),ylim=(-.09,2.25),
-               yticks=[0,1,end],yticklabels=['0','1','2.097'])
-        ax.set_title(name,pad=10)
-        if i==0:
-            handles=[Line2D([],[],marker=m,color=c,ls='',mfc=fc,label=s) for m,c,fc,s in
-                     [('o',GRAY,GRAY,'Unprotected'),('o',GREEN,'none','E015 finished'),('X',ORANGE,ORANGE,'E015 stopped')]]
-            ax.legend(handles=handles,loc='lower right',bbox_to_anchor=(1,1.0),ncol=3,fontsize=10.5)
-        else:
-            ax.set_xlabel('Start phase index   •   the two shaded starts informed the choice of detector')
-    ax=f.add_axes([.105,.115,.85,.14])
-    rows=read('shield_blocks')
-    for i,color,m in [(2,GREEN,'o'),(7,BLUE,'s')]:
-        subset=[r for r in rows if r['case_id']==f's4-d{i:02d}-m4-i0-E015']
-        ax.plot(col(subset,'block'),col(subset,'delta_sndr_db'),marker=m,c=color,lw=1.7,label=f'Phase {i}')
-    ax.set_title('After restoration  /  direct summer',pad=8)
-    ax.set(ylabel='Δ SNDR (dB)',xticks=range(1,9),ylim=(-3.3,2.4),yticks=[-3,0,2],xlim=(.8,8.2))
-    ax.axhline(-3,color=ORANGE,ls='--')
-    ax.set_xlabel('Block after return to peak 0.5   •   32,768 clocks each')
-    ax.legend(loc='lower right',bbox_to_anchor=(1,1),ncol=2,fontsize=10.5)
-    finish(f,'transfer','Δ is relative to a clean phase-matched control. Dashed line marks the −3 dB floor. Guard stops concern the model only.')
+    f=start(7.8,'02    /    PROTECTION      •      64 STARTS PER LEVEL',
+            'Which signal does the detector watch?',
+            'Each point represents a tested threshold. The paired third state is also its flash input. Sampling is once per clock.')
+    table=read('guard_sweep')
+    for i,(model,sensor,title) in enumerate([('direct','x3','Direct · third stage'),
+            ('direct','flash','Direct · flash input'),('pair','x3','Pair · flash input')]):
+        rows=[r for r in table if (r['model'],r['sensor'])==(model,sensor)]
+        h=col(rows,'H_milli')/1000
+        quiet=col(rows,'quiet_peak_micro')[0]/1e6
+        peak=col(rows,'peak3_micro')/1e6
+        cross=col(rows,'above32')
+        for y,values in [(.54,peak),(.175,cross)]:
+            ax=f.add_axes([.093+i*.313,y,.257,.213])
+            ax.axvline(quiet,ls=':',color=GRAY)
+            ax.scatter(h,values,s=48,c=[ORANGE if c else GREEN for c in cross],zorder=3)
+            chosen=4179 if sensor=='x3' else 3217
+            select=h==chosen/1000
+            ax.scatter(h[select],values[select],s=116,edgecolors=INK,facecolors='none',zorder=4)
+            if y>.5:
+                ax.set_title(title,pad=12)
+                ax.set_ylim(0,68)
+                ax.axhline(32,ls='--',color=GRAY,zorder=1)
+                if i==0:
+                    ax.set_ylabel('Peak |x₃|')
+            else:
+                ax.set(ylim=(-.6,8),yticks=range(0,9,2))
+                if i==0:
+                    ax.set_ylabel('Runs above 32')
+                ax.set_xlabel('Trigger level')
+    finish(f,'transfer','Dotted line = quiet peak. Ring = 4.179 on stage 3 or 3.217 at the direct flash. Orange = a crossing at −0.4 dB, even if it returned.')
 
 
 def evidence():
@@ -169,21 +156,15 @@ def evidence():
         ax.set_title(s,pad=10)
     f.text(.047,.789,'First nominal transition in the substitute DAC',weight='bold',fontsize=14)
     f.text(.047,.466,'Shading shows the acceptance limits. Adding isolated pulse responses misses both limits on DAC3 M.',color=GRAY)
-    f.text(.047,.370,'Rising SNR markers in the synthetic noise study',weight='bold',fontsize=14)
+    f.text(.047,.370,'Predicted signal-to-noise ratio as three assumed noise densities change',weight='bold',fontsize=14)
     ax=f.add_axes([.117,.124,.827,.203])
-    rows=[r for r in read('spectra_boxes') if r['mode']=='joint' and r['plot_fs']=='0' and r['path']=='wide'][:7]
-    ax.axhspan(-1,1,color=BAND)
-    ax.axhline(0,color=GREEN,lw=1)
-    for n,r in enumerate(rows,1):
-        def delta(k):
-            return float(r[k])-float(r['target'])
-        ink=BLUE if int(r['inside']) else ORANGE
-        ax.plot([n]*2,[delta('min_snr'),delta('max_snr')],lw=3.3,color=ink,solid_capstyle='round')
-        ax.scatter([n],[delta('center')],s=68,color=ink,ec=PAPER,zorder=4)
-    ax.set(ylabel='SNR residual (dB)',ylim=(-1.6,3.65),yticks=[-1,0,1,2,3],xlim=(.5,7.5),xticks=range(1,8),
-           xticklabels=[f"{float(r['x_dac']):.1f}" for r in rows])
-    ax.set_xlabel('Marker center in dB relative to DAC peak   •   assumed full scale −4 dB, wide filter')
-    finish(f,'limits','Dots show median minus target. Bars span the horizontal reading grid. Four of seven touch the ±1 dB reading band.')
+    for hz,color in [('4000000',GREEN),('16000000',BLUE)]:
+        rows=[r for r in read('density') if r['hz']==hz]
+        ax.plot(col(rows,'density_factor'),col(rows,'linear_snr_db'),'o-',color=color,label=f'{int(hz)//10**6} MHz')
+    ax.legend(loc='upper right')
+    ax.set(ylabel='Linear estimate (dB)',xticks=[0,.5,1,1.5,2])
+    ax.set_xlabel('Multiplier on amplifier, feedback current and reference density   •   −4 dB, wide filter')
+    finish(f,'limits','Resistor and source noise held fixed. These estimates test sensitivity to assumptions. They do not estimate the chip densities.')
 
 
 if __name__=='__main__':

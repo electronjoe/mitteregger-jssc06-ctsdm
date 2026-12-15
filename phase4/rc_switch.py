@@ -114,10 +114,12 @@ def exercise(trace, auto, solver, ron=.1):
         out.append(row)
     bad_word = first(abs(y-words)>1e-6)
     bad_mode = first(abs(on-modes)>1e-6)
-    return out, dict(case=case, first_word_split=None if bad_word is None else bad_word+29594,
-                     first_switch_split=None if bad_mode is None else bad_mode/2+29594,
-                     switches=(29594+events/2).tolist(), closed_clocks=sum(flags).item()/2,
-                     first_excursion=int(29594+np.flatnonzero(abs(flash)>16/15)[0]),
+    origin=int(trace[0]['n'])
+    over=first(abs(flash)>16/15)
+    return out, dict(case=case, first_word_split=None if bad_word is None else bad_word+origin,
+                     first_switch_split=None if bad_mode is None else bad_mode/2+origin,
+                     switches=(origin+events/2).tolist(), closed_clocks=sum(flags).item()/2,
+                     first_excursion=None if over is None else origin+over,
                      max_state_error=float(abs(err).max()),
                      max_sensor_error=float(abs(sensor-column("sensor")).max()),
                      max_flash_error=float(abs(flash-column("flash")).max()),

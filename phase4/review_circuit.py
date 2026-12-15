@@ -1,4 +1,4 @@
-"""Adversarial review using public CSVs, circuit KCL and numerical quadrature.
+"""Adversarial review using locally generated CSVs, circuit KCL and numerical quadrature.
 
 Run python -m phase4.review_circuit from the repository root.
 No production model imports, SPICE binaries, compilation or file writes.
@@ -438,7 +438,9 @@ def timing():
     compare(float(row["sndr_db"]), sndr, "raw timing SNDR", 1e-6)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
+    from .records import need
+    need('circuit')
     forced()
     charges()
     finite()

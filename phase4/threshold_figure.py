@@ -6,7 +6,7 @@ from .figures import D, OUT, INK, GRAY, BLUE, GREEN, ORANGE, BAND, col, read, st
 def draw():
     f=start(8.45,'04    /    DETECTION AND RETURN      •      TWO DIRECT-SUMMER STARTS',
             'Time to act is only the first test',
-            'Each line spans a sufficient set of trigger thresholds. Open ends are excluded. Diamonds mark the failed midpoints.')
+            'Each line spans a sufficient set of trigger thresholds. Open ends are excluded. Diamonds mark midpoints that crossed 32.')
     ax=f.add_axes([.19,.59,.745,.218])
     grid=json.loads((D/'thresholds.json').read_text())['grid']
     for i,item in enumerate(grid):
@@ -31,7 +31,7 @@ def draw():
         a.set(xlim=(-16,48),xticks=range(-16,49,8))
         a.axvspan(-16,0,color=BAND,lw=0)
         a.axvline(0,c=GRAY,ls=':',lw=1.2)
-    data=[r for r in read('shield_trace') if r['segment']=='restore']
+    data=[r for r in read('switch_samples') if r['segment']=='restore']
     for mode,color,ls,desc in [('CLEAN',GRAY,'--','Clean control'),('P029',ORANGE,':','Flash probe P029'),
                                ('E015',GREEN,'-','State 3 rule E015')]:
         rows=[r for r in data if r['policy']==mode]

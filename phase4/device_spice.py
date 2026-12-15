@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import resource
+import sys
 import subprocess
 import tempfile
 from time import perf_counter
@@ -59,8 +60,8 @@ class Case:
 
 def stamp(start):
     print(f"{perf_counter()-start:.2f} s, "
-          f"{resource.getrusage(resource.RUSAGE_SELF).ru_maxrss} KiB Python and "
-          f"{resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss} KiB child peak", flush=True)
+          f"{resource.getrusage(resource.RUSAGE_SELF).ru_maxrss//(1024 if sys.platform=='darwin' else 1)} KiB Python and "
+          f"{resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss//(1024 if sys.platform=='darwin' else 1)} KiB child peak", flush=True)
 
 
 def digest(path):

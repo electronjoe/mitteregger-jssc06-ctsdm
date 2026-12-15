@@ -1,4 +1,4 @@
-"""Independent checks of the public E1 timing and signed-charge fixtures."""
+"""Independent checks of the E1 timing and signed-charge fixtures."""
 import csv
 import json
 from itertools import product
@@ -166,6 +166,7 @@ def check_folding():
             require(run['max_step_T'] == 1/steps and abs(delta) < .2 and
                     abs(delta-run['difference_dB']) < 1e-9, 'archived power ratio')
             worst = max(worst, abs(delta))
+    require(worst<.000538, 'published folding accuracy')
     cross = 2*np.mean(signals[0]*signals[1])
     wrong = 10*np.log10(np.mean(quadrature(tones[5:], 16, False)**2)
                         /np.mean(signals[1]**2))
@@ -186,6 +187,8 @@ def check_folding():
 
 
 if __name__ == '__main__':
+    from .records import need
+    need('edges')
     check_edges()
     check_archive()
     check_folding()

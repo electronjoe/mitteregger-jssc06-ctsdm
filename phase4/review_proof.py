@@ -129,6 +129,12 @@ def compare(pair, ps=0, *, cells=64):
         caps = {0: '1.057030', 1: '1.057135', 2: '1.057262', 10: '1.059140'}
         cap = I(caps[ps] if cells == 64 else '1.058351')
         require(total < cap < I(16)/15, 'conditional guarantee')
+        if ps==10 and cells==64:
+            import json
+            from pathlib import Path
+            primary=json.loads(Path('results/phase4/proof.json').read_text())['settling_10ps']
+            require(abs(float(total.b)-float(primary['abs_flash_plus_shift_upper']))<1e-5,
+                    'separate 10 ps calculation')
         if ps == 0:
             require(total+I('.002')*d > I(16)/15, '0.006 budget control')
         print(f'pair {ps} ps, {cells} cells, rho {float(rho):.3g}, '

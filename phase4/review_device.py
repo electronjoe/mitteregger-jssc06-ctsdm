@@ -1,6 +1,6 @@
 """Independent review of signed branch moments, synthetic trim and 16 MHz histories.
 
-The default path reads only the two public JSON files. The optional --traces
+The default path reads only the two locally generated JSON files. The optional --traces
 path uses the external NPZ files emitted by the manual transistor run.
 """
 import argparse
@@ -445,6 +445,10 @@ def main():
     parser.add_argument("--traces", type=Path, help="external directory from the device rerun")
     parser.add_argument("--results", type=Path, default=Path("results/phase4"))
     args = parser.parse_args()
+    from .records import missing
+    msg=missing("device",args.results)
+    if msg:
+        raise SystemExit(msg)
     report = json.loads((args.results/"device_spice.json").read_text())
     data = json.loads((args.results/"device.json").read_text())
     review_spice(report)
@@ -454,5 +458,5 @@ def main():
         replay(report, args.traces)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

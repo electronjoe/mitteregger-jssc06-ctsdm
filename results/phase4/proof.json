@@ -150,6 +150,27 @@
   "peak": "631/1000",
   "reset": "idle",
   "sense": "1/1000",
+  "settling_10ps": {
+    "abs_flash_plus_shift_upper": "1.059143327375",
+    "cells": 64,
+    "contraction_upper": "0.000000735189",
+    "dac3_pole": null,
+    "decision_gain_upper": "4.541455861966",
+    "lags": 24,
+    "row_tail_upper": "0.000007223021",
+    "slack_lower": "0.007523339292",
+    "slew_gain_upper": "2.587109869384",
+    "state_budget_0p006_status": "inconclusive",
+    "state_budget_0p006_upper": "1.075899326961",
+    "state_gain_upper": "8.377999793126",
+    "terms_upper": {
+      "clearance": "0.005000000000",
+      "decision": "0.325471003441",
+      "input": "0.631000000000",
+      "slew": "0.064160324761",
+      "state": "0.033511999173"
+    }
+  },
   "shift": "1/250",
   "slew": "31/1250",
   "state": "1/250",

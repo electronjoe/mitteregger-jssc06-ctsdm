@@ -8,7 +8,7 @@ import random
 from pathlib import Path
 import subprocess
 
-PUBLIC=set('claims.csv manifest.json phase_outcomes.csv devices_summary.json thresholds.json shield.json shield_extended.csv shield_transfer.csv induction.json restore.json reentry.json proof.json gm_holdout.json rc_forced.json rc_unseen.json rc_switch.json folding.json timing_checks.json spectra_budget.csv spectra_joint.csv spectra_ext_joint.csv'.split())
+PUBLIC=set('long_guard.csv flash_outcomes.csv guard_sweep.csv continuation.csv cold_switch.csv density.csv residuals.csv diagnostics.json switch_samples.csv switch_comparison.csv claims.csv manifest.json phase_outcomes.csv devices_summary.json thresholds.json shield.json shield_extended.csv shield_transfer.csv induction.json restore.json reentry.json proof.json gm_holdout.json rc_forced.json rc_unseen.json rc_switch.json folding.json timing_checks.json spectra_budget.csv spectra_joint.csv spectra_ext_joint.csv'.split())
 BASE=Path(__file__).resolve().parents[1]
 DATA=BASE/'results'/'phase4'
 MANIFEST=DATA/'manifest.json'
@@ -63,7 +63,9 @@ def audit(full=False):
     with (BASE/'phase4'/'words.csv').open() as f:
         require(sequence==[int(r['j']) for r in csv.DictReader(f)],'holdout generator')
     claims=read('claims')
-    require(len({r['id'] for r in claims})==len(claims)==28,'claim coverage')
+    from .ledger import validate
+    validate(claims,read,lambda name:json.loads((DATA/(name+'.json')).read_text()))
+    require(len({r['id'] for r in claims})==len(claims),'claim IDs')
     for r in claims:
         artifact=DATA/r['artifact_relative_to_ledger']
         require(all(r.values()) and artifact.is_file(), r['id'])
@@ -79,7 +81,7 @@ def audit(full=False):
     extended=read('spectra_ext_joint')
     require(len(extended)==28 and all(r['joint']=='incomplete' for r in extended),'extended grid')
     require(len(read('spectra_joint'))==32,'original grid')
-    print('Checked 28 claims, phase outcomes, device classifications and search coverage.')
+    print('Checked ledger, phase outcomes, device classifications and search coverage.')
     if not full:
         return
     t=read('transfer')
@@ -120,7 +122,7 @@ def make():
                           subprocess.check_output(['cc','--version'],text=True).splitlines()[0]],
                 packages=versions,spice='ngspice 44.2',pdk='devices_summary.json contains model hashes and kit revision',
                 commands=['make phase4-check','make phase4-reproduce','make phase4-device PDK_ROOT=<outside-checkout>'],
-                agent_model='gpt-6.3-astra',effort='max',fresh_context=True,
+                provenance='Tool and worker descriptions are author reports, not runtime attestations.',
                 workers=['protection','controlled current','active RC','device and trim','bounds and gains','spectra','additional tones'],
                 reviewers=['shield','circuit','device','proof','edges','spectra','expanded grid'],
                 seeds=dict(timing=[6402120,*range(6402200,6402204)],folding=6402121,holdout=1280673,
@@ -135,11 +137,18 @@ def main():
     mode.add_argument('--mos',action='store_true',help='verify locally generated MOS archive')
     mode.add_argument('--inputs',action='store_true')
     mode.add_argument('--write',action='store_true',help='maintainer only, after reviewing a new release')
+    mode.add_argument('--refresh-public',action='store_true',help='maintainer: preserve historical local fingerprints')
+    parser.add_argument('--strict',action='store_true',help='also require historical local bytes with --full or --mos')
     args=parser.parse_args()
     if args.write:
         audit(True)
         MANIFEST.write_text(json.dumps(make(),indent=2,sort_keys=True)+'\n')
     expected=json.loads(MANIFEST.read_text())
+    if args.refresh_public:
+        audit()
+        expected.update(inputs=inventory(True),outputs=inventory(False),
+                        provenance='Agent settings, roles and software versions describe the original run as reported. No runtime attestation. Local digests are historical comparison points from 8b2dc61.')
+        MANIFEST.write_text(json.dumps(expected,indent=2,sort_keys=True)+'\n')
     require(expected['base']==REV,'base')
     for label in (['inputs'] if args.inputs else ['inputs','outputs']):
         actual=inventory(label=='inputs')
@@ -151,10 +160,18 @@ def main():
         wanted={k:v for k,v in expected['local_regeneration'].items()
                 if k.endswith('/device_spice.json')==args.mos}
         require(len(wanted)==(1 if args.mos else 59),'local record coverage')
-        for key,digest in wanted.items():
-            path=BASE/key
-            require(path.is_file() and hashes([path])[key]==digest,'local replay differs: '+key)
-        print('SHA-256 local records',len(wanted))
+        missing=[k for k in wanted if not (BASE/k).is_file()]
+        if missing:
+            task='phase4-device PDK_ROOT=<kit>' if args.mos else 'phase4-reproduce'
+            raise SystemExit('Missing local files. See docs/phase-iv-data.md and make '+task+': '+', '.join(missing))
+        different=[k for k,v in wanted.items() if hashes([BASE/k])[k]!=v]
+        print('Historical SHA-256 comparison, matches',len(wanted)-len(different),'of',len(wanted))
+        if different:
+            print('Byte differences (numerical checks separate):',*different)
+            require(not args.strict,'strict local replay differs')
+        if args.mos:
+            from .device_spice import audit as devices
+            devices(json.loads((DATA/'device_spice.json').read_text()))
     if not args.inputs:
         audit(args.full)
 

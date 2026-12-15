@@ -1,0 +1,3 @@
+step_ps,clocks,reference_first,first_switch,closed_clocks,first_word_split,first_gate_split,state_error
+0.5,64,3,3.0,9.0,,,2.42e-06
+0.25,64,3,3.0,9.0,,,2.42e-06

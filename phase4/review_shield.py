@@ -353,4 +353,6 @@ def run():
 
 
 if __name__ == '__main__':
+    from .records import need
+    need('shield')
     run()

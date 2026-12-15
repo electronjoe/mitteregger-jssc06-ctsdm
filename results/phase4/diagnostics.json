@@ -1,0 +1,118 @@
+{
+  "decision_one": [
+    {
+      "case": "ideal_4",
+      "flash": "-0.14861916558619814",
+      "ideal_x3": "-0.14862174584431345",
+      "j": "6",
+      "x3": "-0.14862171935607899"
+    },
+    {
+      "case": "finite_4",
+      "flash": "-0.1159920434163297",
+      "ideal_x3": "-0.14862174584431345",
+      "j": "7",
+      "x3": "-0.1167881708270522"
+    }
+  ],
+  "gains": {
+    "counts": {
+      "empty": 6,
+      "feasible": 26
+    },
+    "first_radius": [
+      "172.255205968523",
+      "172.255205968524"
+    ]
+  },
+  "midpoint": {
+    "cases": 72,
+    "timely": 72
+  },
+  "recovery": {
+    "direct": {
+      "after_first_max_db": 1.68435847183,
+      "after_first_min_db": -1.64918915037,
+      "pairs_by_end": {
+        "2": 59,
+        "3": 4
+      },
+      "relapses": 0,
+      "rescues": 63
+    },
+    "pair": {
+      "after_first_max_db": 1.6412269251,
+      "after_first_min_db": -1.37723750369,
+      "pairs_by_end": {
+        "2": 50,
+        "3": 6
+      },
+      "relapses": 0,
+      "rescues": 56
+    }
+  },
+  "replica": [
+    {
+      "attempts": 2592,
+      "replica_success": 2592,
+      "success": 2544
+    },
+    {
+      "attempts": 2592,
+      "replica_success": 2592,
+      "success": 2537
+    },
+    {
+      "attempts": 2592,
+      "replica_success": 2592,
+      "success": 2545
+    },
+    {
+      "attempts": 2592,
+      "replica_success": 2592,
+      "success": 2544
+    },
+    {
+      "attempts": 2592,
+      "replica_success": 2592,
+      "success": 2537
+    },
+    {
+      "attempts": 2592,
+      "replica_success": 2592,
+      "success": 2538
+    },
+    {
+      "attempts": 2592,
+      "replica_success": 2592,
+      "success": 2546
+    },
+    {
+      "attempts": 2592,
+      "replica_success": 2592,
+      "success": 2504
+    },
+    {
+      "attempts": 2592,
+      "replica_success": 2592,
+      "success": 2551
+    }
+  ],
+  "timing": {
+    "aperture_improved": 45,
+    "per_seed_db": [
+      1.630218035,
+      1.06783823,
+      1.1372874849999999,
+      1.158569975
+    ],
+    "records": 576,
+    "seeds": [
+      "6402200",
+      "6402201",
+      "6402202",
+      "6402203"
+    ],
+    "shared_median_db": 1.2593207400000002
+  }
+}

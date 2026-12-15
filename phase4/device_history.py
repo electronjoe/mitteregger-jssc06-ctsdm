@@ -31,7 +31,7 @@ def observations(pair, words):
         radius += 2*sat.ROUND
 
 
-def intervals(samples, slack):
+def intervals(samples, slack, radius=RADIUS):
     """None gives necessary intervals. Positive slack gives sufficient ones."""
     lo, hi = [-LIMIT]*15, [LIMIT]*15
     for j, a, b in samples:
@@ -43,7 +43,7 @@ def intervals(samples, slack):
                 bottom = a if slack is None else b+slack
                 lo[i] = max(lo[i], bottom-(i-7))
     require(all(a <= b for a, b in zip(lo, hi)), "empty shift interval")
-    r = RADIUS if slack is None else RADIUS-slack
+    r = radius if slack is None else radius-slack
     return lo, hi, [Q(0), *(a-r for a in lo), Q(0)], [Q(0), *(b+r for b in hi), Q(0)]
 
 
@@ -52,8 +52,8 @@ def slope(lower, upper):
                for i, a in enumerate(lower) for j, b in enumerate(upper) if i != j)
 
 
-def construct(samples, budget, slack):
-    lo, hi, lower, upper = intervals(samples, slack)
+def construct(samples, budget, slack, radius=RADIUS):
+    lo, hi, lower, upper = intervals(samples, slack, radius)
     # The lower/upper Lipschitz extensions bound each possible tap.
     # Clamping zero between them preserves the Lipschitz constant.
     taps = []
@@ -67,7 +67,7 @@ def construct(samples, budget, slack):
     raw = [s-x for s, x in zip(shifts, taps[1:-1], strict=True)]
     require(taps[0] == taps[-1] == sum(segments) == 0 and max(map(abs, segments)) <= budget < 1,
             "endpoint or segment")
-    require(max(map(abs, raw)) < RADIUS and max(map(abs, shifts)) <= LIMIT, "nonclipped trim")
+    require(max(map(abs, raw)) < radius and max(map(abs, shifts)) <= LIMIT, "nonclipped trim")
     # Trial trim settings all settle to zero. Reconstruct the ladder from its resistors.
     cuts = [i-7+raw[i]+sum(segments[:i+1]) for i in range(15)]
     clearance = min((a-cut if i < j else cut-b)
@@ -102,3 +102,25 @@ def history(pair, mask, last):
                 lower_lsb=f"{floor(10**9*lower)/10**9:.9f}",
                 upper_lsb=f"{ceil(10**9*upper)/10**9:.9f}", limiting_taps=[i, j],
                 feasible_at_004=upper <= SEGMENT, construction=construct(samples, budget, trial))
+
+
+def residuals():
+    from .guard import emit
+    import sys
+    rows=[]
+    for pair,mask,last in offsets.CASES:
+        samples=list(observations(pair,offsets.witness(pair,mask,last)['words']))
+        for radius in (Q(1,8),Q(3,16),Q(1,4)):
+            slack=Q(1,10**12)
+            lower=max(Q(0),slope(*intervals(samples,None,radius)[2:])[0])
+            upper=max(Q(0),slope(*intervals(samples,slack,radius)[2:])[0])
+            require(lower<=upper<lower+Q(1,10**10),'gap')
+            construct(samples,upper,slack,radius)
+            rows.append(dict(model='pair' if pair else 'direct',mask=mask,last=last,
+                             radius_lsb=str(radius),lower_nano_lsb=floor(10**9*lower),
+                             upper_nano_lsb=ceil(10**9*upper)))
+    emit('residuals',rows,'--check' in sys.argv)
+
+
+if __name__=='__main__':
+    residuals()

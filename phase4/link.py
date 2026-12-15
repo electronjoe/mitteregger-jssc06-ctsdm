@@ -82,6 +82,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
     args=parser.parse_args()
+    files=['gm_holdout.csv','rc_unseen.csv','rc_closed.csv','rc_closed_refine.csv']
+    if args.check:
+        files.append('cross.json')
+    missing=[k for k in files if not (ROOT/k).is_file()]
+    if missing:
+        raise SystemExit('Missing '+', '.join(missing)+'. Run make phase4-reproduce. See docs/phase-iv-data.md.')
     record=collect()
     path=ROOT/'cross.json'
     if args.check:
